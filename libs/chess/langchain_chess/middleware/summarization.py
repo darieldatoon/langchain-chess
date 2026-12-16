@@ -6,7 +6,6 @@ turn in the same update as the rewrite, so the summary and its cost are checkpoi
 """
 
 import contextvars
-import uuid
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any, cast
 
@@ -138,10 +137,12 @@ class ChessSummarization(SummarizationMiddleware):
             return None
         consumed = list(state.get("consumed_message_ids") or [])
         for message in update["messages"]:
-            if isinstance(message, HumanMessage) and message.id is None:
-                # The summary is never a command: give it an id and mark it consumed.
-                message.id = str(uuid.uuid4())
-                consumed.append(message.id)
+            # The summary is never a command: mark it consumed. Messages get an id when they're
+            # made (langchain-core 1.9), so the summary is told apart by the source
+            # SummarizationMiddleware marks it with, not by a missing id.
+            summary = message.additional_kwargs.get("lc_source") == "summarization"
+            if isinstance(message, HumanMessage) and summary:
+                consumed.append(str(message.id))
         turns: list[TurnRecord] = list(state["turns"])
         turn = turns[-1]
         turns[-1] = {**turn, "calls": [*turn["calls"], *calls]}

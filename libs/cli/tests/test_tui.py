@@ -127,8 +127,15 @@ async def test_thinking_counts_the_seconds_and_analysis_streams(monkeypatch):
 
     class Streaming:
         async def astream(self, payload, config, stream_mode):
-            yield "messages", (AIMessageChunk(content="Thinking"), {"langgraph_node": "model"})
-            yield "messages", (AIMessageChunk(content=" hard"), {"langgraph_node": "model"})
+            # One model call's chunks share an id.
+            yield (
+                "messages",
+                (AIMessageChunk(content="Thinking", id="m1"), {"langgraph_node": "model"}),
+            )
+            yield (
+                "messages",
+                (AIMessageChunk(content=" hard", id="m1"), {"langgraph_node": "model"}),
+            )
             yield "messages", (AIMessageChunk(content="tool"), {"langgraph_node": "tools"})
             await release.wait()
 

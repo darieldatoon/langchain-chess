@@ -23,13 +23,13 @@ RUN curl -fsSLo /tmp/stockfish.tar.gz "$STOCKFISH_URL" \
     https://github.com/official-stockfish/Stockfish/tree/sf_19 > /usr/share/doc/stockfish/SOURCE \
   && rm -rf /tmp/stockfish /tmp/stockfish.tar.gz
 
-COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 
 # The interpreter lives outside the build's cache so the venv keeps working in the snapshot.
 ENV UV_PYTHON_INSTALL_DIR=/opt/python UV_NO_CACHE=1
 COPY requirements.txt /tmp/lcchess/requirements.txt
 COPY wheels/ /tmp/lcchess/wheels/
-RUN uv venv --python 3.13 /opt/lcchess \
+RUN uv venv --python 3.14 /opt/lcchess \
   && VIRTUAL_ENV=/opt/lcchess uv pip install -r /tmp/lcchess/requirements.txt \
   && VIRTUAL_ENV=/opt/lcchess uv pip install --no-deps /tmp/lcchess/wheels/*.whl \
   && rm -rf /tmp/lcchess

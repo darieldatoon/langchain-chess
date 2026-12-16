@@ -8,6 +8,7 @@ from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from operator import attrgetter
 from typing import TYPE_CHECKING, Any
 
 from langchain_chess_cli.grade.records import (
@@ -79,7 +80,7 @@ def _ours(feedback: Any) -> dict[str, Any] | None:
 
 
 def _newest(feedback: Iterable[Any]) -> Any | None:
-    return max(feedback, key=lambda f: f.created_at, default=None)
+    return max(feedback, key=attrgetter("created_at"), default=None)
 
 
 def _superseded(stale: Iterable[Any]) -> list[str]:
@@ -138,13 +139,14 @@ class LangSmithStore:
         """Newest first (the query's order), each thread once."""
         threads: dict[str, None] = {}
         filter_ = run_filter(query.until, query.metadata)
+        only: dict[str, Any] = {"filter": filter_} if filter_ else {}
         runs = self._client.runs.query(
             project_ids=[await self._project_id(query.project)],
             is_root=True,
             min_start_time=self._since(query.since),
             selects=["ID", "START_TIME", "METADATA"],
             page_size=PAGE_SIZE,
-            **({"filter": filter_} if filter_ else {}),
+            **only,
         )
         async for run in runs:
             thread_id = (run.metadata or {}).get("thread_id")

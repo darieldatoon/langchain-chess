@@ -8,11 +8,11 @@ license = "MIT"
 authors = [{ name = "Dariel Dato-on" }]
 dependencies = [
     "langchain-chess",
-    "langchain-typesafe>=0.0.1a3",
+    "langchain-typesafe>=0.1.0",
 ]
 
 [build-system]
-requires = ["uv_build>=0.12,<0.13"]
+requires = ["uv_build>=0.13,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

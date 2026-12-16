@@ -9,16 +9,16 @@ classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "langchain-chess",
     "langchain-chess-systemone",
-    "langsmith>=0.14.9",
-    "typer>=0.27",
-    "zstandard>=0.23",
+    "langsmith>=0.17.0",
+    "typer>=0.29.3",
+    "zstandard>=0.26.0",
 ]
 
 [project.scripts]
 lcchess-evals = "langchain_chess_evals.cli:app"
 
 [build-system]
-requires = ["uv_build>=0.12,<0.13"]
+requires = ["uv_build>=0.13,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

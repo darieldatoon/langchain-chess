@@ -2,16 +2,16 @@
 # Python comes from uv (.python-version), not mise.
 
 [tools]
-node = "24"
+node = "26"
 pnpm = "12"
-uv = "0.12"
+uv = "0.13"
 lefthook = "2"
-"github:SocketDev/sfw-free" = { version = "1.15.2", bin = "sfw" }
-"github:Disservin/fastchess" = "v1.8.2-alpha"
+"github:SocketDev/sfw-free" = { version = "1.16.1", bin = "sfw" }
+"github:Disservin/fastchess" = "v1.8.3-alpha"
 # `lcchess grade` runs it; the release binaries are named per platform.
 "github:official-stockfish/Stockfish" = { version = "sf_19", bin = "stockfish" }
 # `langsmith apps dev` and `langsmith apps push` for apps/review.
-"github:langchain-ai/langsmith-cli" = { version = "v0.2.59", bin = "langsmith" }
+"github:langchain-ai/langsmith-cli" = { version = "v0.7.3", bin = "langsmith" }
 
 [tasks.setup]
 description = "Install Python and web dependencies, then git hooks"
@@ -176,7 +176,7 @@ run = "uv run --all-packages --env-file .env python -m langchain_chess.efforts"
 description = "Build and push the agent image to the langchain-chess agent's production environment"
 # The UI ships separately, to GitHub Pages. Deploy from CI: `langgraph deploy` sends .env as the
 # deployment's secrets, and a local .env names the local environment.
-run = "uv run --all-packages langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --deployment-type dev"
+run = "uv run --all-packages langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --agent-server-type dev"
 
 [tasks."agent:tag"]
 description = "Tag the positions dataset and the agent's tracing projects to the langchain-chess agent"

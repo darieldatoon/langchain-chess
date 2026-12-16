@@ -1,6 +1,6 @@
 """Errors raised by the chess agent."""
 
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 
 
@@ -47,7 +47,7 @@ def rejects_effort(error: BaseException) -> bool:
 
 
 @contextmanager
-def provider_errors() -> Iterator[None]:
+def provider_errors() -> Generator[None]:
     """Raises a provider's rejection of the request as the error that says what to change."""
     try:
         yield

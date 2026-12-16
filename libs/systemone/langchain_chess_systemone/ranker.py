@@ -331,7 +331,12 @@ class GatewayRanker:
         }
 
     def _call(self, response: ClassifierResponse, at: datetime) -> Call:
-        tokens = Tokens(input=response.usage.input_tokens, output=response.usage.output_tokens)
+        usage = response.usage
+        tokens = (
+            Tokens(input=None, output=None)
+            if usage is None
+            else Tokens(input=usage["input_tokens"], output=usage["output_tokens"])
+        )
         return make_call("systemone", self.model, tokens, at, provider="typesafe")
 
     def _answers(

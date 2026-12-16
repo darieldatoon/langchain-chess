@@ -3,7 +3,7 @@ import socket
 import subprocess
 import sys
 import time
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Generator, Mapping
 from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path
 
@@ -65,7 +65,7 @@ def _langgraph_dev(
     env_file: Path | None = None,
     environ: Mapping[str, str] | None = None,
     graphs: Mapping[str, str] | None = None,
-) -> Iterator[str]:
+) -> Generator[str]:
     port = _free_port()
     log_path = workdir / "server.log"
     command = [

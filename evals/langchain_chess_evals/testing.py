@@ -2,7 +2,7 @@
 
 import io
 import uuid
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Generator, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -66,7 +66,7 @@ class FakeFetch:
     fetched: list[str] = field(default_factory=list)
 
     @contextmanager
-    def __call__(self, url: str) -> Iterator[BinaryIO]:
+    def __call__(self, url: str) -> Generator[BinaryIO]:
         self.fetched.append(url)
         yield io.BytesIO(self.urls[url])
 

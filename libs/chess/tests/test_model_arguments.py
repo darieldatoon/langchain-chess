@@ -168,4 +168,4 @@ def test_an_output_limit_must_leave_room_for_input(gateway, monkeypatch):
     monkeypatch.delenv("LANGSMITH_GATEWAY")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     with pytest.raises(ModelArgumentsError, match="leaves no room"):
-        chat_model("gpt-4", model_arguments({"max_tokens": 9000}))
+        chat_model("gpt-4o", model_arguments({"max_tokens": 128_000}))

@@ -58,14 +58,15 @@ def to_pgn(
         }
     )
     named = f"{opening.eco} {opening.name}" if opening else None
-    game.comment = " ".join(
+    leading = " ".join(
         note for note in (comment, named if opening and opening.reached == 0 else None) if note
     )
+    game.comments = [leading] if leading else []
     node: chess.pgn.GameNode = game
     for index, uci in enumerate(values.get("moves") or (), start=1):
         node = node.add_variation(chess.Move.from_uci(uci))
         if opening and opening.reached == index:
-            node.comment = named or ""
+            node.comments = [f"{opening.eco} {opening.name}"]
     return game.accept(chess.pgn.StringExporter(columns=80)) + "\n"
 
 

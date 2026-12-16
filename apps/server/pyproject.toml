@@ -7,17 +7,17 @@ license = "MIT"
 authors = [{ name = "Dariel Dato-on" }]
 classifiers = ["Private :: Do Not Upload"]
 dependencies = [
-    "fastapi>=0.141.1",
-    "httpx2>=2.13.0",
+    "fastapi>=0.168.1",
+    "httpx2>=2.18.1",
     "langchain-chess",
     "langchain-chess-systemone",
-    "langchain-openai>=1.7.0",
-    "pydantic-settings>=2.10",
-    "pyjwt[crypto]>=2.10",
+    "langchain-openai>=1.8.10",
+    "pydantic-settings>=2.16.4",
+    "pyjwt[crypto]>=2.15.1",
 ]
 
 [build-system]
-requires = ["uv_build>=0.12,<0.13"]
+requires = ["uv_build>=0.13,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

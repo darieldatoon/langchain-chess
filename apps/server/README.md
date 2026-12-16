@@ -127,7 +127,7 @@ uv run --all-packages langgraph build -t langchain-chess:smoke   # check the ima
 ```
 
 - **Image build.** The image builds from the uv workspace and its lockfile
-  (`langgraph.json` `source.kind = "uv"`). langgraph-cli 0.4.31 copies only the root
+  (`langgraph.json` `source.kind = "uv"`). langgraph-cli 0.5.2 copies only the root
   `pyproject.toml` before `uv export`, so `dockerfile_lines` adds each member's `pyproject.toml`:
   keep that list in step with the workspace members.
 - **Workspace sources** live only in the root `pyproject.toml`. Each member is installed on its
