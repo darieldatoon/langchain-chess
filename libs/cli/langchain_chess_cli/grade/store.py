@@ -2,6 +2,7 @@
 
 import contextlib
 import json
+import threading
 import time
 import uuid
 from collections.abc import Callable, Iterable, Sequence
@@ -27,6 +28,10 @@ from langchain_chess_cli.grade.records import (
 
 if TYPE_CHECKING:
     from langsmith import Client
+    from langsmith.run_trees import RunTree
+
+type Tracer = Callable[[Callable[[Exception], None]], "Client"]
+"""Makes the client that sends grader traces, given what to call when sending one fails."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +78,17 @@ class UnstoredReviewError(RuntimeError):
     """LangSmith accepted a review's feedback but didn't store it as written."""
 
 
+class UntracedError(RuntimeError):
+    """LangSmith didn't take a grader trace."""
+
+
+def tracing_client(on_error: Callable[[Exception], None]) -> "Client":
+    """The SDK logs a failed trace upload rather than raising; `on_error` hears of it."""
+    from langsmith import Client
+
+    return Client(auto_batch_tracing=False, tracing_error_callback=on_error)
+
+
 def _ours(feedback: Any) -> dict[str, Any] | None:
     source = feedback.feedback_source
     metadata = (source.metadata if source else None) or {}
@@ -111,11 +127,16 @@ class LangSmithStore:
         self,
         client: "Client",
         *,
+        tracer: Tracer = tracing_client,
         write_concurrency: int = 16,
         sleep: Callable[[float], None] = time.sleep,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self._client = client
+        self._make_tracer = tracer
+        self._tracer: Client | None = None
+        self._trace_errors: list[Exception] = []
+        self._trace_lock = threading.Lock()
         self._write_concurrency = write_concurrency
         self._sleep = sleep
         self._now = now
@@ -226,6 +247,22 @@ class LangSmithStore:
         for status in (f for f in stale if f.key == STATUS_KEY):
             self._delete(status.id)
 
+    def trace(self, root: "RunTree") -> None:
+        """Send a grader trace, the root and its children, in one request.
+
+        Raises UntracedError if LangSmith didn't take it, e.g. the grader project can't be
+        created with the caller's role. One at a time, so each failure is its own trace's.
+        """
+        with self._trace_lock:
+            if self._tracer is None:
+                self._tracer = self._make_tracer(self._trace_errors.append)
+            self._trace_errors.clear()
+            self._tracer.multipart_ingest(create=[r.model_dump() for r in (root, *root.child_runs)])
+            if self._trace_errors:
+                error = self._trace_errors[0]
+                msg = f"LangSmith didn't take the grader trace in {root.session_name}: {error}"
+                raise UntracedError(msg) from error
+
     def _delete(self, feedback_id: str) -> None:
         """Another grading of the same game may have deleted it first."""
         from langsmith.utils import LangSmithNotFoundError
@@ -274,5 +311,7 @@ class LangSmithStore:
             score=entry.score,
             value=entry.value,
             source_info=entry.source_info,
+            feedback_source_type="model",
+            source_run_id=entry.source_run_id,
             extend_trace_retention=True,
         )

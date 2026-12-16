@@ -5,7 +5,14 @@ from datetime import datetime
 from pathlib import Path
 
 from langchain_chess.engine import SearchKind, SearchLimit
-from langchain_chess_cli.grade.batch import Event, Planned, Selection, Skipped, Threads
+from langchain_chess_cli.grade.batch import (
+    Event,
+    Planned,
+    Selection,
+    Skipped,
+    Threads,
+    Untraced,
+)
 from langchain_chess_cli.grade.store import ProjectQuery
 
 
@@ -108,7 +115,13 @@ def printer(echo: Callable[[str], None]) -> Callable[[Event], None]:
             case Planned() as p:
                 echo(
                     f"grading {len(p.games)} games, {p.positions} positions on "
-                    f"{p.workers} x {p.grader.engine} ({_settings(p)})"
+                    f"{p.workers} x {p.grader.engine} ({_settings(p)}), "
+                    f"traced to {p.grader_project}"
+                )
+            case Untraced(thread_id=t, reason=reason):
+                echo(
+                    f"untraced {t}: {reason}; its grades are written without a source run "
+                    "(the grader project may need projects:create and runs:create)"
                 )
             case _:
                 g = event

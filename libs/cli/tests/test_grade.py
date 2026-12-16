@@ -22,6 +22,7 @@ from langchain_chess_cli.grade.batch import (
     Skipped,
     Summary,
     Threads,
+    Untraced,
     grade_batch,
 )
 from langchain_chess_cli.grade.records import (
@@ -44,9 +45,12 @@ from langchain_chess_cli.grade.store import (
     LangSmithStore,
     ProjectQuery,
     UnstoredReviewError,
+    UntracedError,
     environment_project,
     run_filter,
+    tracing_client,
 )
+from langchain_chess_cli.grade.trace import GRADER_PROJECT, GRADER_RUN, grader_trace
 from langchain_chess_cli.main import app
 
 T0 = datetime(2026, 9, 25, 12, tzinfo=UTC)
@@ -130,6 +134,102 @@ def test_feedback_goes_on_agent_turns_and_the_last_run():
     assert entries[0].source_info == {**source_info(GRADER_A), "ply": 1}
     assert entries[-1].source_info["grader"] == GRADER
     assert entries[-1].source_info["fingerprint"] == GRADER_A.fingerprint
+
+
+A0 = datetime(2026, 12, 16, 18, tzinfo=UTC)
+
+
+def _trace(record, grade, analysed=None, project=GRADER_PROJECT):
+    return grader_trace(
+        record,
+        grade,
+        GRADER_A,
+        project=project,
+        generation="g1",
+        began=A0,
+        ended=A0 + timedelta(seconds=9),
+        analysed=analysed or {},
+    )
+
+
+def test_a_grader_trace_has_a_root_and_a_child_per_ply():
+    record = game_record("t", web_game("t", ITALIAN[:4]))
+    grade = _grade(record)
+    analysed = {p.fen: A0 + timedelta(seconds=i) for i, p in enumerate(record.positions)}
+    root = _trace(record, grade, analysed, project="graders")
+    assert (root.name, root.run_type, root.session_name) == (GRADER_RUN, "chain", "graders")
+    assert root.parent_run_id is None
+    assert root.trace_id == root.id
+    assert root.extra["metadata"] == {
+        **source_info(GRADER_A),
+        "thread_id": "t",
+        "agent_project_id": "p1",
+        "agent_run_id": "t-r1",
+    }
+    assert root.inputs == {
+        "thread_id": "t",
+        "start_fen": chess.STARTING_FEN,
+        "moves": ITALIAN[:4],
+        "outcome": None,
+    }
+    assert root.outputs == {
+        "accuracy": {s: round(a, 1) for s, a in grade.accuracy.items()},
+        "plies": 4,
+        "final_eval": {"cp": 0},
+        "generation": "g1",
+    }
+    assert (root.start_time, root.end_time) == (A0, A0 + timedelta(seconds=9))
+    names = [c.name for c in root.child_runs]
+    assert names == ["ply 0: e2e4", "ply 1: e7e5", "ply 2: g1f3", "ply 3: b8c6"]
+    child = root.child_runs[1]
+    assert (child.parent_run_id, child.trace_id) == (root.id, root.id)
+    assert (child.run_type, child.session_name) == ("tool", "graders")
+    assert child.inputs == {
+        "ply": 1,
+        "side": "black",
+        "fen": record.positions[1].fen,
+        "played": "e7e5",
+    }
+    ply = grade.plies[1]
+    assert child.outputs == {
+        "best_move": "e2e4",
+        "quality": ply.quality,
+        "cp_loss": ply.cp_loss,
+        "win_pct_loss": round(ply.win_pct_loss, 2),
+        "accuracy": round(ply.accuracy, 1),
+        "eval_before": {"cp": 0},
+        "eval_after": {"cp": 0},
+        "lines": [{"eval": {"cp": 0}, "pv": ["e2e4"]}],
+    }
+    assert child.extra["metadata"]["ply"] == 1
+    assert child.extra["metadata"]["agent_run_id"] == "t-r0"
+    assert child.extra["metadata"]["fingerprint"] == GRADER_A.fingerprint
+    # From when the game's positions were queued until its later position was analysed.
+    assert (child.start_time, child.end_time) == (A0, A0 + timedelta(seconds=2))
+
+
+def test_a_ply_whose_analyses_werent_timed_ends_with_the_trace():
+    record = game_record("t", web_game("t", ITALIAN[:2]))
+    root = _trace(record, _grade(record))
+    assert {c.end_time for c in root.child_runs} == {A0 + timedelta(seconds=9)}
+
+
+def test_grades_name_their_grader_run_as_source():
+    record = game_record("t", web_game("t", ITALIAN[:4]))
+    grade = _grade(record)
+    root = _trace(record, grade)
+    entries = feedback(record, grade, GRADER_A, "g1", trace=root)
+    for entry in entries:
+        ply = entry.source_info.get("ply")
+        run = root if ply is None else root.child_runs[ply]
+        assert entry.source_run_id == str(run.id), entry.key
+    # The game's keys name the root; each agent move's keys name that move's ply.
+    assert {e.source_run_id for e in entries} == {
+        str(root.id),
+        str(root.child_runs[1].id),
+        str(root.child_runs[3].id),
+    }
+    assert {e.source_run_id for e in feedback(record, grade, GRADER_A, "g1")} == {None}
 
 
 def test_a_side_that_never_moved_gets_no_accuracy():
@@ -429,6 +529,86 @@ def test_replace_publishes_the_new_review_before_dropping_the_old():
     assert [kw["extend_trace_retention"] for kw in client.created] == [True] * 3
 
 
+def test_grades_are_written_as_model_feedback_naming_their_source_run():
+    run = RootRun("r1", "p1", T0)
+    header, _ = header_and_part()
+    client = FakeClient()
+    LangSmithStore(client).replace(
+        [run],
+        [
+            Feedback(run, "cp_loss", source_info(GRADER_A), score=3, source_run_id="ply-run"),
+            Feedback(run, "best_move", source_info(GRADER_A), value="e2e4"),
+            Feedback(run, REVIEW_KEY, source_info(GRADER_A), value=header, source_run_id="root"),
+        ],
+    )
+    assert [
+        (kw["key"], kw["feedback_source_type"], kw["source_run_id"]) for kw in client.created
+    ] == [
+        ("cp_loss", "model", "ply-run"),
+        ("best_move", "model", None),
+        (REVIEW_KEY, "model", "root"),
+    ]
+
+
+class FakeTracer:
+    """Takes a trace in one request; LangSmith's refusal reaches `on_error`, as in the SDK."""
+
+    def __init__(self, on_error, failures):
+        self.on_error, self.failures, self.sent = on_error, failures, []
+
+    def multipart_ingest(self, *, create):
+        self.sent.append(create)
+        failure = next(self.failures, None)
+        if failure is not None:
+            self.on_error(failure)
+
+
+def tracing(failures=()):
+    made = []
+
+    def tracer(on_error):
+        made.append(FakeTracer(on_error, iter(failures)))
+        return made[-1]
+
+    return made, tracer
+
+
+def test_trace_sends_the_root_and_its_children_in_one_request():
+    record = game_record("t", web_game("t", ITALIAN[:2]))
+    root = _trace(record, _grade(record))
+    made, tracer = tracing()
+    store = LangSmithStore(FakeClient(), tracer=tracer)
+    store.trace(root)
+    store.trace(root)
+    [client] = made
+    sent = client.sent[0]
+    assert [r["id"] for r in sent] == [root.id, *(c.id for c in root.child_runs)]
+    assert [r["parent_run_id"] for r in sent] == [None, root.id, root.id]
+    assert {r["session_name"] for r in sent} == {GRADER_PROJECT}
+    assert all(r["dotted_order"] and r["end_time"] for r in sent)
+    assert "child_runs" not in sent[0]
+
+
+def test_a_trace_langsmith_refuses_raises_and_the_next_one_still_goes():
+    record = game_record("t", web_game("t", ITALIAN[:2]))
+    root = _trace(record, _grade(record))
+    made, tracer = tracing([RuntimeError("403 missing permission runs:create"), None])
+    store = LangSmithStore(FakeClient(), tracer=tracer)
+    with pytest.raises(UntracedError, match=f"in {GRADER_PROJECT}: 403 missing permission"):
+        store.trace(root)
+    store.trace(root)
+    assert len(made[0].sent) == 2
+
+
+def test_the_tracing_client_reports_failed_uploads(monkeypatch):
+    monkeypatch.setattr("langsmith.Client", lambda **kw: kw)
+    errors = []
+    assert tracing_client(errors.append) == {
+        "auto_batch_tracing": False,
+        "tracing_error_callback": errors.append,
+    }
+
+
 def test_a_graded_game_round_trips_through_langsmith():
     record = game_record("t", web_game("t", ITALIAN))
     entries = feedback(record, _grade(record), GRADER_A, "g1", part_bytes=700)
@@ -602,12 +782,15 @@ def test_settle_clears_or_fails_this_graders_marks():
 
 
 class FakeStore:
-    def __init__(self, games, marks=None, threads=()):
+    def __init__(self, games, marks=None, threads=(), trace_error=None):
         self.games = games
         self.marks = marks or {}
         self.threads = list(threads)
+        self.trace_error = trace_error
         self.queries = []
+        self.traces = []
         self.writes = []
+        self.entries = []
         self.settled = []
 
     async def find_threads(self, query):
@@ -626,8 +809,14 @@ class FakeStore:
     def graded(self, run_id):
         return self.marks.get(run_id)
 
+    def trace(self, root):
+        if self.trace_error is not None:
+            raise self.trace_error
+        self.traces.append(root)
+
     def replace(self, runs, entries):
         self.writes.append(([r.id for r in runs], [e.key for e in entries]))
+        self.entries.append(list(entries))
 
     def settle(self, runs, failure):
         self.settled.append(([r.id for r in runs], failure))
@@ -686,10 +875,53 @@ async def test_a_batch_grades_each_position_once_and_writes_games_in_order():
     planned = events[1]
     assert isinstance(planned, Planned)
     assert (planned.positions, planned.workers, planned.dry_run) == (6, 4, False)
+    assert planned.grader_project == GRADER_PROJECT
     graded = [e for e in events if isinstance(e, Graded)]
     assert sorted(g.record.thread_id for g in graded) == ["a", "b"]
     assert graded[-1].positions_done == 6
     assert [g.elapsed_s for g in graded] == [1.0, 2.0]
+    # Each game is traced, then its grades name the trace's runs.
+    assert {g.trace_id for g in graded} == {str(t.id) for t in store.traces}
+    assert {t.session_name for t in store.traces} == {GRADER_PROJECT}
+    assert all(e.source_run_id for entries in store.entries for e in entries)
+
+
+async def test_a_game_whose_trace_fails_is_still_graded_without_a_source_run():
+    error = UntracedError("no runs:create")
+    store, events = FakeStore({"a": web_game("a", ITALIAN)}, trace_error=error), []
+    summary = await grade_batch(
+        Threads("p", ("a",)), store, fake_pools([], []), workers=2, report=events.append
+    )
+    assert summary.graded == 1
+    assert Untraced("a", "UntracedError: no runs:create") in events
+    [graded] = [e for e in events if isinstance(e, Graded)]
+    assert graded.trace_id is None
+    [entries] = store.entries
+    assert entries[-1].key == REVIEW_KEY
+    assert {e.source_run_id for e in entries} == {None}
+
+
+async def test_a_regrade_points_its_grades_at_its_own_trace():
+    store = FakeStore({"a": web_game("a", ITALIAN)})
+    times = iter(A0 + timedelta(seconds=i) for i in range(100))
+    for _ in range(2):
+        await grade_batch(
+            Threads("p", ("a",)),
+            store,
+            fake_pools([], []),
+            workers=1,
+            force=True,
+            grader_project="graders",
+            now=lambda: next(times),
+        )
+    first, second = store.traces
+    assert first.id != second.id
+    assert second.session_name == "graders"
+    assert second.start_time < second.end_time
+    reviews = {e.source_run_id for e in store.entries[1] if e.key in (REVIEW_KEY, PART_KEY)}
+    assert reviews == {str(second.id)}
+    moves = {e.source_run_id for e in store.entries[1] if e.key == "cp_loss"}
+    assert moves == {str(second.child_runs[1].id), str(second.child_runs[3].id)}
 
 
 async def test_a_project_batch_skips_graded_games_unless_forced():
@@ -752,6 +984,7 @@ def test_verdicts_settle_each_ungraded_game():
     events = [
         Skipped("x", "no_game"),
         Skipped("y", "graded"),
+        Untraced("a", "403"),
         Graded(record, _grade(record), 2, 2, 0.5),
     ]
     ids = ["a", "x", "y", "z", "z"]
@@ -844,6 +1077,7 @@ def test_printer_lines():
     report(Planned(GRADER_A, (), 0, 1, False))
     report(Planned(GRADER_A, (record,), 2, 2, True))
     report(Planned(GRADER_A, (record,), 2, 2, False))
+    report(Untraced("a", "UntracedError: 403"))
     report(Graded(record, _grade(record), 2, 2, 0.5))
     report(Graded(record, _grade(record), 0, 2, 0.0))
     assert lines[:3] == [
@@ -855,8 +1089,10 @@ def test_printer_lines():
     assert lines[4] == "  engine: 2 x FakeFish 1 (depth 1, multipv 1, threads 1, hash_mb 256)"
     assert lines[5] == "  a: 1 ply"
     assert lines[6].startswith("grading 1 games, 2 positions on 2 x FakeFish 1")
-    assert lines[7] == ("graded a: 1 ply, accuracy white 100.0 black - [2/2 positions, 4.0/s]")
-    assert lines[8].endswith("[0/2 positions, 0.0/s]")
+    assert lines[6].endswith(", traced to langchain-chess-grader")
+    assert lines[7].startswith("untraced a: UntracedError: 403; its grades are written without")
+    assert lines[8] == ("graded a: 1 ply, accuracy white 100.0 black - [2/2 positions, 4.0/s]")
+    assert lines[9].endswith("[0/2 positions, 0.0/s]")
 
 
 # the command
@@ -876,6 +1112,7 @@ def test_grade_command_end_to_end(monkeypatch, tmp_path):
     assert f"x {FAKE_ENGINE_NAME} (depth 1," in result.output
     assert "done: 1 graded, 0 skipped" in result.output
     assert store.writes[0][1][-1] == REVIEW_KEY
+    assert store.traces[0].session_name == GRADER_PROJECT
 
     result = CliRunner().invoke(
         app, ["grade", "--project", "proj", "--thread", "a", "--engine", engine, "--dry-run"]
@@ -890,10 +1127,13 @@ def test_grade_command_as_a_sandbox_job(monkeypatch, tmp_path):
     monkeypatch.setattr(main, "make_client", lambda: "client")
     monkeypatch.setattr("langchain_chess_cli.grade.store.LangSmithStore", lambda client: store)
     monkeypatch.setattr(main, "delete_own_sandbox", lambda echo: deleted.append(echo))
+    monkeypatch.setenv("LCCHESS_GRADER_PROJECT", "graders")
     args = ["grade", "--project", "proj", "--engine", fake_engine(tmp_path), "--depth", "1"]
     result = CliRunner().invoke(app, [*args, "--thread", "a", "--thread", "b", "--sandbox-job"])
     assert result.exit_code == 0, result.output
     assert "done: 1 graded, 1 skipped" in result.output
+    assert "traced to graders" in result.output
+    assert store.traces[0].session_name == "graders"
     assert store.settled == [([], job.NO_GAME)]
     assert len(deleted) == 1
 

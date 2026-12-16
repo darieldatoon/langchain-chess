@@ -85,11 +85,15 @@ export function gradeCommand(target: Target, force: boolean): string {
 }
 
 const BOXES = "/api/v2/sandboxes/boxes";
-// What `lcchess grade --sandbox-job` does as the viewer: read the game, replace its feedback,
-// settle the mark, delete its sandbox. A ceiling on the viewer's own access, never more.
-// Grades extend their game's retention, so LangSmith reads the usage limits (`workspaces:read`) first.
+// What `lcchess grade --sandbox-job` does as the viewer: read the game, trace the grading to the
+// grader project (creating it the first time), replace its feedback, settle the mark, delete its
+// sandbox. A ceiling on the viewer's own access, never more: a viewer who can't trace still gets
+// grades, without a link to the grader run. Grades extend their game's retention, so LangSmith
+// reads the usage limits (`workspaces:read`) first.
 const PERMISSIONS = [
   "projects:read",
+  "projects:create",
+  "runs:create",
   "runs:read",
   "runs:read-outputs",
   "feedback:read",

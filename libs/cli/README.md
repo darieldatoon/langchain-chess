@@ -153,7 +153,8 @@ repo root:
 ## Grade games
 
 `lcchess grade` replays games from their traces, grades every move with a UCI engine, and writes
-the grades back to the traces as LangSmith feedback. The [review app](../../apps/review) shows
+the grades back to the traces as LangSmith feedback. Each game's grading is itself traced, so
+every grade links to the grader run it came from. The [review app](../../apps/review) shows
 them.
 
 ```sh
@@ -169,7 +170,7 @@ uv run --all-packages --env-file .env lcchess grade --environment production \
 ```
 
 ```text
-grading 1 games, 17 positions on 15 x Stockfish 19 (depth 16, multipv 1, threads 1, hash_mb 256)
+grading 1 games, 17 positions on 15 x Stockfish 19 (depth 16, multipv 1, threads 1, hash_mb 256), traced to langchain-chess-grader
 graded 01a0dc37-...: 16 plies, accuracy white 62.2 black 99.3 [17/17 positions, 15.9/s]
 done: 1 graded, 0 skipped
 ```
@@ -180,10 +181,12 @@ flowchart LR
   replay --> dedupe["Deduplicate positions<br/>across the batch"]
   dedupe --> sf["Stockfish workers"]
   sf --> grades["Grade each move:<br/>best … blunder, cp loss,<br/>accuracy"]
+  grades --> trace[("stockfish-grader trace<br/>in the grader project:<br/>a child run per ply")]
   grades --> turn["Per turn: move_quality,<br/>cp_loss, win_pct_loss, best_move"]
   grades --> game["Last turn: accuracy_white,<br/>accuracy_black, game_review_part,<br/>game_review"]
   turn --> fb[("LangSmith feedback")]
   game --> fb
+  fb -. "source run" .-> trace
 ```
 
 - **Which project.** `--environment` picks the `langchain-chess` agent's environment and grades
@@ -199,6 +202,17 @@ flowchart LR
   `blunder`, and `cp_loss` is how many centipawns (hundredths of a pawn) the move gave away. Moves that came in as input (yours, in the web UI) count toward `game_review` and
   the accuracies but get no per-turn feedback. Every entry's source info records the engine, the
   settings and their fingerprint.
+- **The grader trace.** Each graded game gets one `stockfish-grader` trace holding the engine,
+  settings and fingerprint, with one child run per ply holding that move's analysis (position,
+  best move, evaluations before and after, cp loss, win% loss, quality, the engine's lines). Every
+  grade is feedback of source type `model` whose source run is its ply's child; the accuracies
+  and the review name the root. The traces go to their own project, `langchain-chess-grader`
+  (`--grader-project` or `LCCHESS_GRADER_PROJECT`), not the agent's, so they don't count as agent
+  runs. A regrade traces again and its grades name the new trace. If LangSmith refuses the trace
+  (the project can't be created, or the key lacks `runs:create`), the grades are still written,
+  without a source run, and the output says so with an `untraced` line. LangSmith's feedback
+  panel on the agent's run still shows the grades as created by the user whose key wrote them;
+  the source run is in the feedback's API record (`feedback_source.metadata.__run`).
 - **The review** the review app draws is a `game_review` header and `game_review_part` entries
   of up to 16 KiB each. LangSmith stores a feedback value over its cap (20 KiB by default) as
   null, so one entry can't hold a long game. A regrade reads its parts and header back before
@@ -208,6 +222,7 @@ flowchart LR
 - **From the review app.** The app's Analyze button runs `lcchess grade --thread <id>
   --sandbox-job` in a LangSmith sandbox. `--sandbox-job` settles the app's `grade_status` mark
   (cleared on success, `failed` with the log's last lines otherwise), then deletes its own sandbox.
+  It traces the grader run with the viewer's delegated access, like everything else it does.
 
 ## Test
 

@@ -44,8 +44,8 @@ flowchart LR
 1. It marks the game with `grade_status: analyzing` feedback, so every viewer sees it.
 2. It creates a sandbox named `lcchess-grade-<thread id>` from the `langchain-chess-grader`
    snapshot, with [access delegation](https://docs.langchain.com/langsmith/sandbox-permissions)
-   limited to reading runs and replacing feedback. No API key goes into it: the sandbox calls
-   LangSmith as you.
+   limited to reading runs, tracing the grader run to the `langchain-chess-grader` project, and
+   replacing feedback. No API key goes into it: the sandbox calls LangSmith as you.
 3. It launches `lcchess grade --thread <id> --sandbox-job` in the background.
 
 The grader writes the grades, clears the mark (or marks it `failed` with its log's last lines),
@@ -60,6 +60,7 @@ sequenceDiagram
   app->>ls: grade_status: analyzing
   app->>ls: create sandbox (snapshot, delegation)
   app->>box: execute: nohup lcchess grade … &
+  box->>ls: stockfish-grader trace (grader project), as you
   box->>ls: game_review, its parts + per-move feedback, as you
   box->>ls: clear grade_status
   box->>ls: delete own sandbox
@@ -67,7 +68,9 @@ sequenceDiagram
 ```
 
 It needs Sandboxes on your plan, `sandboxes:create` and feedback write access, and the
-snapshot in the workspace. Build the snapshot once with `mise run review:snapshot` (it needs
+snapshot in the workspace. Linking each grade to its grader run also takes `runs:create`, and
+`projects:create` the first time, when the grader project doesn't exist yet. Without them the
+grades are still written, unlinked, and the job's log says so. Build the snapshot once with `mise run review:snapshot` (it needs
 `LANGSMITH_API_KEY` in `.env`); pushes to `main` that change the grader rebuild it
 ([`.github/workflows/deploy-grader.yml`](../../.github/workflows/deploy-grader.yml)). The image,
 [`docker/grader.Dockerfile`](../../docker/grader.Dockerfile), is built inside a LangSmith

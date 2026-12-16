@@ -177,7 +177,12 @@ describe("analyze", () => {
       idle_ttl_seconds: 900,
       access_delegation: {
         mode: "EXPLICIT",
-        permissions: expect.arrayContaining(["feedback:create", "workspaces:read"]),
+        permissions: expect.arrayContaining([
+          "feedback:create",
+          "workspaces:read",
+          "runs:create",
+          "projects:create",
+        ]),
       },
     });
     expect(bodies[`POST /api/v2/sandboxes/${BOX}/execute`]).toEqual({

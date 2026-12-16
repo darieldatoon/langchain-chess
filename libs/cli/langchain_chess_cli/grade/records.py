@@ -4,12 +4,15 @@ import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from langchain_chess.engine import Grader
 from langchain_chess.grading import GameGrade, eval_json, first_runs, positions
 from langchain_chess.grading import Position as GradedPosition
 from langchain_chess.state import JSONValue, Outcome
+
+if TYPE_CHECKING:
+    from langsmith.run_trees import RunTree
 
 GRADER = "lcchess grade"
 REVIEW_KEY = "game_review"
@@ -88,6 +91,8 @@ class Feedback:
     source_info: dict[str, JSONValue]
     score: float | None = None
     value: str | dict[str, JSONValue] | None = None
+    source_run_id: str | None = None
+    """The grader run the grade came from; None when that run couldn't be traced."""
 
 
 def source_info(grader: Grader, **extra: JSONValue) -> dict[str, JSONValue]:
@@ -106,33 +111,41 @@ def feedback(
     grader: Grader,
     generation: str,
     part_bytes: int = PART_BYTES,
+    trace: "RunTree | None" = None,
 ) -> tuple[Feedback, ...]:
     """Per-move keys on each agent turn's run; the game's on its last run, the review's header last.
 
     The header is the marker that a game is graded, so a write cut short is redone. `generation`
-    ties the header to its parts, so a reader never mixes two gradings.
+    ties the header to its parts, so a reader never mixes two gradings. With the game's grader
+    `trace`, each move's keys name its ply's run as their source, and the game's the root.
     """
+    root = None if trace is None else str(trace.id)
+    plies: list[str | None] = (
+        [None] * len(grade.plies) if trace is None else [str(c.id) for c in trace.child_runs]
+    )
     entries: list[Feedback] = []
     for ply, turn_id in zip(grade.plies, record.turn_ids, strict=True):
         if turn_id is None:
             continue
-        run, info = record.ply_runs[ply.ply], source_info(grader, ply=ply.ply)
+        run, source = record.ply_runs[ply.ply], plies[ply.ply]
+        info = source_info(grader, ply=ply.ply)
         entries += [
-            Feedback(run, "move_quality", info, value=ply.quality),
-            Feedback(run, "cp_loss", info, score=ply.cp_loss),
-            Feedback(run, "win_pct_loss", info, score=round(ply.win_pct_loss, 2)),
-            Feedback(run, "best_move", info, value=ply.best_move),
+            Feedback(run, "move_quality", info, value=ply.quality, source_run_id=source),
+            Feedback(run, "cp_loss", info, score=ply.cp_loss, source_run_id=source),
+            Feedback(
+                run, "win_pct_loss", info, score=round(ply.win_pct_loss, 2), source_run_id=source
+            ),
+            Feedback(run, "best_move", info, value=ply.best_move, source_run_id=source),
         ]
-    info = source_info(grader)
+    info, last = source_info(grader), record.last_run
     for side in ("white", "black"):
         accuracy = grade.accuracy[side]
         if accuracy is not None:
-            entries.append(
-                Feedback(record.last_run, f"accuracy_{side}", info, score=round(accuracy, 1))
-            )
+            score = round(accuracy, 1)
+            entries.append(Feedback(last, f"accuracy_{side}", info, score, source_run_id=root))
     header, parts = review(record, grade, grader, generation, part_bytes)
-    entries += [Feedback(record.last_run, PART_KEY, info, value=part) for part in parts]
-    entries.append(Feedback(record.last_run, REVIEW_KEY, info, value=header))
+    entries += [Feedback(last, PART_KEY, info, value=p, source_run_id=root) for p in parts]
+    entries.append(Feedback(last, REVIEW_KEY, info, value=header, source_run_id=root))
     return tuple(entries)
 
 

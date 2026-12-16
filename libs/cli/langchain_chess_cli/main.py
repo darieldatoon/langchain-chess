@@ -14,6 +14,7 @@ import typer
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Checkpointer
 
+from langchain_chess_cli.grade.trace import GRADER_PROJECT
 from langchain_chess_cli.options import overlay
 from langchain_chess_systemone.agent import build_agent
 from langchain_chess_systemone.settings import ChessContext, load_file
@@ -306,6 +307,13 @@ def grade(
     workers: Annotated[
         int | None, typer.Option(min=1, help="Engines in parallel (default: cores / threads).")
     ] = None,
+    grader_project: Annotated[
+        str,
+        typer.Option(
+            envvar="LCCHESS_GRADER_PROJECT",
+            help="The project the grader traces each game's grading to; its grades link there.",
+        ),
+    ] = GRADER_PROJECT,
     sandbox_job: Annotated[
         bool,
         typer.Option(
@@ -356,6 +364,7 @@ def grade(
             workers=workers or max(1, (os.cpu_count() or 1) // engine_threads),
             force=force,
             dry_run=dry_run,
+            grader_project=grader_project,
             report=report,
         )
 
