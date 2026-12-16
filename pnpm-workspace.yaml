@@ -35,8 +35,5 @@ catalog:
   vitest: 5.1.2
 overrides:
   vite@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"
+  # Vite+ stands in for vite, so accept it wherever a package declares vite as a peer.
+  "vite:peer": "*"
