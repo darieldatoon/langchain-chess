@@ -8,7 +8,7 @@ license = "MIT"
 authors = [{ name = "Dariel Dato-on" }]
 dependencies = [
     "langchain-chess",
-    "langchain-typesafe>=0.0.1a3",
+    "langchain-typesafe>=0.1.0",
 ]
 
 [build-system]

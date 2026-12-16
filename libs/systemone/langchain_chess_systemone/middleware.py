@@ -311,7 +311,7 @@ class SystemOneMiddleware(ChessMiddleware):
             if skipped or uci is None
             else self._played_result(frozen, uci),
         }
-        return meta  # ty: ignore[invalid-return-type]
+        return meta  # ty: ignore[invalid-explicit-return]
 
     def turn_calls(self, state: Mapping[str, Any]) -> list[Call]:
         frozen = self._current(state)

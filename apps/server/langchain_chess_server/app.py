@@ -5,7 +5,7 @@ clear of its API (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, ..
 middleware wraps the Agent Server's routes too.
 """
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -18,7 +18,7 @@ from langchain_chess_server.studio import MarkStudioRequests
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
     """The Agent Server merges this app's lifespan with its own, so graph clients close too."""
     try:
         yield

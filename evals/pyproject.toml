@@ -9,9 +9,9 @@ classifiers = ["Private :: Do Not Upload"]
 dependencies = [
     "langchain-chess",
     "langchain-chess-systemone",
-    "langsmith>=0.14.9",
-    "typer>=0.27",
-    "zstandard>=0.23",
+    "langsmith>=0.17.0",
+    "typer>=0.29.3",
+    "zstandard>=0.26.0",
 ]
 
 [project.scripts]

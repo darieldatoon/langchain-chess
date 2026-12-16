@@ -404,7 +404,9 @@ def _mapping(data: object) -> Mapping[str, Any]:
 def _lenient_field(name: str) -> Any:
     info = ChessContext.model_fields[name]
     field = Field(description=info.description, json_schema_extra=info.json_schema_extra)
-    return Annotated[info.annotation | None, field]
+    # Built at runtime: Pydantic types the annotation as a TypeForm, which ty rejects here.
+    annotation: Any = info.annotation
+    return Annotated[annotation | None, field]
 
 
 _INPUT_FIELDS = {name: _lenient_field(name) for name in ChessContext.model_fields}

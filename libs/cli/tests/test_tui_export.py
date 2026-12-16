@@ -73,9 +73,9 @@ def test_the_pgn_has_the_web_apps_headers_and_comments():
         ("Termination", "Normal"),
         ("Annotator", "LangChain Chess"),
     ]
-    assert game.comment == "Jev · Thread t"
+    assert game.comments == ["Jev · Thread t"]
     assert [m.uci() for m in game.mainline_moves()] == SICILIAN
-    assert game.end().comment == "B30 Sicilian Defense: Old Sicilian"
+    assert game.end().comments == ["B30 Sicilian Defense: Old Sicilian"]
     assert pgn.endswith("1-0\n")
 
 
@@ -91,14 +91,14 @@ def test_a_custom_root_sets_up_the_position():
     assert game.headers["Date"] == "????.??.??"
     assert game.headers["Result"] == "*"
     assert game.headers["Termination"] == "Unterminated"
-    assert game.comment == ""
+    assert game.comments == []
     assert game.end().board().piece_at(chess.A8) == chess.Piece(chess.QUEEN, chess.WHITE)
 
 
 def test_an_opening_at_the_root_joins_the_leading_comment():
     opening = Opening("B20", "Sicilian Defense", 0)
     pgn = to_pgn({}, white="W", black="B", comment="Thread t", opening=opening)
-    assert read(pgn).comment == "Thread t B20 Sicilian Defense"
+    assert read(pgn).comments == ["Thread t B20 Sicilian Defense"]
 
 
 def test_pgn_date_before_any_call():

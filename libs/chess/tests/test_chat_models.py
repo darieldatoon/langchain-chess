@@ -19,7 +19,7 @@ def test_the_output_budget_leaves_a_small_window_half_its_input():
     assert output_budget(None, 100_000) == MAX_TOKENS
 
 
-@pytest.mark.parametrize(("spec", "ceiling"), [("openai:gpt-4-turbo", 4096), ("gpt-4o", 16384)])
+@pytest.mark.parametrize(("spec", "ceiling"), [("openai:gpt-4.1", 32768), ("gpt-4o", 16384)])
 def test_native_models_stay_within_their_output_limit(monkeypatch, spec, ceiling):
     monkeypatch.delenv("LANGSMITH_GATEWAY", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
@@ -50,26 +50,26 @@ def test_gateway_models_get_an_input_limit_that_fits_their_window(gateway):
 def test_a_bare_name_gets_the_same_budget_as_its_qualified_spec(monkeypatch):
     monkeypatch.delenv("LANGSMITH_GATEWAY", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
-    assert chat_model("gpt-4").max_tokens == chat_model("openai:gpt-4").max_tokens == 4096
+    assert chat_model("gpt-4o").max_tokens == chat_model("openai:gpt-4o").max_tokens == 16384
 
 
 def test_a_native_input_limit_leaves_room_for_the_output_budget(monkeypatch):
     monkeypatch.delenv("LANGSMITH_GATEWAY", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
-    gpt4 = chat_model("openai:gpt-4")
-    assert gpt4.max_tokens == 4096
-    assert gpt4.profile["max_input_tokens"] == 8192 - 4096
-    assert gpt4.profile["max_output_tokens"] == 8192
+    gpt4o = chat_model("openai:gpt-4o")
+    assert gpt4o.max_tokens == 16384
+    assert gpt4o.profile["max_input_tokens"] == 128_000 - 16384
+    assert gpt4o.profile["max_output_tokens"] == 16384
 
 
 @pytest.mark.parametrize(
-    ("spec", "ceiling"),
-    [("langsmith:openai/gpt-4-turbo", 4096), ("langsmith:openai/gpt-4o", 16384)],
+    ("spec", "ceiling", "window"),
+    [("langsmith:openai/gpt-4.1", 32768, 1_000_000), ("langsmith:openai/gpt-4o", 16384, 128_000)],
 )
-def test_gateway_models_stay_within_their_vendors_output_limit(gateway, spec, ceiling):
+def test_gateway_models_stay_within_their_vendors_output_limit(gateway, spec, ceiling, window):
     model = chat_model(spec)
     assert model.max_tokens == ceiling
-    assert model.profile == {"max_input_tokens": 128_000 - ceiling}
+    assert model.profile == {"max_input_tokens": window - ceiling}
 
 
 def test_a_gateway_model_without_an_installed_vendor_keeps_the_cap(gateway):

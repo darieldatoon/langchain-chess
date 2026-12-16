@@ -9,7 +9,7 @@ traceable spans sit between the node and the provider call, and nothing would be
 import contextlib
 import contextvars
 import threading
-from collections.abc import Iterator
+from collections.abc import Generator
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -66,7 +66,7 @@ class CallRecorder(BaseCallbackHandler):
         self._pending: dict[UUID, _Pending] = {}
 
     @contextlib.contextmanager
-    def sink(self, kind: CallKind = "llm") -> Iterator[list[Call]]:
+    def sink(self, kind: CallKind = "llm") -> Generator[list[Call]]:
         sink = _Sink(kind=kind, calls=[])
         token = _SINK.set(sink)
         try:

@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import httpx2
+from langchain_core.messages import UsageMetadata
 from langchain_typesafe import Choice
 from langchain_typesafe.client import TypeSafeAPIError
 from langchain_typesafe.types import (
@@ -13,7 +14,6 @@ from langchain_typesafe.types import (
     ClassifierResponse,
     NoulAnswer,
     ScoreAnswer,
-    Usage,
 )
 
 from langchain_chess_systemone.types import (
@@ -144,10 +144,17 @@ class FakeTypeSafeClient:
                 )
             else:
                 answers[name] = NoulAnswer(type="noul", noul=0.25)
-        return ClassifierResponse(
-            model=self.model,
-            answers=answers,
-            usage=Usage(input_tokens=self.input_tokens, output_tokens=self.output_tokens),
+        return ClassifierResponse(model=self.model, answers=answers, usage=self._usage())
+
+    def _usage(self) -> UsageMetadata | None:
+        """No input count stands for a classifier that reports no usage."""
+        if self.input_tokens is None:
+            return None
+        output = self.output_tokens or 0
+        return UsageMetadata(
+            input_tokens=self.input_tokens,
+            output_tokens=output,
+            total_tokens=self.input_tokens + output,
         )
 
     def invoke(self, input: ClassifierRequest, config: Any = None) -> ClassifierResponse:

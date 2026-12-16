@@ -14,21 +14,17 @@ langchain-chess-evals = { workspace = true }
 
 [dependency-groups]
 dev = [
-    "ruff>=0.16",
-    "ty>=0.0.82",
-    "pytest>=9.1",
-    "pytest-asyncio>=1.4",
-    "pytest-cov>=7",
-    "langgraph-cli[inmem]==0.4.40",
-    "httpx>=0.28.1",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "pytest-cov>=7.1",
+    "langgraph-cli[inmem]==0.5.2",
+    "httpx>=0.29.0",
     "pytest-textual-snapshot>=1.0.0",
-    "pytest-xdist>=3.8",
-    "playwright>=1.63,<2",
+    "pytest-xdist>=3.9",
+    "playwright>=1.66,<2",
 ]
-
-[tool.uv]
-# langchain-typesafe is still an alpha release
-prerelease = "if-necessary"
 
 [tool.ruff]
 line-length = 100
@@ -54,7 +50,7 @@ include = ["libs", "apps/server", "evals"]
 # Tests build state and requests from loose dict literals; the packages stay strict.
 [[tool.ty.overrides]]
 include = ["**/tests/**"]
-rules = { invalid-argument-type = "ignore", invalid-assignment = "ignore", not-subscriptable = "ignore", unresolved-attribute = "ignore", invalid-key = "ignore" }
+rules = { invalid-argument-type = "ignore", invalid-assignment = "ignore", not-subscriptable = "ignore", missing-attribute = "ignore", missing-union-attribute = "ignore", invalid-typed-dict-key = "ignore" }
 
 [tool.pytest.ini_options]
 testpaths = [
@@ -65,6 +61,7 @@ testpaths = [
     "evals/tests",
 ]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "live: hits the real LLM Gateway (run with -m live --no-cov)",
     "e2e: drives the web UI in a browser (mise run test:e2e)",

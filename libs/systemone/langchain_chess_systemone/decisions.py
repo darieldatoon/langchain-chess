@@ -6,8 +6,9 @@ stay in `GatewayRanker` for every System 1 model. Calls go through LangChain's
 `OpenAIDecisions`, never the HTTP endpoint directly.
 """
 
-from typing import Any
+from typing import Any, cast
 
+from langchain_core.messages import UsageMetadata
 from langchain_openai import decisions as od
 from langchain_typesafe import Choice, Noul, Score
 from langchain_typesafe.types import (
@@ -16,7 +17,6 @@ from langchain_typesafe.types import (
     ClassifierResponse,
     NoulAnswer,
     ScoreAnswer,
-    Usage,
 )
 
 PREFIX = "openai/"
@@ -52,8 +52,11 @@ def to_decisions(request: ClassifierRequest) -> od.DecisionRequest:
                 levels=[od.Level(label=_text(level)) for level in question.criteria],
             )
         else:
+            # The ranker never asks Box questions.
+            assert isinstance(question, Noul)
             questions[name] = _predicate(question)
-    return {"input": request["state"], "questions": questions}
+    # The ranker's state is always a dict; TypeSafe's State type also admits other Mappings.
+    return {"input": cast("od.State", request["state"]), "questions": questions}
 
 
 def from_decisions(response: od.DecisionResponse) -> ClassifierResponse:
@@ -79,10 +82,19 @@ def from_decisions(response: od.DecisionResponse) -> ClassifierResponse:
                 )
             case od.PredicateAnswer():
                 answers[name] = NoulAnswer(type="noul", noul=answer.probability)
-    usage = Usage(
-        input_tokens=response.usage.input_tokens, output_tokens=response.usage.output_tokens
+    return ClassifierResponse(model=response.model, answers=answers, usage=_usage(response.usage))
+
+
+def _usage(usage: od.Usage) -> UsageMetadata | None:
+    """TypeSafe's usage has no unknown count, so an unreported input count reports no usage."""
+    if usage.input_tokens is None:
+        return None
+    output = usage.output_tokens or 0
+    return UsageMetadata(
+        input_tokens=usage.input_tokens,
+        output_tokens=output,
+        total_tokens=usage.input_tokens + output,
     )
-    return ClassifierResponse(model=response.model, answers=answers, usage=usage)
 
 
 class DecisionsClassifier:

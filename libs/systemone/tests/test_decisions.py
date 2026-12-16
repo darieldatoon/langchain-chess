@@ -91,7 +91,12 @@ def test_answers_become_typesafe_answers_and_a_refusal_is_dropped():
         ),
         "tactic": NoulAnswer(type="noul", noul=0.25),
     }
-    assert (out.model, out.usage.input_tokens, out.usage.output_tokens) == ("gpt-6-luna", 120, 0)
+    assert out.model == "gpt-6-luna"
+    assert out.usage == {"input_tokens": 120, "output_tokens": 0, "total_tokens": 120}
+
+
+def test_unreported_usage_stays_unreported():
+    assert from_decisions(response({}, input_tokens=None)).usage is None
 
 
 class FakeDecisions:

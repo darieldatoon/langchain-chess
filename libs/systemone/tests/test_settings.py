@@ -114,5 +114,6 @@ def test_every_setting_has_a_plain_name_and_a_tooltip():
     labels = [extra["x-label"] for extra in extras.values()]
     assert len(set(labels)) == len(labels)
     for name, extra in extras.items():
-        assert extra["x-help"].endswith("."), name
-        assert "`" not in extra["x-help"], name
+        tooltip = str(extra["x-help"])
+        assert tooltip.endswith("."), name
+        assert "`" not in tooltip, name

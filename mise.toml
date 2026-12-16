@@ -176,7 +176,7 @@ run = "uv run --all-packages --env-file .env python -m langchain_chess.efforts"
 description = "Build and push the agent image to the langchain-chess agent's production environment"
 # The UI ships separately, to GitHub Pages. Deploy from CI: `langgraph deploy` sends .env as the
 # deployment's secrets, and a local .env names the local environment.
-run = "uv run --all-packages langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --deployment-type dev"
+run = "uv run --all-packages langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --agent-server-type dev"
 
 [tasks."agent:tag"]
 description = "Tag the positions dataset and the agent's tracing projects to the langchain-chess agent"

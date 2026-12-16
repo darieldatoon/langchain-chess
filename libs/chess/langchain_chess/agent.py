@@ -80,7 +80,7 @@ def create_chess_agent(
     forced_move: bool = True,
     seed: int = 0,
     fixed_topology: bool = False,
-    context_schema: type | None = None,
+    context_schema: type[Any] | None = None,
     checkpointer: Checkpointer | None = None,
     name: str | None = None,
 ) -> CompiledStateGraph:
