@@ -1,5 +1,9 @@
 @import "@langchain/macaw-components/styles.css";
 @import "@langchain-chess/chess-ui/styles.css";
-
-@tailwind components;
-@tailwind utilities;
+/* Tailwind's theme and the utilities our own markup uses, without its preflight: Macaw's
+   stylesheet already ships the base styles. Its preset maps the semantic classes to tokens. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@config "@langchain/macaw-components/tailwind-preset";
+/* Sources under this package are found on their own; the shared components are not. */
+@source "../../../packages/chess-ui/src";

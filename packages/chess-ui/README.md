@@ -20,24 +20,21 @@ its own. See a change by running either app.
 ```
 
 ```css
-/* the app's stylesheet: Macaw's tokens first, then this package's board colours */
+/* the app's stylesheet: Macaw's tokens and base styles first, then this package's board colours */
 @import "@langchain/macaw-components/styles.css";
 @import "@langchain-chess/chess-ui/styles.css";
 
-@tailwind components;
-@tailwind utilities;
+/* Tailwind 4's theme and utilities, without its preflight: Macaw ships the base styles */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@config "@langchain/macaw-components/tailwind-preset";
+/* Tailwind finds the app's own sources; point it at this package too or its classes are missing */
+@source "../../../packages/chess-ui/src";
 ```
 
-PostCSS runs Tailwind with that config, as in
-[`apps/web/postcss.config.cjs`](../../apps/web/postcss.config.cjs).
-
-```js
-// tailwind.config.cjs: Macaw's preset, and scan this package too or its classes are purged
-module.exports = {
-  content: ["./src/**/*.{ts,tsx}", "../../packages/chess-ui/src/**/*.{ts,tsx}"],
-  presets: [require("@langchain/macaw-components/tailwind-preset")],
-};
-```
+PostCSS runs `@tailwindcss/postcss`, as in
+[`apps/web/postcss.config.cjs`](../../apps/web/postcss.config.cjs). There is no
+`tailwind.config.cjs`: the stylesheet holds the whole setup.
 
 ```tsx
 import { TooltipProvider } from "@langchain/macaw-components/Tooltip";
