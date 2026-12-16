@@ -3,131 +3,144 @@
 lockfile_version = 2
 
 [[tools."github:Disservin/fastchess"]]
-version = "v1.8.2-alpha"
+version = "v1.8.3-alpha"
 backend = "github:Disservin/fastchess"
-specifiers = ["v1.8.2-alpha"]
+specifiers = ["v1.8.3-alpha"]
 
 [tools."github:Disservin/fastchess"."platforms.linux-arm64"]
-checksum = "sha256:fe079f8784394488baa199d4196768e46ccab0b31741d67c9cd70db0a237a494"
-url = "https://github.com/Disservin/fastchess/releases/download/v1.8.2-alpha/fastchess-linux-arm64.tar"
-url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/490616835"
+checksum = "sha256:93a3556493e50b63f8bdab1300135792eff71c0cebb45a1f086dfc57502601af"
+checksum_source = "mise-versions"
+url = "https://github.com/Disservin/fastchess/releases/download/v1.8.3-alpha/fastchess-linux-arm64.tar"
+url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/721650782"
 
 [tools."github:Disservin/fastchess"."platforms.linux-arm64-musl"]
-checksum = "sha256:fe079f8784394488baa199d4196768e46ccab0b31741d67c9cd70db0a237a494"
-url = "https://github.com/Disservin/fastchess/releases/download/v1.8.2-alpha/fastchess-linux-arm64.tar"
-url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/490616835"
+checksum = "sha256:93a3556493e50b63f8bdab1300135792eff71c0cebb45a1f086dfc57502601af"
+checksum_source = "mise-versions"
+url = "https://github.com/Disservin/fastchess/releases/download/v1.8.3-alpha/fastchess-linux-arm64.tar"
+url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/721650782"
 
 [tools."github:Disservin/fastchess"."platforms.linux-x64"]
-checksum = "sha256:1003f920bebe841acdab5e6d7871e93171a4586857b3ec91c21ef5777f26ff96"
-url = "https://github.com/Disservin/fastchess/releases/download/v1.8.2-alpha/fastchess-linux-x86-64.tar"
-url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/490616789"
+checksum = "sha256:7ab4879eda78de88f210d87c04c65f9ea274d20e18d4f1745c6a3ddd8ef35d7e"
+checksum_source = "mise-versions"
+url = "https://github.com/Disservin/fastchess/releases/download/v1.8.3-alpha/fastchess-linux-x86-64.tar"
+url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/721650784"
 
 [tools."github:Disservin/fastchess"."platforms.linux-x64-musl"]
-checksum = "sha256:1003f920bebe841acdab5e6d7871e93171a4586857b3ec91c21ef5777f26ff96"
-url = "https://github.com/Disservin/fastchess/releases/download/v1.8.2-alpha/fastchess-linux-x86-64.tar"
-url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/490616789"
+checksum = "sha256:7ab4879eda78de88f210d87c04c65f9ea274d20e18d4f1745c6a3ddd8ef35d7e"
+checksum_source = "mise-versions"
+url = "https://github.com/Disservin/fastchess/releases/download/v1.8.3-alpha/fastchess-linux-x86-64.tar"
+url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/721650784"
 
 [tools."github:Disservin/fastchess"."platforms.macos-arm64"]
-checksum = "sha256:a736371b1df3d7c67d4288dee66f6bb4e7e8193a945639c8a1d0aabfa612b551"
-url = "https://github.com/Disservin/fastchess/releases/download/v1.8.2-alpha/fastchess-mac-arm64.tar"
-url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/490616671"
+checksum = "sha256:f7a812354d5c5944c0c8070c6fc492077589f98560412a977bb077cee4f441d8"
+checksum_source = "mise-versions"
+url = "https://github.com/Disservin/fastchess/releases/download/v1.8.3-alpha/fastchess-mac-arm64.tar"
+url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/721650715"
 
 [tools."github:Disservin/fastchess"."platforms.macos-x64"]
-checksum = "sha256:c97c62cdfc52449b901238c7326de5e416434f0f98c979b6e16129c5d41affcc"
-url = "https://github.com/Disservin/fastchess/releases/download/v1.8.2-alpha/fastchess-mac-x86-64.tar"
-url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/490616834"
+checksum = "sha256:2a9553621333133536154d07efa9d143a46c211755e760296493ee8d4f2810af"
+checksum_source = "mise-versions"
+url = "https://github.com/Disservin/fastchess/releases/download/v1.8.3-alpha/fastchess-mac-x86-64.tar"
+url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/721650709"
 
 [tools."github:Disservin/fastchess"."platforms.windows-x64"]
-checksum = "sha256:007ce550dc809510b34622a1aeb43fd443d40284045bef5c1bc39c8941114143"
-url = "https://github.com/Disservin/fastchess/releases/download/v1.8.2-alpha/fastchess-windows-x86-64.zip"
-url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/490616746"
+checksum = "sha256:e4c66cceec4122d0638022da55e6841487a1dd9a4819685893749dbd7c645033"
+checksum_source = "mise-versions"
+url = "https://github.com/Disservin/fastchess/releases/download/v1.8.3-alpha/fastchess-windows-x86-64.zip"
+url_api = "https://api.github.com/repos/Disservin/fastchess/releases/assets/721650799"
 
 [[tools."github:SocketDev/sfw-free"]]
-version = "1.15.2"
+version = "1.16.1"
 backend = "github:SocketDev/sfw-free"
-specifiers = ["1.15.2"]
+specifiers = ["1.16.1"]
 
 [tools."github:SocketDev/sfw-free"."platforms.linux-arm64"]
-checksum = "sha256:d3e5490e7a1315ff2ba9bcc903d9d57de042d8dcde83dde1d59536725a470946"
-url = "https://github.com/SocketDev/sfw-free/releases/download/v1.15.2/sfw-free-linux-arm64"
-url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/566326113"
+checksum = "sha256:2e49fcb3246093983bb3468abf392d74f6883de6c40658842d84f4ffc8d42a4e"
+url = "https://github.com/SocketDev/sfw-free/releases/download/v1.16.1/sfw-free-linux-arm64"
+url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/819652585"
 provenance = "github-attestations"
 
 [tools."github:SocketDev/sfw-free"."platforms.linux-arm64-musl"]
-checksum = "sha256:13f432d267c9246b4dbd741493e7b40fa71c408223f7ef8360c8c0fce1e8130c"
-url = "https://github.com/SocketDev/sfw-free/releases/download/v1.15.2/sfw-free-musl-linux-arm64"
-url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/566326114"
+checksum = "sha256:ccaef73f43d293ce8463a6722c370f92bf42439c16c00e6d1269fd7b2ef96262"
+url = "https://github.com/SocketDev/sfw-free/releases/download/v1.16.1/sfw-free-musl-linux-arm64"
+url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/819652595"
 provenance = "github-attestations"
 
 [tools."github:SocketDev/sfw-free"."platforms.linux-x64"]
-checksum = "sha256:fea8171808f9d913635c8f55fa70f7e72451cd38b0fca3d694e12ee1a9d7fc68"
-url = "https://github.com/SocketDev/sfw-free/releases/download/v1.15.2/sfw-free-linux-x86_64"
-url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/566326111"
+checksum = "sha256:302353af088475ef0aa85afaffe67ef42bd564c437208c92c6a753bc3c4c901d"
+url = "https://github.com/SocketDev/sfw-free/releases/download/v1.16.1/sfw-free-linux-x86_64"
+url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/819652589"
 provenance = "github-attestations"
 
 [tools."github:SocketDev/sfw-free"."platforms.linux-x64-musl"]
-checksum = "sha256:007a9769b95235d38811822e599ff5e822d9c46868d263b82b42a31f03b0052c"
-url = "https://github.com/SocketDev/sfw-free/releases/download/v1.15.2/sfw-free-musl-linux-x86_64"
-url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/566327480"
+checksum = "sha256:a4301266801ee82f3f4b063d0fd736277623480370990a6484d7e9b63f3d9cb5"
+url = "https://github.com/SocketDev/sfw-free/releases/download/v1.16.1/sfw-free-musl-linux-x86_64"
+url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/819652590"
 provenance = "github-attestations"
 
 [tools."github:SocketDev/sfw-free"."platforms.macos-arm64"]
-checksum = "sha256:28c4d14ed5db09e3a3e299c02036ddaa524c5c476cb28e32deac4f77091acacb"
-url = "https://github.com/SocketDev/sfw-free/releases/download/v1.15.2/sfw-free-macos-arm64"
-url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/566326107"
+checksum = "sha256:13df606a3eb5ca277f4bd7edd59f68f030c401d305c35e7ebf4a49df9c46bd57"
+url = "https://github.com/SocketDev/sfw-free/releases/download/v1.16.1/sfw-free-macos-arm64"
+url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/819652591"
 provenance = "github-attestations"
 
 [tools."github:SocketDev/sfw-free"."platforms.macos-x64"]
-checksum = "sha256:3abd6086098e6ad604a8814cd6a5d9e5dd8e64c2108583f9e85c12e08baa7a26"
-url = "https://github.com/SocketDev/sfw-free/releases/download/v1.15.2/sfw-free-macos-x86_64"
-url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/566326110"
+checksum = "sha256:e3de70acf897947c34003b6bad2cb99096251a6d2b2be3c5b705d542f73e8c21"
+url = "https://github.com/SocketDev/sfw-free/releases/download/v1.16.1/sfw-free-macos-x86_64"
+url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/819652586"
 provenance = "github-attestations"
 
 [tools."github:SocketDev/sfw-free"."platforms.windows-x64"]
-checksum = "sha256:8802ace1584212ed0361db6f4f12447f9f426b52c24eada54f7625910c3d5292"
-url = "https://github.com/SocketDev/sfw-free/releases/download/v1.15.2/sfw-free-windows-x86_64.exe"
-url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/566327562"
+checksum = "sha256:7dae7d5deea08c9324c6be447cf5ee308aeb2029cbde264b1aaa6db27a592251"
+url = "https://github.com/SocketDev/sfw-free/releases/download/v1.16.1/sfw-free-windows-x86_64.exe"
+url_api = "https://api.github.com/repos/SocketDev/sfw-free/releases/assets/819652593"
 provenance = "github-attestations"
 
 [[tools."github:langchain-ai/langsmith-cli"]]
-version = "0.2.59"
+version = "0.7.3"
 backend = "github:langchain-ai/langsmith-cli"
-specifiers = ["v0.2.59"]
+specifiers = ["v0.7.3"]
 
 [tools."github:langchain-ai/langsmith-cli"."platforms.linux-arm64"]
-checksum = "sha256:7e3d8ddb90779c7d33dcb45f7226d36050966834c833b9a84dcd1d5bd8981830"
-url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.2.59/langsmith_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/582143794"
+checksum = "sha256:6c59ed8610733c60e3ee521970055f5a568a936c910515220a062a42088e57ba"
+checksum_source = "mise-versions"
+url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.7.3/langsmith_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/864011228"
 
 [tools."github:langchain-ai/langsmith-cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:7e3d8ddb90779c7d33dcb45f7226d36050966834c833b9a84dcd1d5bd8981830"
-url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.2.59/langsmith_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/582143794"
+checksum = "sha256:6c59ed8610733c60e3ee521970055f5a568a936c910515220a062a42088e57ba"
+checksum_source = "mise-versions"
+url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.7.3/langsmith_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/864011228"
 
 [tools."github:langchain-ai/langsmith-cli"."platforms.linux-x64"]
-checksum = "sha256:0dfa0ca253231677bfa51dc5f64347f1e66052679dacdb5394bc0eb1c5c96857"
-url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.2.59/langsmith_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/582143793"
+checksum = "sha256:e75bee63a2ef714cd6411f7fc3f889528b0a683f2710191866b6d210ed435b88"
+checksum_source = "mise-versions"
+url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.7.3/langsmith_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/864011301"
 
 [tools."github:langchain-ai/langsmith-cli"."platforms.linux-x64-musl"]
-checksum = "sha256:0dfa0ca253231677bfa51dc5f64347f1e66052679dacdb5394bc0eb1c5c96857"
-url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.2.59/langsmith_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/582143793"
+checksum = "sha256:e75bee63a2ef714cd6411f7fc3f889528b0a683f2710191866b6d210ed435b88"
+checksum_source = "mise-versions"
+url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.7.3/langsmith_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/864011301"
 
 [tools."github:langchain-ai/langsmith-cli"."platforms.macos-arm64"]
-checksum = "sha256:120dca6f815f2fe5b4bf29656f724ec45766be1f0f6979ee6514cf7d8a7ea84e"
-url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.2.59/langsmith_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/582143803"
+checksum = "sha256:91c9f6369493a690bef57c41ea4c242033f069e28f8424c149cea88c1331f889"
+url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.7.3/langsmith_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/864011220"
 
 [tools."github:langchain-ai/langsmith-cli"."platforms.macos-x64"]
-checksum = "sha256:3a88250256888b63c347547787c43c85433c42bc84fd7eb19665ad78b011e8c8"
-url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.2.59/langsmith_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/582143792"
+checksum = "sha256:98cd7bc701f5da461c2593413240e626f39d1794a50aa97e27c47eb8bee3e3f5"
+checksum_source = "mise-versions"
+url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.7.3/langsmith_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/864011224"
 
 [tools."github:langchain-ai/langsmith-cli"."platforms.windows-x64"]
-checksum = "sha256:8bd2b3e796b2c0480ec2a0d8c4b46fc7e1f20be4fb7bc59b329132f11d878536"
-url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.2.59/langsmith_windows_amd64.zip"
-url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/582143833"
+checksum = "sha256:b067db803adb3d0d9bb1597bb993b07888868f53cab7f2ce0321093f98f3e046"
+checksum_source = "mise-versions"
+url = "https://github.com/langchain-ai/langsmith-cli/releases/download/v0.7.3/langsmith_windows_amd64.zip"
+url_api = "https://api.github.com/repos/langchain-ai/langsmith-cli/releases/assets/864011223"
 
 [[tools."github:official-stockfish/Stockfish"]]
 version = "sf_19"
@@ -177,84 +190,84 @@ url_api = "https://api.github.com/repos/official-stockfish/Stockfish/releases/as
 provenance = "github-attestations"
 
 [[tools.lefthook]]
-version = "2.1.14"
+version = "2.3.3"
 backend = "aqua:evilmartians/lefthook"
 specifiers = ["2"]
 
 [tools.lefthook."platforms.linux-arm64"]
-checksum = "sha256:2fd4b1f33aab4e4c8691a1a6a750b0638a40bdef871234cacb33781615dbf7ba"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.1.14/lefthook_2.1.14_Linux_aarch64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/563149908"
+checksum = "sha256:fe05b520e4f56b548d11c628d3b6d10728d2f685e9f14456ee0d0e5e2de2b967"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_aarch64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878352004"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.linux-arm64-musl"]
-checksum = "sha256:2fd4b1f33aab4e4c8691a1a6a750b0638a40bdef871234cacb33781615dbf7ba"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.1.14/lefthook_2.1.14_Linux_aarch64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/563149908"
+checksum = "sha256:fe05b520e4f56b548d11c628d3b6d10728d2f685e9f14456ee0d0e5e2de2b967"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_aarch64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878352004"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.linux-x64"]
-checksum = "sha256:2be3187101b3a2edd5edf8b546aa2e3820531c517b4cd0216601a9c06f07c42d"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.1.14/lefthook_2.1.14_Linux_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/563149839"
+checksum = "sha256:bea48e8c288466c8cd8a4dfbda120ccbab011c69d1b567f799f9f439f1df62f8"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351916"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.linux-x64-musl"]
-checksum = "sha256:2be3187101b3a2edd5edf8b546aa2e3820531c517b4cd0216601a9c06f07c42d"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.1.14/lefthook_2.1.14_Linux_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/563149839"
+checksum = "sha256:bea48e8c288466c8cd8a4dfbda120ccbab011c69d1b567f799f9f439f1df62f8"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351916"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.macos-arm64"]
-checksum = "sha256:398e6a23dfe2de3fc113e091dd4b592795cc8f1665acf5501856858b8056d686"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.1.14/lefthook_2.1.14_MacOS_arm64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/563149840"
+checksum = "sha256:7263bd64b50c92107b132bce734b365318ac87cdfa6d020b471795fd99c0bbfd"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_MacOS_arm64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351725"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.macos-x64"]
-checksum = "sha256:9e304cad12b3785bf45ba6085fa6a91ed45f6ff6e7dabd50cb6834959caef06a"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.1.14/lefthook_2.1.14_MacOS_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/563149898"
+checksum = "sha256:1396dee8c16e67812cbded4ccb32c93798fe22d0e067ee801af2932f89b3ff3e"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_MacOS_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351759"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.windows-x64"]
-checksum = "sha256:61a0f47c75c741fa2788aff55f85dfa0a34307257b176cb6b20fd821ae030454"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.1.14/lefthook_2.1.14_Windows_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/563149872"
+checksum = "sha256:a6fccfa540d661f9e7f494fb547e37a432de717045d800fd802ddfc29ee113b9"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Windows_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351912"
 provenance = "github-attestations"
 
 [[tools.node]]
-version = "24.21.0"
+version = "26.15.0"
 backend = "core:node"
-specifiers = ["24"]
+specifiers = ["26"]
 
 [tools.node."platforms.linux-arm64"]
-checksum = "sha256:724282c3b43aec998aa9527380465b45d229e021b58035f5f4f63095eabfe5d5"
-url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-arm64.tar.gz"
+checksum = "sha256:7fee839b2ac4e5f1ed4cf56c2e484b317e9ca8e06b7829fa10ba465a98251e67"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-arm64.tar.gz"
 
 [tools.node."platforms.linux-arm64-musl"]
-checksum = "sha256:3048b0811e158ca0d8672b59c839861763e144492980d8d29b369dfee45747e4"
-url = "https://unofficial-builds.nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-arm64-musl.tar.gz"
+checksum = "sha256:0627d69272f0f6a5e039ab6181886a58fb61c2a4f01f7988c04393551133008c"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-arm64-musl.tar.gz"
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:6e1db87ef58b8819e5d5402eff1536491b18edd8eb7bee5ef7897876e88dc5ff"
-url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-x64.tar.gz"
+checksum = "sha256:a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz"
 
 [tools.node."platforms.linux-x64-musl"]
-checksum = "sha256:01a713e34da98e7b4d2a3191ee7ca3f93dd0384d1a2ef23c379b2161ee6e133a"
-url = "https://unofficial-builds.nodejs.org/download/release/v24.21.0/node-v24.21.0-linux-x64-musl.tar.gz"
+checksum = "sha256:533401eda25d4f517d668d1f93bc586eca1e120ca9d68f966518fd4268cfa352"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64-musl.tar.gz"
 
 [tools.node."platforms.macos-arm64"]
-checksum = "sha256:bed7eea5325e1108f32ce5228ddd6a5f0f08a499ee42aa7442aea583702f6057"
-url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-darwin-arm64.tar.gz"
+checksum = "sha256:6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz"
 
 [tools.node."platforms.macos-x64"]
-checksum = "sha256:1462cb3b3046b815cf8ea436d3da450ec1a9f11dac7e5a46b0ada5305d7e8097"
-url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-darwin-x64.tar.gz"
+checksum = "sha256:4cb7bb2d4757f21159359588d340a77df31c6055af4948e0891de910474f7f06"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-x64.tar.gz"
 
 [tools.node."platforms.windows-x64"]
-checksum = "sha256:158f7685b44de51f6c0df1d153526cbcd3e1bc739a8dfc607721cef75de9e541"
-url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-win-x64.zip"
+checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
 [[tools."npm:openwiki"]]
 version = "0.9.0"
@@ -263,95 +276,95 @@ backend = "npm:openwiki"
 specifiers = ["0.9.0"]
 
 [[tools.pnpm]]
-version = "12.5.1"
+version = "12.29.0"
 backend = "aqua:pnpm/pnpm"
 specifiers = ["12"]
 
 [tools.pnpm."platforms.linux-arm64"]
-checksum = "sha256:84e1290e82c800acd406b6db27e9650e15db3c2344d12162cc305ea1f942c6ff"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.5.1/pnpm-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/573486212"
+checksum = "sha256:62da1af9a1f23233c9871b5501cfc5ba380d985f9e584018871314d7359780e2"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795066"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.linux-arm64-musl"]
-checksum = "sha256:41d24fdc91360b431d667c54720f62b2d32e14ba71b09b2d0a63a8c859dcc4e3"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.5.1/pnpm-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/573486225"
+checksum = "sha256:0743d9881b6fb531ed44c0c92fde9a064e77c0227d9762794e5efe4a5b7bad01"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795072"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.linux-x64"]
-checksum = "sha256:5a397dfb6b3d4b07d3d7769586aeb471048faf04299a492e2808b95a9a1c701f"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.5.1/pnpm-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/573486211"
+checksum = "sha256:a53b536f534d100d1b1d7e7409495910bd52b2014a73156ae1dd463db8b61eaf"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795063"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.linux-x64-musl"]
-checksum = "sha256:9b1910e07dac85bb7a2f5e0d1eb15da49b9e6220e0862b339877f8729bfb467a"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.5.1/pnpm-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/573486222"
+checksum = "sha256:c996895e2487dc6946336576d188f24ac2ed315759f109bea0ef529deeac3b06"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795069"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.macos-arm64"]
-checksum = "sha256:776b26182ea825d5846dc236d29773cf4b7568b7f0abe145c328a342284c8b75"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.5.1/pnpm-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/573486213"
+checksum = "sha256:4718bb2908ac21ceab16abc4d9d075d9ef4c4998982e95b334846f9386381a52"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795071"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.macos-x64"]
-checksum = "sha256:1d2d7caa6018b811fecb6af04cc1d13fad138cc8c555e95ee7af8629473352cb"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.5.1/pnpm-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/573486224"
+checksum = "sha256:432c7ca3b4b4789a176dd5760d881d45dc87fad1464eed3c838be2654c95dcb9"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795078"
 provenance = "github-attestations"
 
 [tools.pnpm."platforms.windows-x64"]
-checksum = "sha256:fd20b55fe51414951efd4870a24dc4609694e391d07620e0df69aac151278989"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.5.1/pnpm-win32-x64.zip"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/573486214"
+checksum = "sha256:0b8b9573e705d006127853a4cc4f8214d549e112600ad07d0ac2041e2a197adb"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-win32-x64.zip"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795075"
 provenance = "github-attestations"
 
 [[tools.uv]]
-version = "0.12.18"
+version = "0.13.15"
 backend = "aqua:astral-sh/uv"
-specifiers = ["0.12"]
+specifiers = ["0.13"]
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:afb6291f3f0a6b4521fc67b947822506c41dde5b60d2189dd8f3695b2ac8c9e7"
-url = "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/582430569"
+checksum = "sha256:9c7ffc5ef480251577f6388ef1c09b5d717a61df5b23bdbd03ebf63ee9102767"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648134"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-arm64-musl"]
-checksum = "sha256:0796973fb3eea8095078c3d0659bd17a5f6789a71b8dd85caff2483178f78ac3"
-url = "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/582430577"
+checksum = "sha256:eab6756903bfbaf27015064efa62cf673666824af90cae099f5ba309005fd133"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648154"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:89eadd7c76fc063887959510d5ba0ab1264dfd5f1143b925ddb73021a40acf16"
-url = "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/582430671"
+checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl"]
-checksum = "sha256:e38d97460b98ebfd31b197de0fe9fa578add4bc8ba0179b203dd3f87b99f98e6"
-url = "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/582430675"
+checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:cf40e0c6a202190ccd9e0406dcfdd5b2d6668a9a5c779b17948963df32aafe5b"
-url = "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/582430554"
+checksum = "sha256:fd5de59c5e2bb987ee79ecfc4176973a0ad0befa8a8833e2dbf09a17678a6c21"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648064"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-x64"]
-checksum = "sha256:2e4108f5395397c8bc5d43bf83d3bdbb2d0e92b90d0efa607756be704905fa33"
-url = "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/582430660"
+checksum = "sha256:75e3ab5a3697d6dcc63c1a164d22e1737b7f3d14f81ee0a139eae6727f95def5"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648527"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64"]
-checksum = "sha256:cae6a3bc25239f83dffb467a4b180508d9da23986c04639ebfa44e43e6a84bff"
-url = "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/582430665"
+checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
 provenance = "github-attestations"

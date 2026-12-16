@@ -61,7 +61,7 @@ You need:
 
 - **macOS or Linux** with `git`, `bash` and `curl`.
 - **[mise](https://mise.jdx.dev/getting-started.html), activated in your shell** (`mise activate`,
-  step 2 of its guide). It installs everything else at pinned versions: Node 24, pnpm, uv (which
+  step 2 of its guide). It installs everything else at pinned versions: Node 26, pnpm, uv (which
   provides Python 3.13), Stockfish, fastchess, lefthook, the `langsmith` CLI and Socket Firewall
   (`sfw`). Activation puts them on your `PATH` inside the repo; the commands below assume it.
 - **A [LangSmith](https://smith.langchain.com) account** with two API keys (they can be the
