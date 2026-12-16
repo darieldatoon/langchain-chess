@@ -75,10 +75,41 @@ tasks come back wrong. Only a run builds a model or System 1 client, so reads ne
 |---|---|
 | `LANGSMITH_GATEWAY_API_KEY` | LLM calls through the gateway (`.env.example` sets it from `LC_GATEWAY_KEY`) |
 | `TYPESAFE_API_KEY`, `TYPESAFE_BASE_URL` | System 1 (the `systemone` and `hybrid` policies). Without them those runs fail before writing anything. |
-| `OAUTH_CLIENT_ID`, `ALLOWED_ORGANIZATION_ID` | Sign in with LangSmith: [`auth.py`](langchain_chess_server/auth.py) admits only tokens issued to this OAuth app for members of this org. Unset or blank, it refuses every token; API keys still work. See [the web app](../web/README.md#sign-in). |
+| `OAUTH_CLIENT_ID`, `ALLOWED_ORGANIZATION_ID` | Sign in with LangSmith: [`auth.py`](langchain_chess_server/auth.py) admits only tokens issued to this OAuth app for members of this org. Unset or blank, it refuses every token; API keys still work. See [the web app](../web/README.md#sign-in) and [who sees which games](#who-sees-which-games). |
 
 A key that is set but empty stops the server. That is what `${LC_GATEWAY_KEY}` expands to when
 the shell variable is missing, and langchain-core would otherwise fall back to the tracing key.
+
+## Who sees which games
+
+[`auth.py`](langchain_chess_server/auth.py) admits callers and then limits what they reach. A
+game is a thread, and it belongs to the player who started it: the server writes their LangSmith
+user id into the thread's `metadata.owner`, over any owner the request names.
+
+| Caller | Who they are | Reaches |
+|---|---|---|
+| Signed in with LangSmith (`Authorization: Bearer`) | the token's `sub` | Their own games |
+| A personal access token (`X-Api-Key`) | the key's user (`ls_user_id`), the same id as `sub` | Their own games |
+| A key with no user, such as a service key | nobody | Nothing: 403 |
+| Studio (`x-auth-scheme: langsmith`) | | Every game |
+| `langgraph dev` with no sign-in | | Every game |
+
+| Action | A player may |
+|---|---|
+| Threads: create, run (`create_run`), update | Yes; the thread names them as owner |
+| Threads: read (state, history, runs), search, delete | Their own only. Anyone else's answers 404, as a missing thread does |
+| Assistants: read, search | Yes |
+| Assistants: create, update, delete; crons; the store | No: 403, Studio only |
+
+LangSmith's key check makes every key caller, Studio included, a `StudioUser`. Its `identity` is
+the sign-in provider's user id, not the LangSmith user id that tokens carry as `sub`, so a key's
+player is its `ls_user_id`; a service key has neither. The handlers can't see headers, so
+[`studio.py`](langchain_chess_server/studio.py) marks requests that carry Studio's
+`x-auth-scheme: langsmith` before they run. The mark is not a boundary: anyone with a key for
+the deployment's workspace can open Studio, or send the header, and see every game. Under
+`langgraph dev` (`LANGGRAPH_AUTH_TYPE` unset) the server takes any request without
+`Authorization` as Studio's, so local play needs no sign-in. Games created before ownership have
+no owner and open only in Studio.
 
 ## Deploy
 
