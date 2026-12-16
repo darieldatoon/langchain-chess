@@ -13,9 +13,5 @@ const latinWoff2Only = {
 };
 
 module.exports = {
-  plugins: [
-    require("tailwindcss")({ config: "./tailwind.config.cjs" }),
-    require("autoprefixer"),
-    latinWoff2Only,
-  ],
+  plugins: [require("@tailwindcss/postcss")(), latinWoff2Only],
 };

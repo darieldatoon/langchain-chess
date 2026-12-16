@@ -432,8 +432,8 @@ def test_a_first_move_the_server_took_but_never_heard_back_from_is_played_once(
 
     def record(request: Request) -> None:
         body = json.loads(request.post_data or "{}")
-        if request.url.endswith("/commands") and body.get("method") == "run.start":
-            starts.append(body["params"]["input"])
+        if urlparse(request.url).path.endswith("/runs/stream"):
+            starts.append(body["input"])
 
     def drop_the_answer(route: Route) -> None:
         # The server runs the packet; the page never hears back.
@@ -441,7 +441,7 @@ def test_a_first_move_the_server_took_but_never_heard_back_from_is_played_once(
         route.abort()
 
     page.on("request", record)
-    page.route("**/commands", drop_the_answer, times=1)
+    page.route("**/runs/stream?*", drop_the_answer, times=1)
     page.goto("/")
     page.get_by_label("Starting position").fill(fen)
     page.get_by_role("button", name="Play", exact=True).click()
@@ -449,13 +449,12 @@ def test_a_first_move_the_server_took_but_never_heard_back_from_is_played_once(
     square(page, "e2").click()
     square(page, "e4").click()
     moves_of(server, page, 2)
-    # The SDK resends a POST only if it never reached the server, so this one is the player's.
-    page.get_by_role("button", name="Retry").click()
+    # The SDK never resends a POST that reached the server; the page reads the thread again and
+    # shows the run's reply, with no Retry and no error left over.
     expect(page.get_by_label("white player").get_by_text("Your turn")).to_be_visible()
-    # Retry sent the same packet, and the server played it once.
-    first = {"position": {"start_fen": fen, "moves": ["e2e4"]}}
-    assert len(starts) >= 2
-    assert all(start == first for start in starts)
+    expect(page.get_by_role("button", name="Retry")).to_have_count(0)
+    expect(page.get_by_text("Unable to connect")).to_have_count(0)
+    assert starts == [{"position": {"start_fen": fen, "moves": ["e2e4"]}}]
     thread = parse_qs(urlparse(page.url).query)["thread"][0]
     values = get_sync_client(url=server).threads.get_state(thread)["values"]
     assert len(values["moves"]) == 2

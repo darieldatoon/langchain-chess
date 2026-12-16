@@ -9,11 +9,12 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vite-plus: 1.10.0
   "@langchain/core": ^1.5.5
-  "@langchain/macaw-cli": 1.0.0-beta.0
-  "@langchain/macaw-components": 1.0.0-beta.0
-  "@langchain/macaw-tokens": 1.0.0-beta.0
+  "@langchain/macaw-cli": 1.10.8
+  "@langchain/macaw-components": 1.10.8
+  "@langchain/macaw-tokens": 1.10.8
   "@phosphor-icons/react": 2.1.10
   "@radix-ui/react-tooltip": 1.4.4
+  "@tailwindcss/postcss": ^4.3.5
   "@testing-library/jest-dom": ^8.0.0
   "@testing-library/react": ^16.3.3
   "@testing-library/user-event": ^14.6.15
@@ -22,7 +23,6 @@ catalog:
   "@types/react-dom": ^19.3.0
   "@vitejs/plugin-react": ^6.3.1
   "@vitest/coverage-v8": 5.1.2
-  autoprefixer: ^10.7.1
   chess.js: ^1.4.0
   jsdom: ^31.3.0
   postcss: ^8.5.35
@@ -30,17 +30,10 @@ catalog:
   react-chessboard: ^5.12.4
   react-dom: ^19.3.1
   react-markdown: 10.1.0
-  tailwindcss: ^3.4.19
+  tailwindcss: ^4.3.5
   typescript: ~7.0.2
   vitest: 5.1.2
-minimumReleaseAgeExclude:
-  - "@langchain/macaw-components@1.0.0-beta.0"
-  - "@langchain/macaw-tokens@1.0.0-beta.0"
-  - "@langchain/macaw-cli@1.0.0-beta.0"
 overrides:
   vite@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"
+  # Vite+ stands in for vite, so accept it wherever a package declares vite as a peer.
+  "vite:peer": "*"

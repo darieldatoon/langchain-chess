@@ -196,16 +196,84 @@ describe("useGame", () => {
     fake.isThreadLoading = false;
     const ready = renderHook(() => useGame(NO_SESSION, WHITE));
     expect(ready.result.current.restore).toBe("ready");
+    ready.unmount();
 
-    fake.hydrationPromise = Promise.reject(new Error("Thread state request failed: 503"));
+    // A failed read settles its load with no values and the error.
+    writeThreadToUrl("abc");
+    let settle = () => {};
+    fake.hydrationPromise = new Promise((resolve) => (settle = resolve));
+    fake.error = new Error("Thread state request failed: 503");
     const failed = renderHook(() => useGame(NO_SESSION, WHITE));
-    await act(async () => {});
+    expect(failed.result.current.restore).toBe("loading");
+    await act(async () => settle());
     expect(failed.result.current.restore).toBe("failed");
 
-    // A new client loads the thread again: a new promise, and nothing failed yet.
-    fake.hydrationPromise = Promise.resolve();
+    // A new client loads the thread again: a new promise, loading until it settles.
+    fake.hydrationPromise = new Promise(() => {});
+    fake.error = undefined;
+    failed.rerender();
+    expect(failed.result.current.restore).toBe("loading");
+
+    // A thread already shown stays ready through a later load, so the board never locks.
+    fake.values = E4_E5;
     failed.rerender();
     expect(failed.result.current.restore).toBe("ready");
+  });
+
+  it("reads the thread again after a lost reply, once, and hides it once the turn landed", () => {
+    const lost = Object.assign(new Error("Unable to connect to LangGraph server."), {
+      name: "ConnectionError",
+    });
+    writeThreadToUrl("abc");
+    resetFake(E4_E5);
+    const { result, rerender } = renderHook(() => useGame(NO_SESSION, WHITE));
+    act(() => void result.current.play("g1f3", "X"));
+
+    // While its run still streams, or for another error, there is nothing to read again.
+    fake.isLoading = true;
+    fake.error = lost;
+    rerender();
+    fake.isLoading = false;
+    fake.error = new Error("HTTP 500: boom");
+    rerender();
+    expect(fake.hydrate).not.toHaveBeenCalled();
+
+    fake.error = lost;
+    rerender();
+    rerender();
+    expect(fake.hydrate).toHaveBeenCalledOnce();
+    expect(result.current.streamError).toBe(lost);
+
+    // The read again shows the run's turn open: still a failure, which Retry resumes.
+    const open = turn({ id: "turn-2", status: "pending", ply: null });
+    fake.values = { ...E4_E5, turns: [...E4_E5.turns, open] };
+    rerender();
+    expect(result.current.streamError).toBe(lost);
+
+    // It shows the turn committed: the run went through, and nothing failed.
+    fake.values = { ...E4_E5, turns: [...E4_E5.turns, { ...open, status: "committed", ply: 2 }] };
+    rerender();
+    expect(result.current.streamError).toBeUndefined();
+  });
+
+  it("reads again a new game's thread after a lost reply without calling it missing", async () => {
+    const lost = Object.assign(new Error("Unable to connect"), { name: "ConnectionError" });
+    const { result, rerender } = renderHook(() => useGame(NO_SESSION, WHITE));
+    act(() => (lastOptions.current as { onThreadId: (id: string) => void }).onThreadId("t-new"));
+    fake.error = lost;
+    // The read again finds no thread: the first POST never reached the server.
+    fake.hydrationPromise = Promise.resolve();
+    rerender();
+    await act(async () => {});
+    expect(fake.hydrate).toHaveBeenCalledOnce();
+    expect(result.current.restore).toBe("ready");
+  });
+
+  it("reports a thread whose load settles empty with no error as missing", async () => {
+    writeThreadToUrl("gone");
+    const { result } = renderHook(() => useGame(NO_SESSION, WHITE));
+    await act(async () => {});
+    expect(result.current.restore).toBe("missing");
   });
 
   it("ignores a thread reported after the game was replaced", () => {

@@ -372,9 +372,9 @@ describe("a game's own setup", () => {
   });
 
   it("locks a game whose thread failed to load, and reloads it", async () => {
-    onThread("abc", E4_E5);
+    // A failed read shows nothing of the thread, only the error.
+    onOldThread("abc", {});
     const failure = new Error("Thread state request failed: 503 Service Unavailable");
-    fake.hydrationPromise = Promise.reject(failure);
     fake.error = failure;
     render(<App />);
     await act(async () => {});
@@ -382,6 +382,7 @@ describe("a game's own setup", () => {
     expect(board()).toHaveAttribute("data-draggable", "false");
     expect(screen.getByRole("status")).toHaveTextContent("503");
 
+    onThread("abc", E4_E5);
     fake.hydrationPromise = Promise.resolve();
     fake.error = undefined;
     await click("Reload");
@@ -392,7 +393,6 @@ describe("a game's own setup", () => {
 
   it("locks a game the server doesn't have, rather than start it over empty", async () => {
     onOldThread("gone", {});
-    fake.getThread = () => undefined;
     render(<App />);
     await act(async () => {});
     expect(screen.getByText("This game isn't on the server")).toBeInTheDocument();
@@ -404,7 +404,6 @@ describe("a game's own setup", () => {
 
   it("tells a signed-in player that a game they can't open belongs to another player", async () => {
     onOldThread("theirs", {});
-    fake.getThread = () => undefined;
     render(<App session={KEY} />);
     await act(async () => {});
     expect(screen.getByText("This game belongs to another player")).toBeInTheDocument();
