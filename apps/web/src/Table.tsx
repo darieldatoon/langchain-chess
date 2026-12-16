@@ -507,9 +507,30 @@ export function Table({
           The board stays locked until the game loads.
         </Banner>
       )}
-      {game.restore === "missing" && (
+      {game.restore === "missing" && session.kind === "none" && (
         <Banner intent="warning" title="This game isn't on the server">
           The server has no thread by this id, so there is nothing to continue. Start a new game.
+        </Banner>
+      )}
+      {/* Signed in, the server answers another player's game as it answers a missing one. */}
+      {game.restore === "missing" && session.kind !== "none" && (
+        <Banner
+          intent="warning"
+          title="This game belongs to another player"
+          action={
+            <Button
+              variant="plain"
+              size="sm"
+              color="primary"
+              className={TOUCH_TARGET}
+              onClick={onNewGame}
+            >
+              Start a new game
+            </Button>
+          }
+        >
+          Only the player who started a game can open it, so this link works only for them, or the
+          game no longer exists.
         </Banner>
       )}
       {record === null && game.restore === "ready" && (

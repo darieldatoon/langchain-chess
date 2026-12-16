@@ -1,7 +1,8 @@
 """The web UI's one route next to the graph API: what the server knows about a model.
 
 GitHub Pages hosts the UI itself. Custom routes shadow the Agent Server's own, so name new ones
-clear of its API (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, ...).
+clear of its API (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, ...). This app's
+middleware wraps the Agent Server's routes too.
 """
 
 from collections.abc import AsyncIterator
@@ -13,6 +14,7 @@ from fastapi import FastAPI
 from langchain_chess.efforts import takes_effort
 from langchain_chess_server.clients import DECISIONS_POOL, POOL
 from langchain_chess_server.graph import model_limit
+from langchain_chess_server.studio import MarkStudioRequests
 
 
 @asynccontextmanager
@@ -33,6 +35,7 @@ def create_app() -> FastAPI:
         openapi_url=None,
         lifespan=lifespan,
     )
+    app.add_middleware(MarkStudioRequests)
 
     @app.get("/model-facts")
     def model_facts(model: str) -> dict[str, Any]:

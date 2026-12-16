@@ -401,6 +401,19 @@ describe("a game's own setup", () => {
     expect(screen.queryByRole("button", { name: "Start" })).not.toBeInTheDocument();
     expect(fake.submit).not.toHaveBeenCalled();
   });
+
+  it("tells a signed-in player that a game they can't open belongs to another player", async () => {
+    onOldThread("theirs", {});
+    fake.getThread = () => undefined;
+    render(<App session={KEY} />);
+    await act(async () => {});
+    expect(screen.getByText("This game belongs to another player")).toBeInTheDocument();
+    expect(screen.queryByText("This game isn't on the server")).not.toBeInTheDocument();
+    expect(board()).toHaveAttribute("data-draggable", "false");
+    expect(fake.submit).not.toHaveBeenCalled();
+    await click("Start a new game");
+    expect(dialog()).toBeInTheDocument();
+  });
 });
 
 describe("browser storage", () => {

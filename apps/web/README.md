@@ -65,11 +65,22 @@ screen:
   server ([`auth.py`](../server/langchain_chess_server/auth.py)) admits only tokens issued to this
   app for members of its org. Sign-out revokes the refresh token. If the refresh token stops
   working, the app goes back to sign-in; the game stays in the URL.
-- **API key** (under Advanced, or the only option without an OAuth app). A key from the
-  deployment's workspace, checked before it is kept, held in `sessionStorage` for this tab only,
-  and sent as `X-Api-Key`. LangSmith checks it, as before.
+- **API key** (under Advanced, or the only option without an OAuth app). A personal access
+  token from the deployment's workspace, checked before it is kept, held in `sessionStorage` for
+  this tab only, and sent as `X-Api-Key`. LangSmith checks it, as before. A key that belongs to
+  no user, such as a service key, is refused.
 
 Settings (the gear) shows how this tab is signed in, with Sign out.
+
+### Your games are yours
+
+A game belongs to the player who started it. Signed in either way, you are the same LangSmith
+user, so a game started with a token opens with your key too, and nobody else's does. The game
+link in the URL works only for its player: anyone else sees "This game belongs to another
+player" (the server answers as if the game weren't there, so the same banner covers a deleted
+game). Games from before sign-in have no player, and open only in Studio. Locally,
+`langgraph dev` without sign-in plays every game. See
+[the server's rules](../server/README.md#who-sees-which-games).
 
 ### Set up the OAuth app
 
