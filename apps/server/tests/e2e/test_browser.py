@@ -449,8 +449,10 @@ def test_a_first_move_the_server_took_but_never_heard_back_from_is_played_once(
     square(page, "e2").click()
     square(page, "e4").click()
     moves_of(server, page, 2)
+    # The SDK resends a POST only if it never reached the server, so this one is the player's.
+    page.get_by_role("button", name="Retry").click()
     expect(page.get_by_label("white player").get_by_text("Your turn")).to_be_visible()
-    # Whoever resent it, the SDK or Retry, sent the same packet, and the server played it once.
+    # Retry sent the same packet, and the server played it once.
     first = {"position": {"start_fen": fen, "moves": ["e2e4"]}}
     assert len(starts) >= 2
     assert all(start == first for start in starts)
