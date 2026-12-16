@@ -27,6 +27,7 @@ import {
 } from "@langchain-chess/chess-ui";
 import { sessionClient, type Session } from "./auth/session";
 import { commandKey, createCommandIds } from "./commands";
+import { isLostReply } from "./format";
 import { apiUrl, configurableOf } from "./settings";
 import { gameOf, startFenOf, type GameRecord } from "./setup";
 
@@ -148,10 +149,6 @@ export function useGame(session: Session, chosen: GameRecord | null): Game {
   const [threadId, setThreadId] = useState(() => threadFromUrl());
   const [pendingMove, setPendingMove] = useState<PendingMove | null>(null);
   const [sending, setSending] = useState<Control | null>(null);
-  const [load, setLoad] = useState<{
-    hydration: Promise<void>;
-    restore: "missing" | "failed";
-  } | null>(null);
   // One game per hook instance: the table remounts for a new game, which starts fresh ids.
   const [commandId] = useState(() => createCommandIds());
   const mounted = useRef(true);
@@ -176,33 +173,48 @@ export function useGame(session: Session, chosen: GameRecord | null): Game {
     },
   });
 
-  // A new client (a new sign-in) loads the thread again, with a new promise. Only a load for a
-  // thread can find it missing: a new game's load, made before it had one, settles empty.
+  // A new client (a new sign-in) loads the thread again. Only a client made for a thread can find
+  // it missing: a new game's, made before it had one, has nothing to load, and a read again of
+  // its thread before the first run created it (after a lost reply) must not lock the board.
+  const [loadFor, setLoadFor] = useState({ client, threadId });
+  if (loadFor.client !== client) setLoadFor({ client, threadId });
+  // Every load has a new promise, which never rejects.
   const hydration = stream.hydrationPromise;
-  const [target, setTarget] = useState({ hydration, threadId });
-  if (target.hydration !== hydration) setTarget({ hydration, threadId });
+  const [settled, setSettled] = useState<Promise<void> | null>(null);
   useEffect(() => {
-    const { hydration, threadId } = target;
-    // A superseded load settling late must not overwrite the current one's outcome.
+    // A superseded load settling late must not stand for the current one.
     let cancelled = false;
-    const settle = (restore: "missing" | "failed") =>
-      cancelled ||
-      setLoad((l) =>
-        l?.hydration === hydration && l.restore === restore ? l : { hydration, restore },
-      );
-    hydration.then(
-      // The SDK settles a 404 as a clean load that binds no thread stream.
-      () => threadId !== null && !stream.getThread() && settle("missing"),
-      () => settle("failed"),
-    );
+    void hydration.then(() => cancelled || setSettled(hydration));
     return () => {
       cancelled = true;
     };
-  }, [target, stream]);
-  const restore: Restore =
-    load?.hydration === hydration ? load.restore : stream.isThreadLoading ? "loading" : "ready";
-
+  }, [hydration]);
   const values = stream.values;
+  // A thread with any checkpoint has values. The SDK settles a 404 (no such thread, or another
+  // player's, which the server answers the same way) as an empty load with no error, and a
+  // failed read as an empty load with its error. Values from a run started here, or a thread
+  // already shown, make it ready: a later load of a game in progress never locks the board.
+  const empty = Object.keys(values).length === 0;
+  const restore: Restore = stream.isThreadLoading
+    ? "loading"
+    : loadFor.threadId === null || !empty
+      ? "ready"
+      : settled !== hydration
+        ? "loading"
+        : stream.error === undefined
+          ? "missing"
+          : "failed";
+
+  // A run whose reply was lost may be going, or done, on the server: its POST isn't resent. Read
+  // the thread again, which shows what the server kept and joins the run if it is still going.
+  const recovering = useRef<unknown>(null);
+  const lost = isLostReply(stream.error) && !stream.isLoading && stream.threadId !== null;
+  useEffect(() => {
+    if (!lost || recovering.current === stream.error) return;
+    recovering.current = stream.error;
+    void stream.hydrate();
+  }, [lost, stream]);
+
   const accepted = rootAccepted(values);
   const startFen = startFenOf(values, chosen);
   const moves = values.moves ?? NO_MOVES;
@@ -322,11 +334,14 @@ export function useGame(session: Session, chosen: GameRecord | null): Game {
 
   const isThinking = stream.isLoading;
   const shownMove = pendingMove ?? first?.move ?? null;
+  // A commit can land before the run stops loading: it shows at once, never the stand-in.
+  const landed = runFrom !== undefined && lastTurnKey(turns) !== runFrom;
+  // A lost reply whose run the read again showed finished is no failure; one that left its turn
+  // open still is, and Retry resumes it.
+  const recovered = isLostReply(stream.error) && landed && turns.at(-1)?.status !== "pending";
   const reply = useMemo((): ReplyState => {
     const last = turns.at(-1);
     const open = last?.status === "pending" ? last : null;
-    // A commit can land before the run stops loading: it shows at once, never the stand-in.
-    const landed = runFrom !== undefined && lastTurnKey(turns) !== runFrom;
     if (!open && (!isThinking || landed)) {
       return lastReply ? { status: "played", reply: lastReply } : NONE;
     }
@@ -344,7 +359,7 @@ export function useGame(session: Session, chosen: GameRecord | null): Game {
     };
   }, [
     isThinking,
-    runFrom,
+    landed,
     stream.messages,
     turns,
     plies,
@@ -377,7 +392,7 @@ export function useGame(session: Session, chosen: GameRecord | null): Game {
     isThinking,
     isLoading: isThinking || stream.isThreadLoading,
     restore,
-    streamError: stream.error,
+    streamError: recovered ? undefined : stream.error,
     threadId,
     pendingMove: shownMove,
     sending,

@@ -11,6 +11,14 @@ export function isBusyRejection(error: unknown): boolean {
   return error instanceof Error && error.message.includes("a run is already in flight");
 }
 
+/**
+ * The SDK's error for a request that got no answer. A POST the server may have taken is never
+ * resent, so the run may be going, or done, on the server.
+ */
+export function isLostReply(error: unknown): boolean {
+  return error instanceof Error && error.name === "ConnectionError";
+}
+
 const AUTH_STATUSES = new Set([401, 403]);
 /**
  * The SDK's own messages for a refused request; its stream requests carry no `status`. Anchored

@@ -3,6 +3,7 @@ import {
   describeError,
   isAuthError,
   isBusyRejection,
+  isLostReply,
   parseKnob,
   parseNullableKnob,
   resultHeadline,
@@ -19,6 +20,15 @@ describe("errors", () => {
     expect(describeError(new Error("boom"))).toBe("boom");
     expect(describeError("plain")).toBe("plain");
     expect(describeError({ detail: "x" })).toBe('{"detail":"x"}');
+  });
+
+  it("recognises a request that got no answer by the SDK's error name", () => {
+    const lost = Object.assign(new Error("Unable to connect to LangGraph server."), {
+      name: "ConnectionError",
+    });
+    expect(isLostReply(lost)).toBe(true);
+    expect(isLostReply(new Error("Unable to connect to LangGraph server."))).toBe(false);
+    expect(isLostReply({ name: "ConnectionError" })).toBe(false);
   });
 
   it("recognises only the server refusing the request, by status or the SDK's message", () => {

@@ -374,8 +374,8 @@ importers:
         specifier: 'catalog:'
         version: 1.5.5(ws@8.23.2)
       '@langchain/langgraph-sdk':
-        specifier: 1.17.1
-        version: 1.17.1(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.18.3
+        version: 1.18.3(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@langchain/macaw-components':
         specifier: 'catalog:'
         version: 1.0.0-beta.0(@babel/runtime@7.29.7)(@codemirror/autocomplete@6.20.3)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(codemirror@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@3.4.19(yaml@2.9.1))
@@ -383,8 +383,8 @@ importers:
         specifier: 'catalog:'
         version: 1.0.0-beta.0
       '@langchain/react':
-        specifier: ^1.3.1
-        version: 1.3.1(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^2.1.1
+        version: 2.1.1(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@phosphor-icons/react':
         specifier: 'catalog:'
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -776,8 +776,8 @@ packages:
     resolution: {integrity: sha512-W+trmdY7t+r/l45vCoQguW51RMNb5eexZvLxsjXZPX31pXS4A5JZKZAJs/FElL4HZPik6BNUEuH9jU1iUl1Ihg==}
     engines: {node: '>=20'}
 
-  '@langchain/langgraph-sdk@1.17.1':
-    resolution: {integrity: sha512-wHOBZ84jMKhi54p89EdG2QjwF5LAL4SPlZGlTy6d0YWCQjxYIuM7kTqNrcGUmRV/Wv7aLWItSacIx9h2/bQj0Q==}
+  '@langchain/langgraph-sdk@1.18.3':
+    resolution: {integrity: sha512-os1OPccElTkGqhzzvTHbfo/Xki/IAKzt5jJYl4wSGCEf7oD1Ln26E6oDmFbRtnIqQS7HjM6DR9RwdcgYSCljjA==}
     peerDependencies:
       '@langchain/core': ^1.3.2
       react: ^18 || ^19
@@ -810,8 +810,8 @@ packages:
   '@langchain/protocol@0.0.21':
     resolution: {integrity: sha512-HJS8Cd5GJ437MIrCnbrPHx0FJcluyOk5HdZzD081ap4SBzfWpAj/6AtI7fqpNSMo6VZEoEdaN9fIts8R0XR1AQ==}
 
-  '@langchain/react@1.3.1':
-    resolution: {integrity: sha512-S3U3L1dTJgK92nTBddJ3a2LmsWycjD2dVPNv2T8DobgEaTAYQFahFYqlXB5R2tHMZdRu23kvEd7TK/wgWPS49g==}
+  '@langchain/react@2.1.1':
+    resolution: {integrity: sha512-QJq4HUMw9WYlWr4wAj2zN0itNu/orFlB7wQU6zamF7zBZZpcgIv9T4xF/AuRBd817q1uyohUuLEnKcoz4FUoFA==}
     peerDependencies:
       '@langchain/core': ^1.1.48
       react: ^18 || ^19
@@ -3999,7 +3999,7 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-sdk@1.17.1(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@langchain/langgraph-sdk@1.18.3(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@langchain/core': 1.5.5(ws@8.23.2)
       '@langchain/protocol': 0.0.21
@@ -4088,10 +4088,10 @@ snapshots:
 
   '@langchain/protocol@0.0.21': {}
 
-  '@langchain/react@1.3.1(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@langchain/react@2.1.1(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@langchain/core': 1.5.5(ws@8.23.2)
-      '@langchain/langgraph-sdk': 1.17.1(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.5(ws@8.23.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     transitivePeerDependencies:
       - react-dom
