@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:927a64e4493b48f507ba6d26ea29b658987fcb59e5c7d35e3aed3b18f0486034",
+  "pageVersion": "sha256:ee571d6915d2649e91da61c5cee66c142152fce1014975d7bec4d9f8f172f3b3",
   "claims": [
     {
       "id": "claim_1df835d94760452295ba3810bdc75772",
       "statement": "The UCI engine allows at most one active search; `go`, `ucinewgame` and `quit` first retire (cancel and settle) any active search, so the old search prints its bestmove before a new one starts.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L235-L252",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L284-L301",
           "version": "repo-lines-v1:sha256:a886abdbf872aef095b035fb9373e98a8c35d694c15f2120caf55c03835e3562:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5N2UwMTM2MDRjMmVjNDk1OTQxOTQ1ODQwYzg3N2Q3MDM1NDE5Nzk4N2NmOTU2NDU2ZDA2MTNlMGNlOGFhZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZGNkODE2YWQ3YWMzYTA0YmU1NDQ0MWI1N2JhMDAwNmYxYWIxN2E2MDdlODVlOWIxMDY5MzMxN2I5ZWIwZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZTgwMDMyYjMyNDYxMDE4NjNmMzVmZmVlMDM0MTk2ZTc3MDM4OGU3NzI4NmZmMTI5ODA4NWRmZDY1NjdkYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ODI4M2RkY2ZjYTA2MDVmYTE5ODAyYWQ2MGFiOWExYjRjZTQwMjM3YTM5OTFhM2RhNDRmZmZhYmY2YTk5Y2QifQ"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L376-L387",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L430-L441",
           "version": "repo-lines-v1:sha256:02c0c1df609ac52b7b3b42f053b2b8b5b3159294678beadc538019c0a1d10865:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MzEwZjJkZDQ3MDlhMmNhYmZlNzE3MWRkNDYzODY5Mzc0ZWY0MGJkODNiNGQ5MWU4NDQ4N2Q4YzdmZTNhNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZGJjYTk3OWE3YTEwOWMwNzVjZjcyY2E4NGQ4MjNhZTIzY2QyZDQ1MGE3NzY1NmQ2NThiNjQ5MGRmODE4M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNWVjNjllZTczMWE3YWY3NjQwM2M4NTBjZmJkMWZjN2FkN2Y2ODU0ODAxMTExZjRiYmUwODYxMzUxMjg3OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkM2I5YzcyNzU3ZmE5NDY4NGJjNjg5ZjdkZGFmZDg5MzFiMzM3M2MyYzliZWYzMGU5N2MwMjEyZWVlOTgyYTUifQ"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L263-L273",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L278-L288",
           "version": "repo-lines-v1:sha256:d1b6b56431e990d2d29a4c865d366ba79b4e061eee8e1a932bdb568498f87a67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMmEzN2ExOGNjM2IwZjZkMTgyZmNlMzhjYjM0ZWNjNWQ3ZjliYjI3ODRjZjY5ZTAyY2Y4MzY3OTkzYWM2MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYmRmZDgyODA1MWU0ZmQ5MWY2MWQ4YWI5NzBlMzk4ZDRmNzZiYzk5M2Y5OGM5YWViYTExNDQwODk0OTZhMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNGU3MTllNzU5NzFjZWE1ZjRlOGJiMDBhMjc5ODEyNmQwNTkwZjA1ZGM5ZTBkMmM2NmQ2ZGU2MWJjODFlY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjcyNTA2OTExZDEyODk0YmU0YjAzNzU1YzJmZThhMDY1MDc1MmNiMjk1Y2ZjMWQwODYwNjk1OGE3ZDIyNjMifQ"
         }
       ]
@@ -71,15 +71,15 @@
       "statement": "`go infinite` and `go ponder` searches are held: a finished result is not printed until `stop` or `ponderhit`; `ponderhit` converts the search to a normal one, settling immediately if done or arming a deadline otherwise; stop/ponderhit without an active held search are no-ops.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L220-L225",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L293-L298",
           "version": "repo-lines-v1:sha256:f2c22fe0c8802fc2ae0c15da17dacccc3a91cf614cfee138550976e1715a115e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ3ZjYyNTRhMDY3NmU3MWIyYzNjYTI1OGE2MmIxOGJkZDlkNzQ3ODAyNzdlYTdlYjg3NGJkYWVkNGIxM2M3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllZmMwNTI3ZjNmYzk2MmYzNTFmOTNkMDc2OTJiMmFhZjMzMzUzODllZDJlYTliYzQwMGQyMTAwMWZkY2M1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZiOTJlNDAyMGY3MWQ4OWYyYjgyOWExMjk2MzM0ODM0ZTI5MzFkOGRkODRhZjdjNDA5NmJhMDBiNDhhYzBlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdmY2MxYzMxY2I4MjM5OWU3NjUwODMyMzk2NjI2NDE1YzExNDc3NTQ2MWM3ZTEyYmMwMDE4NmIzYWQ3Mjk5OSJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L296-L303",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L376-L383",
           "version": "repo-lines-v1:sha256:12aa550ce54d3f39d92a81e11ee37d266941667532f64a1951c920c50f34cdfe:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2MmYwOTA5MmUxNzZkODI1ZWJmMWNjMGM2MWNiOGMyMzYzZGViMWNkNGMwZWY4ZTc2ZGJhMDY2ZjI2ZDg3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFjMzdjZmZlOTVjOWEyYmMzMTRmZGI5ZWRhMWUzYjQ3MzEyMzY4ZWVjMjE2ZDU4NzhhMWM3ZWZlM2U4MzhhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNmOTE5Y2MzMTMzNGM0MDZlMWQ5ZTkyYmYwMzRmMjI1N2JkMTA4YTU1ZDE5ZDE0YTIzN2UxNDUyYzc5NzVjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc1YWViNmU0ODRhZjdkNjU0NGIwNzYxZGM3OThhY2JmNmM5YzAzYTZmMzQ3MjE4YWY4OGJkZWY3YTNmNjI1OCJ9"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L225-L252",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L248-L275",
           "version": "repo-lines-v1:sha256:2458fb916982e0cee4c85d1ba7372b36a0a8a8435919e3ee00851db6ab98c440:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZjMxMTQwZThkMTQ4YmQ0MGNkNmNiYTBhNmFiYmZjYTQwZTkwNmVlOTM0ZGZiY2ZmNjI3NzVjNGRiMmM1ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMjFjODMwMGNmZTNmZmNkNWE3NWRmZWVmMWVlZGU1ZTMzZmE4MmZiMDA0ODU3OGE4YzYzNDYwZjlkOWYzNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNDBlODRkODgxZDk0MTE5YmZkMzI3NjkyMTg5NzczNWFmYTEzN2YwZGI4MmIzYmQ5NTYyOWEzNjEwYjllYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NDllZjg2M2RjOTI0ZjA1ODViYzYzZDk5Mzc1NDY5ZGUyMmNlNDQxZjU0ZGE4ZjE4OTc2YWY4MDNkOGRlMzkifQ"
         }
       ]
@@ -126,11 +126,11 @@
     },
     {
       "id": "claim_dc1ea5bb1cc341aa8b7a13354d9ab4c7",
-      "statement": "`bestmove 0000` is a null move rather than a standard UCI resignation and is intended to be scored as a forfeit by GUIs; fastchess (pinned at v1.8.2-alpha) scores it as an illegal-move loss.",
+      "statement": "`bestmove 0000` is a null move rather than a standard UCI resignation and is intended to be scored as a forfeit by GUIs; fastchess (pinned at v1.8.3-alpha) scores it as an illegal-move loss.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/README.md#L95-L97",
-          "version": "repo-lines-v1:sha256:42873482083e485d470b50aa633dd353719fd22d664a5401fa95f20c8b423ee4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZThiZjUzYTRjNWUzYTdhYTg2OTZiOGZmYzgyYmUzM2ZmYjZhMmNiYTAyMTlhYTQ3ZjFjNjkwODMxM2ZhYzQyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlhNThiMDAwZTkxZmJhMDVjYzM0NmFiMTE0ZTE5MTZiYTk4NjhkYTRjNzQyZmM5MjBkOTllNzBkYWQ4NWFiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFiMjg4ZTBkMjkzMjExMzkyYzk3YmFjYzc0ZWE1ODgyNWQyNjU1NzIxNzI2Njk4MTIwM2VjNGFhMmFhNjhlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJkNTMyN2ZmZDllOGEzNjE5Y2ZjZjBmYzYyMmM2MmM5M2JkZDljZWFkMTc4MmFkNGI2OGMzNWUyZmM1YWNkNSJ9"
+          "resource": "repo://libs/cli/README.md#L146-L148",
+          "version": "repo-lines-v1:sha256:42873482083e485d470b50aa633dd353719fd22d664a5401fa95f20c8b423ee4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZThiZjUzYTRjNWUzYTdhYTg2OTZiOGZmYzgyYmUzM2ZmYjZhMmNiYTAyMTlhYTQ3ZjFjNjkwODMxM2ZhYzQyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlhNThiMDAwZTkxZmJhMDVjYzM0NmFiMTE0ZTE5MTZiYTk4NjhkYTRjNzQyZmM5MjBkOTllNzBkYWQ4NWFiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE0MWQ4YjMwZTlmNDcwYzJlZWQ2MDZkY2IxZmRlNDY0ZGYxZmMyZmM1YWNlYmJhYWNiZmFmMWI4ZjY3OTA2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODUyZjYwZmVhMTQ5ZTg3NDZmMGMxMWZlMmU0YzVhOTE0NmE1YTQ2MTRkN2YzOTljMDM0ZWE3MDU4NTliZWViNSJ9"
         },
         {
           "resource": "repo://libs/cli/langchain_chess_cli/uci/completion.py#L18-L19",
@@ -138,7 +138,7 @@
         },
         {
           "resource": "repo://mise.toml#L10-L10",
-          "version": "repo-lines-v1:sha256:01a728671cd75ddda25c66d9fda6634b7d5cc4652f543c2a5a896a0fe6bd45c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFhNzI4NjcxY2Q3NWRkZGEyNWM2NmQ5ZmRhNjYzNGI3ZDVjYzQ2NTJmNTQzYzJhNWE4OTZhMGZlNmJkNDVjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFhNzI4NjcxY2Q3NWRkZGEyNWM2NmQ5ZmRhNjYzNGI3ZDVjYzQ2NTJmNTQzYzJhNWE4OTZhMGZlNmJkNDVjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkwNjE0NDhhOGUxOWYzZDc5ZDNiMzMwMzAxYTIwZmE5MWVkZTMzMjRlOGZlZGNkMmExNWZlYWQyN2IyMzhmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZjOGI2NjM3NDY2YmU5ZmE3MjYwZjVjZTI0NDgzMGE0ZjAxODNkYzZlY2ZmYTMwY2RlYjc3NWQ3MDZkMDQ5NSJ9"
+          "version": "repo-lines-v1:sha256:e3861a9f03abdad854809f3649c2c8d32af21aa864615b25cd800972e6202213:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM4NjFhOWYwM2FiZGFkODU0ODA5ZjM2NDljMmM4ZDMyYWYyMWFhODY0NjE1YjI1Y2Q4MDA5NzJlNjIwMjIxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM4NjFhOWYwM2FiZGFkODU0ODA5ZjM2NDljMmM4ZDMyYWYyMWFhODY0NjE1YjI1Y2Q4MDA5NzJlNjIwMjIxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY3ZTkwYTlhYzdkY2RjNGFiMTBkYmEwMzZiOTUxMWEzMDBlM2NkMmIzMTM5NjMxNGVhNTdhNDllM2Q3MWE0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZjOGI2NjM3NDY2YmU5ZmE3MjYwZjVjZTI0NDgzMGE0ZjAxODNkYzZlY2ZmYTMwY2RlYjc3NWQ3MDZkMDQ5NSJ9"
         }
       ]
     },
@@ -161,19 +161,19 @@
       "statement": "A game continues on the same thread only if the new position has the same normalized root FEN and its move list extends the checkpointed moves; takebacks, different roots, and `ucinewgame` start a new `uci-<uuid>` thread.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L259-L262",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L261-L264",
           "version": "repo-lines-v1:sha256:ae9ddd94eee045a97b9b7f4c44af8bed6195af5261bfdc69a4ed12d430ede1f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM1ODk4MTc0ZjMyMDJmNTllZjk0YmI0MDc2YTI4OWJmMjZmNmEyODA0NmRmNGZlNWY1MzJjOTZmN2E1MWNlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhZTBjNzhjZDRhZTQzN2FhZWQ4OTU0YmUzMTMxM2U3YTFmNTViNThlNzE4NTViNWQ2OTVkNmYyNWM5Njg2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQxYzMzYzI1YThlODllNWUxMThkMzUzNzM5N2E3NDQyN2Q1ZThhNTQzODViZmFhYzZjYjNhNzEzOTNjMjJkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM0MmJkZDlkMjc0YmZiNjRmNzUxNTMzNzQyYjI0NjFhNTM5MTYxOTc5ZjYyZGY0YjI0MDQ1YjQ3NDk5MmZlMCJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L282-L284",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L284-L286",
           "version": "repo-lines-v1:sha256:53cc7d6b4e51b1e96ae6787f5bc225de66ef342dd70a51a7df485776b8227601:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk3ZTAxMzYwNGMyZWM0OTU5NDE5NDU4NDBjODc3ZDcwMzU0MTk3OTg3Y2Y5NTY0NTZkMDYxM2UwY2U4YWFmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhlMjFkY2QxMDQ2YThiNDIzNDYxMjVmMzQ0MjEyMDFhMmY4OGM2ODE2MzllZTgxNTNhNWI2ZjEzYTllOWQzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmZlODAwMzJiMzI0NjEwMTg2M2YzNWZmZWUwMzQxOTZlNzcwMzg4ZTc3Mjg2ZmYxMjk4MDg1ZGZkNjU2N2RiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZiZWEwZGZjMWRmYTYyOTlhYTRlZmZjMmQyODBlYWMyNjQ0ZmRlYWE2YTMwZTRhNmM2M2ZlOGE5MzQ2NjRjYyJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L320-L333",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L322-L335",
           "version": "repo-lines-v1:sha256:e85798983bb322977b930a648aea4c54bd335a6b26af51e8ee205a8b66bff528:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYjJkM2JhZjFmMTM4YjY2NjY3Mzg1N2ZlNmE0M2VlZmNlMWRkYTRhYjI1MDZjNTc4YWYyN2YxODVmYmQyYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZWFlYjg1MzA0NDQ2YTVkYjYzYTI5Y2U2OGE1OTBmYjY3ZWEzZjllMjczMGM2MDA2MTM0ZTQ3ZmU5ZjA0MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZmE2NjI0MWQyNmM2YTQ0MjY2YjI0Mjg1YzU2Mjc0YzQ0MTJiYWIzM2RjZDkwZjBmNTEwNGQ5ODg4YWFhMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhM2Q3ODQ4ZThjNTJhMzc2ZDUxOGY1ZGE4NjNkNWMyZmQyNzMwYTMzYzI3MjU1ZTU5ODg1YjhhMGY3YzY0OWIifQ"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L194-L213",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L201-L220",
           "version": "repo-lines-v1:sha256:4cb65a25cd98bb4dd85db37629e09afcee9361d48a3f3a9f38734de37a3d27b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGI3N2ZmZDVkMzk1OTMwMjAwMDMyMWI1YmJkYTUwYzM0MGUwYzQyNTM5MDhjMzE5MDI5ZTk4MzU4ODFjODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZWE0NWQzMzNlZWUwNmY0NTcyNzhkYWMxM2RmNjNjMDlhMzUzYmFlMDEzMDMwYzM2ODA4NzEyOTAxYjNhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0ZmM1NmYxMmEwMWVkN2Q4MjY2ZjRjOTdkMjc0YTdlZTQzMzkyMzcwYTY3MTE0NGQzNmRhOTExYzUwYzcwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NjAzNTk4NjM2ZDM0NzUxOGM3Y2NlMDYxZWY0OGM0ZGU4MzBhYjNkMjFkZDlmNDc2MmVlNjhhOWY2ZDBkOTkifQ"
         },
         {
@@ -187,11 +187,11 @@
       "statement": "Illegal `searchmoves` are dropped with an info string, but the restriction is never widened: if all are illegal an empty restrict is sent and the agent rejects it with bestmove 0000.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L334-L344",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L336-L346",
           "version": "repo-lines-v1:sha256:0d20cc4a7f0b6abd43132d9bb7566319feb8e4d8934b22db465746a15973703d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZDYyM2I0ZTkzM2M4NjdkMDY1Y2U5YWUwN2I4Nzk3MGEyZGZlNWU2MGY3NWNiZmY4OWYzYjg5MDEzNTZkZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMjdlNTk0Y2ZmZjc4ZjI2NDlkNGNkMDNkNGQ5NWZjNzA3MWFiNzFlY2YzYjYxMTU3OTc2ZDU5MTgyZmM3NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkOTVkM2M4ZmE2NWU1ODM3MmZkZWExNmIwYWNkMDI1NzE0YjNlZTE0YjkxNDQ5MzQ5Y2U3MjE0YWMyMzg0NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjYzJhYTgwNDBiZjI0ZmJmNDk4NTMxYTJiYzU1OWY0MTY5OWQ0Mzc3Y2RkZjY1YmYxNDNjZDFlNzgxNzNmODkifQ"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L177-L191",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L184-L198",
           "version": "repo-lines-v1:sha256:5df87eec9ea324e4f85d241e7ab6369ef0c48282bfd2ccc6c21217401973fa9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ODFhNjU4MDdiODIxNGQyOGI4ZGUwNzgxYzhiMjAxOWNkMTkzNmFmY2QwZTMyZGEyMTFmODRjNGU3ZjFmOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNTJkMzNhMDEwNTlkYzQ0MjVkNDg0MjI5OTk0OWQ2YTEwMjY5NzVlODUzMzUxNDg4MjY3NTExODEwYTlhNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjFlNTBmNjUzZWVlZmM3MjhjMGExOGE3Yjc3ZTE3MTdjODEyMzRkYzBlZmQxN2U2Yzk4YjIyMzUyNDUwZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1ODI1ZDI1MzNjNWMzMzRiOWEyZWU2MjlmMGYxMDAxMDc4Y2FjZjc2ZDhhMWRjNGI2MGY0OTdlOGY3NzJmZGMifQ"
         }
       ]
@@ -201,15 +201,15 @@
       "statement": "The engine advertises case-insensitive options Config, Model, ReasoningEffort (default/low/medium/high, where default maps to no effort), SystemOneModel, Policy, Threshold (0..1), K (1..255), Memory (a check box accepting true/false and legacy summarize/none), MoveList (both/legal/candidates/none) and Seed (0..2^31-1), not Ponder; invalid or unknown options produce info strings and are ignored.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L304-L316",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L306-L318",
           "version": "repo-lines-v1:sha256:248e9eac84f171b96e041a41aed6c8f19953ce84a4a2439e5db51da603bd6caf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZTZmYzBmNjI2MzRmODljZTM2NjMwMWRmZGUyNjVhMTc4NGVlZGIxOTRmYjcwYTFkNDMxZWZlZDM4YjcxODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNjk5MGEwYjBhZmQ3ZDc0M2U1ODBhYTA4YTdhNmQ0ZWQ3ZGU2ZGUwNzYzNTBkNjk2NDMzOGNmZDc1OWVmYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNDllNDhkZGFjY2RmZmRmYzU3NTE0ZTU5NmFiOTlmYThkMjg1YjQ4YzgxNzMxYzlkZDJiNmIyOTcwODEyYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExZmE2NjI0MWQyNmM2YTQ0MjY2YjI0Mjg1YzU2Mjc0YzQ0MTJiYWIzM2RjZDkwZjBmNTEwNGQ5ODg4YWFhMDYifQ"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L72-L180",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L74-L182",
           "version": "repo-lines-v1:sha256:9c5745075ae2971a1457429dc2a24158250e45f8d5780756311f6bf0b3ccdfdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkZjBhZjdjMWI3MTdiZjgzYzU2MTI4ZmE4NTZmZGMyOThlZTRmNDAzY2IyZjY5Mzk3MmI4NzU1YjI5ZDZkOTI0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1ZmUzYTllYjY2ODczN2FmYjNjZjMxMmM5ODhlMjBlNTFiZDdlNTI5MjM5Mjg1NzRlYjgyMzJkMTg1NDllNTYxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZTQ1YmQ2NTE2ZjU4OGFkNGZhYTdjYTdiMGM2ODM3YTZkMjk3ODhiZGFkOWZjNzBlMDQ2MmZlYWNhYTQwYmMzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjY2I5MWE1ZDk1ZDU0YzU0ZmQxYzcyZDIxODEyMDg4MjE4MzhkZjg0OGQxMDhiZTcyYWRjNjc5YjQ4NzMyNzgzIn0"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L295-L333",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L302-L340",
           "version": "repo-lines-v1:sha256:b33e93522c61a6a1ffa73fb6facd964df39647885a86abdbccebb2558028decc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNjhhZGQ4NWIyZTBlN2JlZGUwZDQyYWQ2NTExNjg0NTJkNTU4MzgwNWNmOGM2YTIzNDkwMTQ1M2U1ZTBjZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMzBlNWQ2MDQ5ODJhMDJjY2M2ZmU5NGU3YjkwOWNmYjkyODJiZGMxMDEzMmRlMmFjOGRhNGViMWU5ZDljZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZDU3ZDQ2MDZiMTY3N2JlOWM3ZDYxZTc0NWFjZDI4Zjc3YWMzZTZhZDcyN2Y2MDZmY2Y5NTg2ZDc3OTc3ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhZThhZjYwNGEwN2IzYzM0NTY2OWYzYzJkMDRjOTBkOWI0ZGFhNTg0ZjIzY2ZhYjgxZTA3NmM4YWRmYTc3ZmMifQ"
         },
         {
@@ -223,23 +223,23 @@
       "statement": "Option changes are queued during a search and applied after it settles (or at the next go / idle isready); when applied, the agent is rebuilt through the factory with the same checkpointer; isready always answers readyok immediately.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L242-L257",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L244-L259",
           "version": "repo-lines-v1:sha256:1de8160b0c34328a6fc371f1f747d39575a044c35875cbd6f330cdd12c63497d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYTM1Nzc5OWZmMDllYjIxM2JmZWI5ZTdmNTY3Mzc4NmJhZGFlYWJhZjEzZTJkODFhM2QyZmExMTJkMDhhYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NmJmMTg1NDNlNjBmNmUwYTczMTc5MmVmYjEwMTRiYTA3ZGY2ZmNiMzQ3YTBmYjA1ZTdkZGE2ZGU2NTYyMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMzM0Y2Y2OWY0N2Q2YTE4ZWExZDhkODkwZTM4MDE5MjI5MThmYTA4MzRhNDQzZDczZjE5OWI4NDM4YTlkNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2Y2Q0YzVlMzgxMzRlOGQzNjc0YWJhOWJhY2NmM2ZiMzEzYjZiNzVjY2JkNDBmODM1YTgwMWFlODMxNGM0NTkifQ"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L275-L290",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L277-L292",
           "version": "repo-lines-v1:sha256:b2da540489e8c50339a3330a29cd3a98f8449e5091f7a12f73856fd32ec3d820:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOWNjMjA2NDBlZDg1Y2Y3ZmJmZWMwZTk1MDQ5MGY5NjE2N2M0MDE4YjNlMmE1OTFkODczOGM0ZTVkODZkMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MjQ0NjNkOWY3OTJmNGZiNzZiZmQ3MDgyNjE2ZWYwNmExY2UyODcxOGVlYzkxOGVhMWVhNmRkMDIzYTQzYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MjVjM2IyNzQxOTA5NTYwNzdhMDNmYTQ4ZGEzZmJiYTM1NTk1NGFiMGEyZjExOWM1OWFlMTg5M2MyMzM5NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ZjlmNzRlODc2Njk1MDEzZjFmN2RkYzM1MTJiMzhhZTQwODBjNjA5NzljNWRmZTg1YWU3OTI1YWRmMGM4ZTcifQ"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L314-L316",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L316-L318",
           "version": "repo-lines-v1:sha256:bf42f4f21435f87ad603cd59753d82d91c03024a4c38b8d772fa88e3c6dd3f8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAwYzlkYTU5ZWI3YTA0ZGVkNWRjMTFkN2QyNzU1YWZkNGUyOTJiNmVkNTNjOTVkOGI0ODg3MWVmZmFkMTVjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2OTkwYTBiMGFmZDdkNzQzZTU4MGFhMDhhN2E2ZDRlZDdkZTZkZTA3NjM1MGQ2OTY0MzM4Y2ZkNzU5ZWZjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRiZjUwZmVlYTliOTI2MWVmZDNlYTY0YzVkMjZjODgwODYwY2FhNDhiYjk5MTFmM2UxNzY0Y2EzMjEyNDE0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFmYTY2MjQxZDI2YzZhNDQyNjZiMjQyODVjNTYyNzRjNDQxMmJhYjMzZGNkOTBmMGY1MTA0ZDk4ODhhYWEwNiJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L419-L421",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L426-L428",
           "version": "repo-lines-v1:sha256:42325445158835724d323f6aae76fb4f122512a56e58ab2f20e0f4665aeb523a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZjZjg2ZGZjYjFmNzNmMjY5ZTUzNzhiYTBmYTExMDM0ZjExOWUzOWUwYWVmNDhjZjkyNjBmNTA4YTNlZjgzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2OTkwYTBiMGFmZDdkNzQzZTU4MGFhMDhhN2E2ZDRlZDdkZTZkZTA3NjM1MGQ2OTY0MzM4Y2ZkNzU5ZWZjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWMwZWM2ODBhNTE1NDgwYjNlMjJiNGU2ZTY3NDI1YmViNDhhYTczZDRhYzVkY2IwZWMxNmZhNTBlNzBkNDJmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU0MzIxMjA3Y2ZjYjA1NGIwYjRiMWQwNzRmMGFlN2JjOWEyMmFmMDM5ODRlOTgxN2Q5ZDVhOWNlNjliZTZiYiJ9"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L216-L238",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L223-L245",
           "version": "repo-lines-v1:sha256:bb5c244e193080e236061774f3a740af60dcc2abf5ae734fb2d9f825ba4cba72:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YmQ0ODc2NThjZDEwYzlmMTRkM2ZkZGY1YmU3MDJjYzUwYTMzOWQ2Yjg0ZDI3MzM5NjJmNjYyNWMxYjVlOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNjM2ODQxMTgzYWIzZGZkZWJmNTE2ZTIxNDMzOGM0Y2VmMzZkN2U0ZDQ2MzI3YTBkMDU3MmFhZWVjZmEwNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZWFiOGYwYzgyNTZhZjk5YjdkNDQ0MWFlMmNkZDNiY2FmZGVhMzk0OGM4ZWRhZTkyMjk0NDcyNzE0MTk0NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2MzE2NGE0ZWQ5OTFkMjZmMzA0NjI3NGQ5ZGJlYzIxMGUyYjUyZTk1NjhkYjA2NTkyNDgxYzZmZWI1MjgwOGUifQ"
         }
       ]
@@ -249,15 +249,15 @@
       "statement": "The UCI engine forces draw_claims=\"never\" onto every settings value it builds agents and run configs from (overriding flags, config files or constructor settings), leaving draw adjudication to the GUI; the `uci` command has no draw-claims flag.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L100-L127",
+          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L101-L128",
           "version": "repo-lines-v1:sha256:d9e0fbc61d0bcd0b3b0a49325646185a45b1b339ac47b725155bc8e9241d55a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NDhiZGVjZGIwZmVhZDY4M2YwY2I4NjVkNmM5YThiZDcyYTMxNzZhYThjOWY5YWM2ZWU5ZWU3ODhkYjY1NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxZjlkODFjZmZhMjY4NWUyMWY2Mjc4MTVhMTBiNzM1NzFkYTU2MWZkZGQ3NTg2MDZhYTBiODhlMmNhYTM2ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NTlmOGM3NDcwMzAyYTczMjVkODAzOTQxNWIzZjJhZTk5ODA4YTk4NDQ1Y2U0OGNmYjIyN2ZkZmUxODM5ZDYifQ"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L437-L442",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L444-L449",
           "version": "repo-lines-v1:sha256:53126fc9f312f0b8fc6fe80cd23fe0082aa0101c9e26eddc4477b8c9867596de:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdmODVhYzQ3Y2UyNTMyOWEyMmQ1M2FkOWRkZmZiZWEzOTI1NGE3NTkyODU1MGU2N2Q0YzdmNjU2MGI2ZjE0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNmYzM5NjEwMzliMjcxZGI4NjU5Zjg3OWE0MDk2NzI0ZTEzZDIzYjE2MDU2ZDIxZTFlOGQwNWVmMzk5ZTQ0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYwOTdkNDU1ZTM2OTIzZDRmMjc3Y2QyYWM3MmYxNDAwOWZlMDQ5MDQ1ZWQxMjA3MDk4NDIxNjIxMDc3MWRmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QzYjljNzI3NTdmYTk0Njg0YmM2ODlmN2RkYWZkODkzMWIzMzczYzJjOWJlZjMwZTk3YzAyMTJlZWU5ODJhNSJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L59-L60",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L61-L62",
           "version": "repo-lines-v1:sha256:bcc3eab8e27160e68b2ae6e8a06876702c343cd0c56dfda16bec76ea7585ae32:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ3MDc5YzI3YTg0NmZkNTlhOTVkNWVjNTdjODBlYjY3ZDBjMTFiZWNjMTdiNDQ5NTE5ZWNlMTMwMGYzMzdiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA2MjE3YTg0NDNkOWViYjYzZDc4MWRiZDM1NGNlOTI4ZWQzZGQxYTQyN2FiNmRlMTVhZmVhYTg4Y2ZmODBhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGMwODIxNjE1ODBlYmMwYzExOTlhYzZiZmMxY2FlYTNjMTkyYmFiODJiZDgwYmMxMDMzNDBiMDRlZGE3ZDcwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE4YjljYzBmYmZkZTZjZmUwZGI2MWUxMGM4YWZhOTM3ODg0OTFlNjllZWJkZGEyMmQ1ZmM5ZTM4OTE4M2UzNiJ9"
         },
         {
@@ -271,11 +271,11 @@
       "statement": "`lcchess uci` runs the agent in-process over stdin/stdout with logging on stderr so stdout carries only protocol output; stdin is read in an executor and end of input is treated as quit.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L100-L166",
+          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L101-L167",
           "version": "repo-lines-v1:sha256:dcae199e3d245a219f514a08b38e82e2db478e449fbc02433fcc2925e35a338a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NDhiZGVjZGIwZmVhZDY4M2YwY2I4NjVkNmM5YThiZDcyYTMxNzZhYThjOWY5YWM2ZWU5ZWU3ODhkYjY1NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNTBhNWM5NzMxMjljMGIxMGJkZmU5NjJjNWZmNDM1MDgzZjhiYjA2ZmQ4NmZmMDE3MzllYTNkMDg4MzJjOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxZjlkODFjZmZhMjY4NWUyMWY2Mjc4MTVhMTBiNzM1NzFkYTU2MWZkZGQ3NTg2MDZhYTBiODhlMmNhYTM2ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYjc3YTM0NDUyMTYzYTkwMWVjMTE5M2YxNjY1YWVlNWFjMzZkN2MwMGNkY2JkYWE1ZjU2OWIyY2RmOTk1MzIifQ"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L460-L471",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L467-L478",
           "version": "repo-lines-v1:sha256:73d9b7e6312644a6b8f0e72ab22f5baca204ce5e1cf2a5460a9d98553f131c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MTM4YWI2OWM2NzQ5M2ZkZjdlZTM4N2FmYTkxYTNkNWUyNmU3YTQwM2Q5Yzg3MTgzZThlZDQzZTUyMGZmYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YWRmMjIxY2ZlNjYwYTRmNjAzNDYwYTQxYzRhNjBjNmUyYzk5MTc4ODY4MjA5MmRiOTkwODNjMzRiODEzNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZGFkZmNiOTdkNDU5YzI2NjllM2Q3Njg0NTJlZjA3OGYyNjlmMzQ0ZWEzNjA4MTg5N2NmMWU3MzVkZDU0YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -289,7 +289,7 @@
           "version": "repo-lines-v1:sha256:450b70a68e9ed07668c21bd670fa69506d63ae5d317ba1b82d0a4beeb35b0c3c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTRiNzA0YzU4OWQ3ODdkYjg3ODY4YjkyNTBiOTBhMzI5MjBiZWExZjMwOTZhNjRjM2FkNDYzNjI0YjZmY2MyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQ4ZTFiZWQzMDVlZmY1NGZhZDhiZjY4YzdlZmU0OGQwZDhmOWJhYmZlNzFhZjM4NzdlMzg3NjEyMmE2ZDU4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L235-L236",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L237-L238",
           "version": "repo-lines-v1:sha256:60bd956e82329e15fedde65ef7e5cc4e93639c86017a95d34895430f281d2e46:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdiNjIzM2I2YjU1ZDAxMmZiZjE4NDM5Mjg0YjA0YzJkOWY3M2VjY2YxNGY3NGJjY2EwMDc3Y2EzMzg4ZDlhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MzMDVhMzlhZDM2MGY4MGJjZGU4NWY0ZjA5N2I1MmZjZGRiNDEwNzJiOTAwZDI1NjllMDQxYzMwOWQyY2MxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkxOGIzMzMyMDg2ODNlOGIzMmQ0YWQ0YWI4NGI0YWIwZmQ4ZjE4MmY0ZWUxYzU0ODc3MDRhMWEwZjk4NWFiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgwN2ExZjNhODcwMjQ2NTVlY2EwZjZiMjFjN2NiYzVmMTIwZDAzOWNkNzNhODE3ZjM2MzhmNGM3NzZhYzcwZSJ9"
         }
       ]
@@ -299,8 +299,8 @@
       "statement": "`mise run test:uci` plays two games under fastchess between System 1-only engines with seeds 1 and 2 (st=3, 60-move cap) and passes only if both games have a result and no termination other than normal or adjudication.",
       "evidence": [
         {
-          "resource": "repo://mise.toml#L214-L229",
-          "version": "repo-lines-v1:sha256:efa4a3d85adc4f7c5b2f9d6eabd0733b3130398f65590e41676d76c0faecd5fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NWYwN2ViMmFiZjI0ZDMxNGJkOTZhNWNhM2I1MmEzNzExMTU1ZDBhZTgwZTc3N2Y0MTM2NTE5MWM0MDI3NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiODBiMjk4MWQwNjM5OTdjNWFkOGEzZDBmMWEwMGQ2NTUwYzAwZThiODZmZmQ2NThjYmNiYjM5NGQ1NjExMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://mise.toml#L207-L222",
+          "version": "repo-lines-v1:sha256:efa4a3d85adc4f7c5b2f9d6eabd0733b3130398f65590e41676d76c0faecd5fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NWYwN2ViMmFiZjI0ZDMxNGJkOTZhNWNhM2I1MmEzNzExMTU1ZDBhZTgwZTc3N2Y0MTM2NTE5MWM0MDI3NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MDE3OTRmZDQ0NzJjZTIxYWMyZmYwMmI2MGU1MzhhZWY2NDYxMWUyMjY3ZTg3YmZjNzBmNGEzY2ZkOTJjYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -309,11 +309,11 @@
       "statement": "The `lcchess uci` command builds its ChessContext from an optional `--config` settings file, then `--reset` names back to defaults, then the flags that were given; `--memory` is a boolean flag.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L60-L60",
+          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L61-L61",
           "version": "repo-lines-v1:sha256:1fcdc922a037cf101dff385065418243034d46d9eae7cc6fced35b3ae552269a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZjZGM5MjJhMDM3Y2YxMDFkZmYzODUwNjU0MTgyNDMwMzRkNDZkOWVhZTdjYzZmY2VkMzViM2FlNTUyMjY5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZjZGM5MjJhMDM3Y2YxMDFkZmYzODUwNjU0MTgyNDMwMzRkNDZkOWVhZTdjYzZmY2VkMzViM2FlNTUyMjY5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI2NzUxMzEzOTgzMmFhMmZhZDMxZWJiZWMzYTIyNWJkY2QzZThlMmIzZmE5MTI4NjVhM2ZmZDI5YWU5NWYxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVkZjlmYzJkYThmZjM4NjI4ZDZhOTk2NzczZDk2ZWMxYjFmNTVjZWY0YmNmYTFjOTg3NzdkYjBhMjlkZGJhYyJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L84-L97",
+          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L85-L98",
           "version": "repo-lines-v1:sha256:d868f1676b86e9ce6fd056b4badea39e92992be24977fb45a0688f7f0a9c7af1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZDkwNTdjYTE2NDJmMThlYjRlZGQxYjQ3OTVjZDQ0ODViN2M4NWQwNTE4NjNiOGZlNDhiMDQwYTRmMjE1NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2Y2UzMzc2ODE3MjVjZmU4NDhhN2QzZjM3NzIzYzU1ZTcyNjQ2ZDE5NDkwOTU0YmY2OGQxNTFjMGJkMzc5OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDE3MWRlNzU0MzFhMDIxYTBkOTRmYTc2ZmFiZjBkNzEzOWM4OThjMWEwYjQ0YjQzY2E2MDkwM2ZhMWI4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MzYyOTAxZjU1N2Y4Yzg2OGJhN2IzYjgxYzUzMzc3YWQ3MWI5MTIxOWQ5MGZmZTZkYTY0OTczZjc3ZWNkZTgifQ"
         },
         {
@@ -327,15 +327,15 @@
       "statement": "Queued options are applied one at a time in order; when validation or the agent factory raises for an entry, the engine prints `info string options not applied: <error>` and keeps the previous settings and agent for that entry while still applying the rest (e.g. Memory refused for a model without a known input limit).",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L242-L257",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L244-L259",
           "version": "repo-lines-v1:sha256:1de8160b0c34328a6fc371f1f747d39575a044c35875cbd6f330cdd12c63497d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYTM1Nzc5OWZmMDllYjIxM2JmZWI5ZTdmNTY3Mzc4NmJhZGFlYWJhZjEzZTJkODFhM2QyZmExMTJkMDhhYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NmJmMTg1NDNlNjBmNmUwYTczMTc5MmVmYjEwMTRiYTA3ZGY2ZmNiMzQ3YTBmYjA1ZTdkZGE2ZGU2NTYyMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMzM0Y2Y2OWY0N2Q2YTE4ZWExZDhkODkwZTM4MDE5MjI5MThmYTA4MzRhNDQzZDczZjE5OWI4NDM4YTlkNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2Y2Q0YzVlMzgxMzRlOGQzNjc0YWJhOWJhY2NmM2ZiMzEzYjZiNzVjY2JkNDBmODM1YTgwMWFlODMxNGM0NTkifQ"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L379-L397",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L386-L404",
           "version": "repo-lines-v1:sha256:a235f5fd9ef9878752c342d4b1e19838d13a921e90899fbe7b84e4bfdd542a62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYjc0OTNiODBiYmNlMGZmMDNiMDE4YzgzZDZlZjIwNDljZDFjYTY1MmY0ZmFiNWVjNjgxNTA4MTcwNmMyZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMjFjODMwMGNmZTNmZmNkNWE3NWRmZWVmMWVlZGU1ZTMzZmE4MmZiMDA0ODU3OGE4YzYzNDYwZjlkOWYzNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYjYyYWNkNTM2MjEwNTZkOWVlMTQxNDY1NGZkZWU0ZGI2MDc5ZGVhNDVhOTI1MTFjZTcwYzcwMTMzZTcwNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNmRiM2Y3MTcyOTRmOWUyODIwYzQzYWE5MTNkNGYyNjk1OTRlZjI0N2U3ZjAxZjhkNzQ3OGI3OWM3NmIxZmEifQ"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L489-L497",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L499-L507",
           "version": "repo-lines-v1:sha256:752b689ba1549a5f2959a45525e1621d24be3366b626f4a3a0b148a65f1141ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY4MTc0YzRmNTY2YzI1ZDM0YzQ4ODcxMjY2NzRjOTFjZDZlMzIwZTViMGE4Y2UzMjQ0N2Q2MjFjZmU0NWNhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI0OTFhZWQ2ZDcwMjU0YmEwZjkzNTk3ZTMxYWRkNDFmZjVlNWE1MzNhNzAxYzE3Yzk5OTkxNWE0ZjUwNGRhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGJkNTkwNmNmNDI2ZGQ1NTYzNWJmNTA4ZWIyZDQ4YjVlYmYzMGEyNjVmYzE1OTE2ZTJiOWQ4ZTIyZGFmMjk5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE0YTA4MGYwZjY1MGYxZGUxM2I1M2Y2ZWFhMGMxZDMxNTdhMzMzNWE5M2QzYzFhNzdkZDg0OGFmMTk2YmNmMyJ9"
         },
         {
@@ -349,11 +349,11 @@
       "statement": "Replacing the UCI thread (on ucinewgame or a non-extending position) deletes the old thread from the checkpointer, only while no search is outstanding, so the checkpointer retains only the current game.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L212-L215",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L261-L264",
           "version": "repo-lines-v1:sha256:ae9ddd94eee045a97b9b7f4c44af8bed6195af5261bfdc69a4ed12d430ede1f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM1ODk4MTc0ZjMyMDJmNTllZjk0YmI0MDc2YTI4OWJmMjZmNmEyODA0NmRmNGZlNWY1MzJjOTZmN2E1MWNlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJhZTBjNzhjZDRhZTQzN2FhZWQ4OTU0YmUzMTMxM2U3YTFmNTViNThlNzE4NTViNWQ2OTVkNmYyNWM5Njg2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNiMzNhZDBiM2M2ODFlMDc4NmMxMzYxZDdjNzJmYTFiMDBlZDk1YjIwMTEyZDcwZmVhMDExZjFhOTg1OGIwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM0MmJkZDlkMjc0YmZiNjRmNzUxNTMzNzQyYjI0NjFhNTM5MTYxOTc5ZjYyZGY0YjI0MDQ1YjQ3NDk5MmZlMCJ9"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L398-L407",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L416-L425",
           "version": "repo-lines-v1:sha256:8817b9d4d775267798154a98ae99ad8bd716604dfa522effdf21017c689e264f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZjgxMjgwZTdkMTU1YzkwMDQxZjYyOGM3NDZlOWY0NThjZjBhMTQ5NTQyMWUwZTE3NTRlNTdiNGM2MjQ3YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZjc4N2M5OGM3ODA4NTg3NTgwODg5MWNhMWUyY2NhZWUyNzFjMzIwOThkZjQ5NTA5YjEwZjVkZDU0NjNkMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZGY2NjkwZmRiNWZkYzNhMWJkNWM3NjNlZDhkNTA3MWFmYTk1NzUzOGM4MzM4NDgwMWY2MDJlZjg1MmViODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YmFkOTYyZWU2Yjk2ZjM4Y2UwMzIzZmU0ZmEyNjAwNDcxMDg5Y2FhNDUxY2NkNTc3ZmY5MzhiZDBiNTM2MjYifQ"
         }
       ]
@@ -381,15 +381,15 @@
       "statement": "`setoption name Config value <path>` replaces every setting with the loaded settings file (relative to the engine's working directory), later options patch it, and an empty value or `<empty>` restores the settings the engine started with; an unreadable or invalid file is reported as an invalid value and changes nothing.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L122-L136",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L124-L138",
           "version": "repo-lines-v1:sha256:247fbb56517729f7c7d803b832936d1bc9737900da8d8ed060cf00a56325f2df:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NTg1OWViNDM2Njc3MDNkMWM5ODUxMjQwZGRiZjg0ZjBmYTZmNWE4YjcwM2MxMzdjYzQyZGJiN2QyOWRkMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMWU1NTYyNjBhNGE4MGMwMGFmYTE2ZDUzMzQ4MTliYWNkMjk3NDc4MTgwZjUyYjI0NTRhM2QzNGM2YWNjNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiOGExOWYyNjNkYTE3NDcxYzdhNDBlZjdlMTc2YjM1ZTI0Y2FmYmZkYzc4NDM4NjllMGZkYzFmOWFhM2Q3MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3NmFjZTczNWNkOGViNTYwOTljYzIxZDIxMTJjOGMxZWJmMWEzZDJjMzBjN2YxMzcwODFhNTgxNGVkZjM5MDMifQ"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L247-L250",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L249-L252",
           "version": "repo-lines-v1:sha256:018887333f04d3c1fd273bcebb4b31207c563b483dc14460576fbe3d393fa267:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzcyYTU4ZDdiOTgyZmYxMDg4OTI0ZDIxOTllOTc1OGY3NjVkYWZkZmVhYjVkNGZkYjg4MDRiYWFmNjAwZTYxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRhZGEyNDFmNmRlYzIwZTZlZjliNGI1ZWZhYjhmZjAwZmQxMWE4M2VkYWVmYWIyYjNjMTcwZmQzOTU5YmJjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QwNzRiZWEwOTNhOGQ5MmIwMmZkNWJmOTMxYzEzYmU4YWI5NTMyNGFhYmUwMGFiYWZkM2Q5NjUxMjU4NmQ5NCJ9"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L431-L478",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L441-L488",
           "version": "repo-lines-v1:sha256:46ca28b1fcc77c3cf351a3568be510351fe814979d8e5f0d85c8ba4cda54bd05:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MmJiMGUxZWNiNmIxZTA3ZGYyY2ZiZmY2NWNkOTY5YThjYzA2NDg3MjBmODhiZWI1MDhmZjhmODY4M2QzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzUzMGFhZjFkYmI5Zjc2NzkxMmM2YjVjNTkzOTJiYmFkYzUzZTgzNmFiMDgxN2VkZmY4ODg4OTE1NmYzZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNzFlNDcxMTRiYWZjOTNjZWUzYjdkMmY4MzRkYWY2YTQwZmRjMWNjMDA1NWQ0NTFiODY1YjA3OGFkNGMzMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNDYzY2MxZjJiOWM5ZTA0NmNkMDZhY2E2MTlkY2E2MmM5ZTE3MjNlY2E0M2MzNzQ5MTJhY2I5MzU0MTgyY2MifQ"
         }
       ]
@@ -399,15 +399,15 @@
       "statement": "The engine requires the seed to be within 0..2^31-1 for every settings value it accepts: an out-of-range launch seed fails construction and an out-of-range config seed is not applied.",
       "evidence": [
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L162-L165",
+          "resource": "repo://libs/cli/langchain_chess_cli/main.py#L163-L166",
           "version": "repo-lines-v1:sha256:95f033127280d951b3a3f6e6999d7f0c90fed3cc4b15789982edb63c7f909a94:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRhNWM2NmUxN2IxNDUzOTc4MzRiOGM4NTRkYzQxOTNlMjEyNTE4MGE4OTk2YTE0YzMxODgzMzI2YjJlZmJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZjZTMzNzY4MTcyNWNmZTg0OGE3ZDNmMzc3MjNjNTVlNzI2NDZkMTk0OTA5NTRiZjY4ZDE1MWMwYmQzNzk5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VhOWYyN2Q4YTcxYmU3NjE0ZjhjYWE0NTAxY2IwNjU4NTkwMDJhZmY1ZjZkM2IxOGZkOWVhODMzMTQzNGY3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQxOWYzZjU2YmVhN2NmNDk2OTkzNzUyZWY2OTcxMzUxOTdiMTA5ZTQxMTQyYzYwOTBlNGM3M2M1M2U0Zjg3YSJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L437-L442",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L444-L449",
           "version": "repo-lines-v1:sha256:53126fc9f312f0b8fc6fe80cd23fe0082aa0101c9e26eddc4477b8c9867596de:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdmODVhYzQ3Y2UyNTMyOWEyMmQ1M2FkOWRkZmZiZWEzOTI1NGE3NTkyODU1MGU2N2Q0YzdmNjU2MGI2ZjE0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNmYzM5NjEwMzliMjcxZGI4NjU5Zjg3OWE0MDk2NzI0ZTEzZDIzYjE2MDU2ZDIxZTFlOGQwNWVmMzk5ZTQ0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYwOTdkNDU1ZTM2OTIzZDRmMjc3Y2QyYWM3MmYxNDAwOWZlMDQ5MDQ1ZWQxMjA3MDk4NDIxNjIxMDc3MWRmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QzYjljNzI3NTdmYTk0Njg0YmM2ODlmN2RkYWZkODkzMWIzMzczYzJjOWJlZjMwZTk3YzAyMTJlZWU5ODJhNSJ9"
         },
         {
-          "resource": "repo://libs/cli/tests/test_uci_engine.py#L500-L507",
+          "resource": "repo://libs/cli/tests/test_uci_engine.py#L510-L517",
           "version": "repo-lines-v1:sha256:d84d605c76705525c4a9a679b903528beaa40b65ea247bdab50fe839ec9b2f2b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRhMWJmNDJkZGNkODg1YTBhZTI3MWFkZTU5Y2QzNzBiMzVjYjU1OGM2NmM2NTM0MTgxMjM0ZjBlMDhmMzRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjMDY0NzcwMjg1ODZiMWIwOTU0YWNhOWEwZmE3ZTZjNmRiZjdkOTBkMGFjZWMwMjgyZTZiMDU5OWY0NWIzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFhZGFiNzljN2RjNmYwYmE1OWVmOGIyMGMxMDY3N2YyNDllNzcxNWI4ZDhmZWYxMjE2YTJiMTk4OGE5ODZjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -429,10 +429,24 @@
           "version": "repo-lines-v1:sha256:5e93391ad33950a1dfb68be1a81d851722e1ebdec848d5ebef4bdbbe91ff410a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMjMyNzdiNjFiOTdiMmEwZGRmNjQyNDZiOGU3MTgwZWRlZDkzNGU0YWFiOTQyNmNhMTVhMmU0MjA2Yzk2NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNmIwNDE3OWQ0NDNkODE3MDgxOWQ4MjFjM2Q0NTY1ODZkZmMyMzM4MGViZWE0ZWU2YWE2ZGQyOTFjMWJjMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNGMwZGNhMGE2MDAwMDcxYjEyZDlmN2ViMTVjZjVmNDNmY2JjMTBiN2Q3MzUzZjg1NGNmODA2OTdmOTYyYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMTJkNDYwNzc2NzI2NDQyOTQ3NjlmMzhjOWYxM2EzMmE3YTAzNjEzZWFiZDQ5NzczMWEzMzViZDY1MGM0ZWUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5e52682cef3c4d0d98d1933e27243fd0",
+      "statement": "fastchess is provisioned as a mise tool pinned in mise.toml's [tools] table (github:Disservin/fastchess at v1.8.3-alpha), so `mise install` makes it available for the UCI smoke test.",
+      "evidence": [
+        {
+          "resource": "repo://libs/cli/README.md#L27-L27",
+          "version": "repo-lines-v1:sha256:5c2f5537a63b082fb594c986e218cd4405f6e774669d83f669b5ebbdcdab60cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMyZjU1MzdhNjNiMDgyZmI1OTRjOTg2ZTIxOGNkNDQwNWY2ZTc3NDY2OWQ4M2Y2NjliNWViYmRjZGFiNjBjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMyZjU1MzdhNjNiMDgyZmI1OTRjOTg2ZTIxOGNkNDQwNWY2ZTc3NDY2OWQ4M2Y2NjliNWViYmRjZGFiNjBjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTVjYTc5OGI2NTI4YjM1N2YwZDFlYzI2MDhiMWQ5MzAwOTM4NmUzZWVmNzlkMzMzNmUwYTc4ZjkxODRhZmIzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDYyNmMyZGViMmVlNzZiNzc1NTJiZGFjYzRiOWUwNTNmMWI2N2JlYTM5NTE1MzNjYjZiN2ZhM2JjYzQ3YmM1YiJ9"
+        },
+        {
+          "resource": "repo://mise.toml#L4-L10",
+          "version": "repo-lines-v1:sha256:2f883cd79e9aabecfff96554cd2a334d4f9a5b5136d5f1e827a3f1eb30df5dd9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyNmJlYTA1ZmU1MGE3M2E2NDVkOGZiMTJkYzI4MmYyNTM2MzQ0MzI2NmQ5MDE3MzcyZWFmODg0NTk0NjM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM4NjFhOWYwM2FiZGFkODU0ODA5ZjM2NDljMmM4ZDMyYWYyMWFhODY0NjE1YjI1Y2Q4MDA5NzJlNjIwMjIxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU1NDc1M2JlZTI2ZDY1MTk4YmI1ZjRlMjMzY2RjZThiYjNlMjVhMzJiYjVkYTI1ODZhNmRmMjAyYmE5ZTNjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZjOGI2NjM3NDY2YmU5ZmE3MjYwZjVjZTI0NDgzMGE0ZjAxODNkYzZlY2ZmYTMwY2RlYjc3NWQ3MDZkMDQ5NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.6.0",
-    "at": "2026-11-01T01:10:29.908Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }

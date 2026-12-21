@@ -5,7 +5,7 @@ description: How the unpublished evals workspace member builds and uploads the L
 tags: [evals, system-one, langsmith, dataset, stockfish, lichess, reports]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-5f219f204b3e870beec929d9
     resource: repo://.github/workflows/pages.yml
@@ -63,12 +63,12 @@ sources:
     resource: repo://evals/tests/test_live.py
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # System 1 evals: positions dataset, experiments and reports
 
-`evals/` is a uv workspace member (`langchain-chess-evals`) that holds datasets and LangSmith experiments. It is never published: its classifiers include `Private :: Do Not Upload`. It depends on `langchain-chess` and `langchain-chess-systemone`, but nothing imports it, so changing it never redeploys the agent. Its only entrypoint is the `lcchess-evals` Typer CLI (`langchain_chess_evals/cli.py`), which has two command groups, `positions` and `systemone`. The mise tasks wrap both.
+`evals/` is a uv workspace member (`langchain-chess-evals`) that holds datasets and LangSmith experiments. It is never published: its classifiers include `Private :: Do Not Upload`. It depends on `langchain-chess` and `langchain-chess-systemone` (plus `langsmith`, `typer` and `zstandard` for the compressed Lichess dumps), but nothing imports it, so changing it never redeploys the agent. Its only entrypoint is the `lcchess-evals` Typer CLI (`langchain_chess_evals/cli.py`), which has two command groups, `positions` and `systemone`. The mise tasks wrap both.
 
 The package is split along one boundary:
 

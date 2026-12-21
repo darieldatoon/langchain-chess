@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fdfe5504b3e07b674685f6f9f5353644f1f1aee3665f3452f1cd6415d9381c03",
+  "pageVersion": "sha256:f919d78e81c1ed998b41226fe2d623d91a8cdcdae83af72fa96450db95de9346",
   "claims": [
     {
       "id": "claim_3f5f773704a149dbbd89165ee1bc2078",
       "statement": "Root pytest config excludes live and e2e tests by default (-m \"not live and not e2e\"), declares the live and e2e markers, uses --import-mode=importlib, measures coverage for the five workspace import packages (including langchain_chess_evals) and fails under 100%, with branch coverage enabled.",
       "evidence": [
         {
-          "resource": "repo://pyproject.toml#L59-L91",
-          "version": "repo-lines-v1:sha256:35996a2f76fad32043180a795e018419f8223a7222e6c8195c32ee7b5dae6d5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNTU0ZWEzMzk5OGM4MGVkMjQ4M2U2NDU4Zjc5YTEzN2I1NjBlMTA2MTI4ODhhNzY2Y2NhMmIyMGY0ZWUxN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZGVhNmIwNDc2YWEyZGEzMDQ5MmI3ZmUxNDc3YjU3NWU5NzBkODNmNzg4ZDc2MTdhMDBlNzJhNjI5YTBhMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://pyproject.toml#L55-L88",
+          "version": "repo-lines-v1:sha256:8f782a1bf274a5d08058ee858ce3079b962a61d066048e7ec3c36b9b32c4bfdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNTU0ZWEzMzk5OGM4MGVkMjQ4M2U2NDU4Zjc5YTEzN2I1NjBlMTA2MTI4ODhhNzY2Y2NhMmIyMGY0ZWUxN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YWM0MWJlN2MxMmI0M2Y1ODNiNDY1M2Q1OWFhMTBiZmI3OWI1ZTQ2NjRiOWM3MzMzMjM5N2ViYTQ4MWM2ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -127,22 +127,22 @@
       "statement": "FakeRanker returns scripted MoveDistributions (from a sequence or a callable over the request) or raises scripted errors while recording RankRequests; FakeTypeSafeClient stands in for TypeSafeClassifier and, when capped (the default, model other/ranker), enforces 2-16 options per Choice and at most 32 questions per request by raising a 422 TypeSafeAPIError.",
       "evidence": [
         {
-          "resource": "repo://libs/systemone/langchain_chess_systemone/testing.py#L26-L159",
-          "version": "repo-lines-v1:sha256:174310f3b5e4d3d511d2d49b1c93b934bbafa13c22539d65989a673fc73909b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3NTFlOWIwYmJiODdlZjliYmEyMTNlMzYwZDY4ODllNzBkNGU1NjdjNDk5OTMwZTU2NTFkY2JlNjg2YjVlNTE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NjcwYjI5MDQ0ZWFlNjEzMTkyOTI5ZDM4NTBiODA0NWMyZmQwYTBjZDg5ZWU2ZWExNjZiM2M3ZGIxMzY5MzQ0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhY2UzNGM4MmQ1ZGZkOGY1NTgxN2VmNjYzZWNjOGFhNjQwZTYzMjhjNmMyODlhZjk0MzI2NmI3N2M1ZTNiYTViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://libs/systemone/langchain_chess_systemone/testing.py#L26-L166",
+          "version": "repo-lines-v1:sha256:cf23049edfd781eaa1c302550243a95669db95428ec6d2b73fb72da8e6753569:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3NTFlOWIwYmJiODdlZjliYmEyMTNlMzYwZDY4ODllNzBkNGU1NjdjNDk5OTMwZTU2NTFkY2JlNjg2YjVlNTE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NjcwYjI5MDQ0ZWFlNjEzMTkyOTI5ZDM4NTBiODA0NWMyZmQwYTBjZDg5ZWU2ZWExNjZiM2M3ZGIxMzY5MzQ0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhY2UzNGM4MmQ1ZGZkOGY1NTgxN2VmNjYzZWNjOGFhNjQwZTYzMjhjNmMyODlhZjk0MzI2NmI3N2M1ZTNiYTViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
     {
       "id": "claim_f6c846399d6744c1a1ffef996b189801",
-      "statement": "fakeStream replaces @langchain/react's useStream via vi.mock with a mutable fake (including hydrationPromise and getThread) supporting per-thread overrides, a late-bound submit, option logging, and resetFake for cleanup.",
+      "statement": "fakeStream replaces @langchain/react's useStream via vi.mock with a mutable fake (values, messages, loading flags, error and a hydrationPromise) supporting per-thread overrides, late-bound submit and hydrate mocks, option logging (lastOptions, optionsLog), and resetFake for cleanup.",
       "evidence": [
         {
-          "resource": "repo://apps/web/tests/support/fakeStream.ts#L1-L67",
-          "version": "repo-lines-v1:sha256:e1746c64a400d05b9bd36cc90806fc2804fc4a35f4b64fff6c58c17815fc591f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NzRlOTNjOTU3Y2UzMWNhM2QyYjE1YjU4OGM5YWRlODMyZDM5MzY4MDUyOWFjZGY4M2ZjMGRiZDc5NmY2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/web/tests/support/fakeStream.ts#L1-L69",
+          "version": "repo-lines-v1:sha256:b9083c6349a37880e29c3ff770572b5a5f750c168e33ccab0a84fe5f4ff18ceb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NzRlOTNjOTU3Y2UzMWNhM2QyYjE1YjU4OGM5YWRlODMyZDM5MzY4MDUyOWFjZGY4M2ZjMGRiZDc5NmY2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://apps/web/tests/useGame.test.tsx#L14-L14",
-          "version": "repo-lines-v1:sha256:a1e1bbfa97c1b67d1ad2a951defed4441b1922d93f60a98df350fe5bb5595d14:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFlMWJiZmE5N2MxYjY3ZDFhZDJhOTUxZGVmZWQ0NDQxYjE5MjJkOTNmNjBhOThkZjM1MGZlNWJiNTU5NWQxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFlMWJiZmE5N2MxYjY3ZDFhZDJhOTUxZGVmZWQ0NDQxYjE5MjJkOTNmNjBhOThkZjM1MGZlNWJiNTU5NWQxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTMxODQ2ZGZhMThlNWVkZWZiNzhkZjM5YzlmNmNlMDM2MmVjNWU2MmI0ODI3YTE2N2QxNGE3ZTc0ZTU1NzU5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzk2YmJmZTUyZWE3YTUzMDg3NGNlM2I4MzI2ZDVmMDFiMzJmZDBhZTRmMjA5ZTg3YjVkMzUxNTJlZTdiZmYzNyJ9"
+          "version": "repo-lines-v1:sha256:a1e1bbfa97c1b67d1ad2a951defed4441b1922d93f60a98df350fe5bb5595d14:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFlMWJiZmE5N2MxYjY3ZDFhZDJhOTUxZGVmZWQ0NDQxYjE5MjJkOTNmNjBhOThkZjM1MGZlNWJiNTU5NWQxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFlMWJiZmE5N2MxYjY3ZDFhZDJhOTUxZGVmZWQ0NDQxYjE5MjJkOTNmNjBhOThkZjM1MGZlNWJiNTU5NWQxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc3YjQxNDAxMDY5YTY3MTg0MDg2MmIzZDlmY2VmYTRlMGMzMTY0ZjI5YWFkZjg3YjJhNTlkZTMwYWEyNTQwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThiNzgxOWMyMjYwZjRjN2RlY2Q0Zjc0MWQyNTkyYmFmMTM1Mjg3MDZkOWYyNDM0YWM2NTU1MTk0ZWIxNjE2ZSJ9"
         }
       ]
     },
@@ -179,12 +179,12 @@
           "version": "repo-file-v1:sha256:9a31701f2691d90813911fb166c16871cd6d1ca8fcb02269aaef8862390b0962"
         },
         {
-          "resource": "repo://mise.toml#L143-L149",
-          "version": "repo-lines-v1:sha256:04f204bdd44a190b916e835e9f0691bf56754bfd6725248b622bc8850edb9d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JkZjlmZmU4ZTVkZWJkNDhlYjQ4NzQ3NDQzYzQ4MTQ1MjcwMDEwNDM0OGI5MDJmNTA1NGQxMzgyMDc5NTE0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M1NWU1NmE1MjVkOTBkNzZiYjFhNzI2M2IzMTU0MjMwYTM1NmY3ZmZjOTcwNjViNDZlMzg1ZGE0YjY1Y2Q3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAzYjE0MmE0ZjlmZTVjZDk4ZmY0YWMzOGFjMzhjNjNjZmJjOTZkM2RlMmQwZjhiNTU0OGNjMDBhNmZmMzc0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EzNDIzNTgzZDc2YmVjNGRjZjJiOGJiZWExM2E3ODhlODgwM2Q5YzVmMzBiNjU0ZDgzOTFkNzRjNDZiYmE2MyJ9"
+          "resource": "repo://mise.toml#L147-L149",
+          "version": "repo-lines-v1:sha256:517cbc47fa374049960d11db8d1bfe2de0ebe12b640be1b56bb2f45d2e890d2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVlNzcwMjJhNDUzMmNhYjZiMjA1NWIxMTQxMWM4YzM5N2JiNzc1MWEwOTBlNWY1ZjRmODJiYjI4NDU4NWQ2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M1NWU1NmE1MjVkOTBkNzZiYjFhNzI2M2IzMTU0MjMwYTM1NmY3ZmZjOTcwNjViNDZlMzg1ZGE0YjY1Y2Q3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODlmOGY1M2VmOTY4NDA4ZDYxMDhhMTFkMjFhYjVmY2Y4OTdkZTA0ZTQyMTg2MmMzMjM1MTdjMjgyOGZkNjUwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EzNDIzNTgzZDc2YmVjNGRjZjJiOGJiZWExM2E3ODhlODgwM2Q5YzVmMzBiNjU0ZDgzOTFkNzRjNDZiYmE2MyJ9"
         },
         {
-          "resource": "repo://pyproject.toml#L67-L82",
-          "version": "repo-lines-v1:sha256:ca908883446af869f86f63687464eba1e321b603604e90a2d404647eda05ef32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMWRmYTk4MmVmZmQzMWYwMTBlZTk3ZjEzNmUxZjVmNzAzZWI3MGEyYzdmYzg4MzliMTE0MmMyMDU4MDRkNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NjRkZGIxYzIxOGI1NDQ2Njc3NGY0Yjk3NjZiODlkZDljNzA3M2Y0YzI5MTA3MzE2YjhlYjQ2N2Q0MDNmZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NTNiODUyOWM0M2MzM2Y1OWNiNGQ5ZGJlNWNiOTg3MTRmNTUyNThmNzAzNTY5ZWRjMGYwNmRmN2JiNDYwMzEifQ"
+          "resource": "repo://pyproject.toml#L65-L79",
+          "version": "repo-lines-v1:sha256:3b024e0b188c8dfff627a1a6d96921afedf80e70478b4f6d9f62a4fbf2797d80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YmEwMTFiZjdhY2YxNDVmYTMyYmZlOWM0OTI5NDUzNTNlNWZiNmIzNWIyMzJjNzZiODY5ZmI0ZmUzNDllMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MDhiYTdmZWJlODc2NjZlYTFhYzBjZDk0ODkxMDRjZTc4NWYzOTljMDIzMzUyZjM5YWQzMzRlMDBkMGZhOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NTNiODUyOWM0M2MzM2Y1OWNiNGQ5ZGJlNWNiOTg3MTRmNTUyNThmNzAzNTY5ZWRjMGYwNmRmN2JiNDYwMzEifQ"
         }
       ]
     },
@@ -232,7 +232,7 @@
       "evidence": [
         {
           "resource": "repo://apps/server/tests/conftest.py#L36-L116",
-          "version": "repo-lines-v1:sha256:ae3e0c1498ae3ab6676aa7df0849d946d926866dfbc421d180f2cd8b59a89fc9:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MjgzMWJmYTlmMjhjZmViNjQ0ZjA3MmIyNjRkNzEyNDViMmMyNzcyNGRkZjA1YTE2NGYxNzU2ZWFkZmE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYjBkMDU2OTRhY2IxZDg4ZTU5NjkxYjI1NmNkZjU3MDZkNmVjMDg2YzZlZDJkNmZmMDI0ODc5ZWMyNjQ1YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMTcxY2I2ZDdhNTk4NmFhNWY1Mzk0NTUyYWUwNzI1ZTRhYThjMGI2MDVhNzRlNGEwYzlkYzRhYjRjMWYxNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:46a59adc5a63f01017300e54831e107460e3496fd0000109a6308615377d7856:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MjgzMWJmYTlmMjhjZmViNjQ0ZjA3MmIyNjRkNzEyNDViMmMyNzcyNGRkZjA1YTE2NGYxNzU2ZWFkZmE5MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYjBkMDU2OTRhY2IxZDg4ZTU5NjkxYjI1NmNkZjU3MDZkNmVjMDg2YzZlZDJkNmZmMDI0ODc5ZWMyNjQ1YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMTcxY2I2ZDdhNTk4NmFhNWY1Mzk0NTUyYWUwNzI1ZTRhYThjMGI2MDVhNzRlNGEwYzlkYzRhYjRjMWYxNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -321,12 +321,12 @@
           "version": "repo-lines-v1:sha256:73e356db5bf146d9a8ab9a140b3006bf79195887f815dff9219de28039efc20a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOWU5NWY4MTdhOTExOWQ4Y2Y4M2I2MmJmMTc1ZTFmZjNiYjY2MzY0NWVjNTNiYTZjYjc3MzkyZjI3NTc1OWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiOGEzODM4MTUyNzFkMzE1MDQ3ZWQzNjg1NDUxYzc2NjQ0YjdmNzBjNmIwNGVjMzc1ODI1OWJkOGM4MzM4NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://apps/server/tests/e2e/test_browser.py#L1-L461",
-          "version": "repo-lines-v1:sha256:845c209118ec06ead7624674e8a000b96ba987baa9e805c48a4ea9db2ba648b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYTI0NDIzYjVmZGJlYTUwZmJlZTY1YjZkMGNjZWQxZDI0MGNlNGM3YTFlOWQ4ZTYxODNkNGVmNjdjNjg2NDZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNjMzZGU3MDIyYzJkNDkzMWY3Y2JiYjlhZWM0MTI4ZGE3M2YwMjQyN2YxZjliNTAxNjk0OThjYTM4ODgxOGMzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://apps/server/tests/e2e/test_browser.py#L1-L462",
+          "version": "repo-lines-v1:sha256:2aab974954c7b3f4c1c9b7259eeb405e3799dfad04ca2954bebb39264cbdaed6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYTI0NDIzYjVmZGJlYTUwZmJlZTY1YjZkMGNjZWQxZDI0MGNlNGM3YTFlOWQ4ZTYxODNkNGVmNjdjNjg2NDZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNjMzZGU3MDIyYzJkNDkzMWY3Y2JiYjlhZWM0MTI4ZGE3M2YwMjQyN2YxZjliNTAxNjk0OThjYTM4ODgxOGMzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://mise.toml#L139-L145",
-          "version": "repo-lines-v1:sha256:1d6e01f217deab37cb0be80f5764367145a34f9198eb74d3cc2bf3a7a323d23c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzMTk2MTI5MTFlYmRiZDBhYjc3Njg2N2FlZTdiNTVjYWI3NTEwY2ZmZmNkYjdiMjMyNGY5MjNmMjI1ZmJjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NhNjNlY2MxZGM2MDM2N2I0MDdkODVjNjVhYmM3YTg4YTIyN2ZkZGU5NzVjZThmN2VjZmJiOWQyNTlkZGIwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGIwODBkZjQwYzhjYjEwMjgwZWRiMmQwOWNmY2NhMTVmYjhmN2U0NmVkNmUxZDQzOGYyODViYzViZWY1Yzg1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDEwNTJhNDA2ZmZiMjkzZDNkODRlZDk4YzA4N2QyMTgzNDQ3MWYzNTJmMDJlODAxZWU5MzZmZjI5YmJiNTE5ZSJ9"
+          "resource": "repo://mise.toml#L143-L149",
+          "version": "repo-lines-v1:sha256:04f204bdd44a190b916e835e9f0691bf56754bfd6725248b622bc8850edb9d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JkZjlmZmU4ZTVkZWJkNDhlYjQ4NzQ3NDQzYzQ4MTQ1MjcwMDEwNDM0OGI5MDJmNTA1NGQxMzgyMDc5NTE0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M1NWU1NmE1MjVkOTBkNzZiYjFhNzI2M2IzMTU0MjMwYTM1NmY3ZmZjOTcwNjViNDZlMzg1ZGE0YjY1Y2Q3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAzYjE0MmE0ZjlmZTVjZDk4ZmY0YWMzOGFjMzhjNjNjZmJjOTZkM2RlMmQwZjhiNTU0OGNjMDBhNmZmMzc0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EzNDIzNTgzZDc2YmVjNGRjZjJiOGJiZWExM2E3ODhlODgwM2Q5YzVmMzBiNjU0ZDgzOTFkNzRjNDZiYmE2MyJ9"
         }
       ]
     },
@@ -336,7 +336,7 @@
       "evidence": [
         {
           "resource": "repo://evals/langchain_chess_evals/testing.py#L1-L157",
-          "version": "repo-lines-v1:sha256:93d3993a8834ea45b64ac5a080fdb85c93e661defc57162b15407e4c3cb91c9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOGZkMzg5NjExZGU0MWRlNzE1NDViYzdiNDU4MGE0NGE5NWJjOGI0MWI2NjY4NGUyZjQ5NTgwNDUzYzFjYWY2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjNmNiZDNjOWU4YzQxMzY3OTAxOTEyNDZjMjQ1NWFmYjAwYTQ3YmM2MzkyOTJmMWJhYzZlZmQ4ODkwNWNkYzdmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "version": "repo-lines-v1:sha256:832d16c796e53a6de293840bd2caf4f9bf174cd56cc61d5c3260b0cce855c982:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOGZkMzg5NjExZGU0MWRlNzE1NDViYzdiNDU4MGE0NGE5NWJjOGI0MWI2NjY4NGUyZjQ5NTgwNDUzYzFjYWY2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjNmNiZDNjOWU4YzQxMzY3OTAxOTEyNDZjMjQ1NWFmYjAwYTQ3YmM2MzkyOTJmMWJhYzZlZmQ4ODkwNWNkYzdmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://evals/tests/positions/test_build.py#L21-L21",
@@ -383,11 +383,11 @@
       "statement": "Server auth tests verify `user_for` with locally generated Ed25519 keys and EdDSA JWTs plus an injected signing-key lookup: a member of the configured app and org gets in as their `sub`, missing/non-bearer headers and unverifiable tokens (wrong signature, expired, wrong audience or issuer, no sub, garbage) are 401, a verified token from another app or org is 403, and a policy with either field unset refuses every token.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L27-L76",
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L36-L85",
           "version": "repo-lines-v1:sha256:c3fdad0377f633a1075dfa8c1c311146821afa0594a335730422c9c16ee1f140:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZjBiMDZjNWJhZjYwNjg2OTgzMmM1OTI4YjIzMDUxNThkMjEyZjIxN2Q5Mjg3M2NjMTJiYTU3ZGRiZWU4N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0N2NkY2M0MDYzNWE5NjZlYmNhOTRkZTcxMzYyZGI0ZTM0YzhmMGNkMjEwOGZlMWExN2Y4NjU1Y2IyOGM3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODU0Mjk4YmZkMWVhOWFiZmE5MTEzYmY3ZjEzZjUxMjI4MWU5NzNhNWU1MTQ1NDg2ZjVhMTA3YzlhOWJhMzkifQ"
         },
         {
-          "resource": "repo://apps/server/tests/test_auth.py#L22-L96",
+          "resource": "repo://apps/server/tests/test_auth.py#L33-L107",
           "version": "repo-lines-v1:sha256:bc04d3b6dfaffed8db88eb9d50250291c8d11aa09ab3010c9dfa709de17f7823:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ODMzMTI3OWVhZjllYWEzMmViYjAyZWQ1MmExMGM5YjYyZjBiMWQxZTE5NjIzZjBjNjcwMTU3M2RmMTA4MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZTRjNDYyOWNiNTU4Mzk4MmUxMWVkOGM3MzYwNTg5YjJkZTU0NDgyMDliZTQyZTAyNTlkMzlkYjI5YzQ5MGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmOGE1MTA5NmRjZDc5NTk3YjM5YmNkNDk0NDM1NTIyMWJmM2Q5ZTI5ZGJiYmY5Mzk2ZWUyYjgzMDI3YTJiOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4YWM1ZjcxZjJlN2U3YTU4MGI0NGZmZDRmNThmNmVmZGZjMGQzZjE0NzJkMjliZThjMWMzNjgxMDI5NmUzMWUifQ"
         }
       ]
@@ -397,11 +397,11 @@
       "statement": "The registered `authenticate` handler is tested without contacting LangSmith by setting OAUTH_CLIENT_ID/ALLOWED_ORGANIZATION_ID, clearing the cached `_policy`, and monkeypatching the cached `_jwks` client with a hand-written FakeJwks that returns the test public key and records the looked-up token.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L79-L99",
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L88-L108",
           "version": "repo-lines-v1:sha256:e903797ea10f7a8269101ace380ee4f49a25ed83070ed3511b103f4bdf2859de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZWRmYTI3ZTAxNGE2M2UwNTk2ODFhOWY0MWJjMTg1MTBhMTIzZGM0MWE1ZTQ4YWQwZTJlNmQxN2FiYjNlYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjQ5NzUzMzdjM2NjZjkwZGI3ZmU1NTJmN2RmYzU0MjkxMGE0MGIwMGE4NGIxNjVjMTJkYTM3NjdjM2EzNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4MWJlMzI1YjUzZjE5ZDdkNjJlNzZhZGU5NjlmOGIxNzgzNDRiNjIwMjc1MGIwNTdmNTkwYmExOWVhZjkzN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://apps/server/tests/test_auth.py#L99-L128",
+          "resource": "repo://apps/server/tests/test_auth.py#L110-L139",
           "version": "repo-lines-v1:sha256:9d09323970311a7900a71f9462600d5fb56228ea619376f6f6c161cd895068b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMzI5ZGExNjdlNThhM2JhZDg0NjM5MzAyMTIwMGZlOWZiYmFjNTY3MWNiMjZkNjhhN2ZmNDFjZjY5NzMxMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5Mjk1MDdlNmQzZjZkYjBmZGVkZDExZDk3OGE0ZGExNWFhOTk3ZGE3ZWY2MmU2MGRhN2Y2MDkxMDc5NzY2OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZWMxZWQxMDRlZmJlMGUwYTI3YjIzNWQ1MjRhZTk0YmY5MjgyZTYzNTYzMmUyOWE2NGQyMjQ3OTZhOTM1YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -469,10 +469,20 @@
           "version": "repo-lines-v1:sha256:88febf2c19deaf5f36d0cb733d778f4ec454b6822a34ebcdcc687aebde6f74d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmM1YTQ0MGNmZWMxNDMwNGI4NGRlZjQyMTQ0OGY0OTZlMjkxOWQ4NjlhMTIyOGU1ZDdlYjg0MjliMDU3MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5ODU3MmVmOGJlMmFkYzk1MmRkYTlhZTM4YjZhZjNmMzM3ZDBmMTM3Njk2ZmU3MWYzMGNmNmIwZGEwOWRhOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNWRlNmMxNzkwYmE2M2I3MzZmNzQ1NDgzM2E3ZmYzOGRhNmU5ZmE4MDkzNDliNzgzZTZiZmRlNjk1OTRiZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_6295d81b6f5a45e58c38abd9e3cb0132",
+      "statement": "FakeTypeSafeClient reports token usage only when input_tokens is set, letting tests model a classifier that reports no usage.",
+      "evidence": [
+        {
+          "resource": "repo://libs/systemone/langchain_chess_systemone/testing.py#L150-L159",
+          "version": "repo-lines-v1:sha256:732f9483af65d936b691303a34f833fb4050e224562e0deb9c56ff4b460225ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTJkYWIwNTI5MDZiZmYxZTBmYzQ2OWM3MTMxODczYjczOTA1YmZhZGUzMzUyZGU5M2Y1MDY0OTJlNGRmYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmYWY4ZDUzNTU1NjcwOTVmZmJlODA3YjlkMDc2ZDBhOWQxYjQzNTk0YzFjY2MzZDQzYzZkMjM0N2NhZWU1YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwZDZlYmRmZDExNDA0NDI4OTEyMjNiNzM1ZTc2NjY3YzU3OGIwY2VkNjhhM2IzNWIxMDJkYjNmY2RkZjU3ZTcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T19:10:14.398Z"
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }

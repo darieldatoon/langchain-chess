@@ -4,8 +4,8 @@ title: UCI engine adapter (lcchess uci)
 description: How `lcchess uci` wraps a langchain-chess agent as an in-process UCI engine — the one-search state machine that prints exactly one bestmove per go, soft and hard time-control deadlines, System 1 fallback picks (never a random move), bestmove 0000 forfeits, abandoned pending turns, UCI options including Config files, draw_claims "never", and the fastchess smoke test.
 tags: [uci, cli, engine, fastchess, fallback, time-control, integration]
 verified:
-  - by: openwiki/0.6.0
-    at: 2026-11-01T01:10:29.908Z
+  - by: openwiki/0.9.0
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-fc393bc7c06df7c3f85ece92
     resource: repo://libs/chess/langchain_chess/middleware/core.py
@@ -31,7 +31,7 @@ sources:
     resource: repo://libs/systemone/langchain_chess_systemone/middleware.py
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # UCI engine adapter (`lcchess uci`)
@@ -47,13 +47,7 @@ The code lives in `libs/cli/langchain_chess_cli/uci/`:
 | `completion.py` | Pure mapping from final agent state plus the search's run status to `info string` lines and exactly one `bestmove`. |
 | `engine.py` | The stateful `Engine`: search state machine, UCI options, tasks, stdin loop (`run`). |
 
-<!-- openwiki: broken internal link [/openwiki/architecture/turn-lifecycle.md] link "/openwiki/architecture/turn-lifecycle.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/concepts/middleware-contract.md] link "/openwiki/concepts/middleware-contract.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/concepts/settings-and-model-arguments.md] link "/openwiki/concepts/settings-and-model-arguments.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/architecture/system-one.md] link "/openwiki/architecture/system-one.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/integrations/terminal-ui.md] link "/openwiki/integrations/terminal-ui.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/operations/runtime-behavior.md] link "/openwiki/operations/runtime-behavior.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-Related pages: the per-turn lifecycle the adapter relies on (pending, committed, abandoned, terminal turns) is covered in [Turn lifecycle](/openwiki/architecture/turn-lifecycle.md) and the [middleware contract](/openwiki/concepts/middleware-contract.md) (which is what lets System 1 write `fallback_move`). The settings model (`ChessContext`), settings files and flags are covered in [Settings and model arguments](/openwiki/concepts/settings-and-model-arguments.md). The source of the fallback move is covered in [System 1](/openwiki/architecture/system-one.md). The other CLI adapter is the [Terminal UI](/openwiki/integrations/terminal-ui.md); runtime behaviour across surfaces is in [Runtime behavior](/openwiki/operations/runtime-behavior.md).
+Related pages: the per-turn lifecycle the adapter relies on (pending, committed, abandoned, terminal turns) is covered in [Turn lifecycle](../architecture/turn-lifecycle.md) and the [middleware contract](../concepts/middleware-contract.md) (which is what lets System 1 write `fallback_move`). The settings model (`ChessContext`), settings files and flags are covered in [Settings and model arguments](../concepts/settings-and-model-arguments.md). The source of the fallback move is covered in [System 1](../architecture/system-one.md). The other CLI adapter is the [Terminal UI](terminal-ui.md); runtime behaviour across surfaces is in [Runtime behavior](../operations/runtime-behavior.md). Toolchain setup (`mise install`, which provides fastchess) is in [Local development](../operations/local-development.md).
 
 ## Entry point and wiring
 
@@ -171,7 +165,7 @@ flowchart TD
 
 ### Why `0000`
 
-`NULL_MOVE = "0000"` is a null move, not a standard UCI resignation. GUIs score it as a forfeit, and that is the intent. The README notes that fastchess (pinned at `v1.8.2-alpha` in `mise.toml`) scores it as an illegal-move loss for the engine that played it.
+`NULL_MOVE = "0000"` is a null move, not a standard UCI resignation. GUIs score it as a forfeit, and that is the intent. The README notes that fastchess (pinned at `v1.8.3-alpha` in `mise.toml`) scores it as an illegal-move loss for the engine that played it.
 
 ### Abandoned pending turns
 
@@ -217,7 +211,7 @@ LLM moves take seconds (the README cites 30–60 s for GLM-5.3 Flash). On short 
 
 ### fastchess smoke test (`mise run test:uci`)
 
-The `test:uci` task in `mise.toml` runs inside `.uci-match/`, which is gitignored, because fastchess writes `config.json` to the working directory. It plays two System 1-only (Jev) engines against each other, `jev-seed1` (`lcchess uci --policy systemone --seed 1`) against `jev-seed2` (`--seed 2`), with `st=3` (3 s per move), `timemargin=2000`, 1 round of 2 games, and a 60-move cap. It writes `games.pgn` and `fastchess.log`. It passes only if both games have a real `Result` (`1-0`, `0-1`, `1/2-1/2`) and no `Termination` tag other than `normal` or `adjudication`, meaning no forfeits from time losses or `0000`. fastchess is pinned in `mise.toml` (`v1.8.2-alpha`).
+The `test:uci` task in `mise.toml` runs inside `.uci-match/`, which is gitignored, because fastchess writes `config.json` to the working directory. It plays two System 1-only (Jev) engines against each other, `jev-seed1` (`lcchess uci --policy systemone --seed 1`) against `jev-seed2` (`--seed 2`), with `st=3` (3 s per move), `timemargin=2000`, 1 round of 2 games, and a 60-move cap. It writes `games.pgn` and `fastchess.log`. It passes only if both games have a real `Result` (`1-0`, `0-1`, `1/2-1/2`) and no `Termination` tag other than `normal` or `adjudication`, meaning no forfeits from time losses or `0000`. fastchess is a mise tool pinned in `mise.toml`'s `[tools]` table (`"github:Disservin/fastchess" = "v1.8.3-alpha"`), so `mise install` provides it in a checkout.
 
 ## Tests
 

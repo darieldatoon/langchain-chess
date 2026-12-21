@@ -5,7 +5,7 @@ description: The Python (uv) and JS (pnpm) packages of langchain-chess, which wa
 tags: [architecture, packages, dependencies, workspace, monorepo]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-5f219f204b3e870beec929d9
     resource: repo://.github/workflows/pages.yml
@@ -29,6 +29,8 @@ sources:
     resource: repo://apps/server/langchain_chess_server/graph.py
   - id: openwiki-source-e3b0d2af80ee0702b2be4a6b
     resource: repo://apps/server/langchain_chess_server/settings.py
+  - id: openwiki-source-f0e5aae24d84baef5731c3ea
+    resource: repo://apps/server/langchain_chess_server/studio.py
   - id: openwiki-source-f5485618fdea35eba238fd7b
     resource: repo://apps/server/pyproject.toml
   - id: openwiki-source-af9ed044b3462b6126b95a6e
@@ -103,7 +105,7 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Package map and dependency direction
@@ -143,15 +145,14 @@ Workspace sources (`workspace = true`) are declared only in the root `pyproject.
 
 ## Dependency direction
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 flowchart TD
-  core["langchain-chess<br/>libs/chess"]
-  s1["langchain-chess-systemone<br/>libs/systemone"]
-  cli["langchain-chess-cli<br/>libs/cli"]
-  server["langchain-chess-server<br/>apps/server"]
-  evals["langchain-chess-evals<br/>evals"]
-  chessui["chess-ui<br/>packages/chess-ui"]
+  core["langchain-chess (libs/chess)"]
+  s1["langchain-chess-systemone (libs/systemone)"]
+  cli["langchain-chess-cli (libs/cli)"]
+  server["langchain-chess-server (apps/server)"]
+  evals["langchain-chess-evals (evals)"]
+  chessui["chess-ui (packages/chess-ui)"]
   web["apps/web"]
   review["apps/review"]
   reports["evals/reports"]
@@ -174,7 +175,7 @@ flowchart TD
 
 *Solid arrows are package dependencies. Dotted arrows are runtime or build-time links that are not imports.*
 
-- **systemone → core.** `langchain-chess-systemone` depends on `langchain-chess`. Its `SystemOneMiddleware` builds on `ChessMiddleware`, `ChessState` and `PositionView`, and its ranker records calls using `langchain_chess` pricing and state types.
+- **systemone → core.** `langchain-chess-systemone` depends on `langchain-chess` (plus `langchain-typesafe` for its classifier client). Its `SystemOneMiddleware` builds on `ChessMiddleware`, `ChessState` and `PositionView`, and its ranker records calls using `langchain_chess` pricing and state types. Its `ranker.classifier` picks the System 1 client: an OpenAI Decisions classifier for an `openai/` model, a `TypeSafeClassifier` otherwise.
 - **core never imports systemone.** The only link back is an optional `systemone` extra on `langchain-chess` that installs the sibling. The CLI depends on `langchain-chess[systemone]`.
 - **Shared agent assembly.** `langchain_chess_systemone.agent.build_agent` turns a `ChessContext` into the graph for every surface. It calls only the factories the policy uses, so policy `systemone` builds no chat model. It adds `SystemOneMiddleware` for every policy except `llm`. For `llm` it adds `NoSystemOne` only when `fixed_topology=True`. The CLI's `uci`/`play` commands and the server's `build_graph` both call it rather than keeping their own. It keeps memory on only when there is a chat model, and it raises `ChessContractError` when memory is requested for a model with no known input limit.
 - **Chat models come from core.** `langchain_chess.chat_models.chat_model` builds them. `build_agent`'s `default_model` uses it for the CLI. The server's `server_model` uses it with model arguments restricted to the `server` surface.
@@ -190,7 +191,8 @@ flowchart TD
 - **`make_graph`** returns a model-free `shape()` graph (`NoSystemOne` plus `GameSetupMiddleware`, fixed topology) when there is no execution runtime. Every factory call must build the same nodes and state schema, so a setting may switch a node off but never remove it.
 - **`GameSetupMiddleware`** records the run's resolved `ChessContext` as a non-private `setup` state key, on a game's first turn only, so any client can continue a game from its thread.
 - **`pooled_ranker`** injects the server's own ranker factory. For an `openai/` System 1 model, its `GatewayRanker` uses an OpenAI Decisions classifier with `httpx` clients from `DECISIONS_POOL`. Otherwise it uses a `langchain_typesafe` `TypeSafeClassifier` with credentials from `ServerSettings.typesafe()` (`TYPESAFE_API_KEY`, `TYPESAFE_BASE_URL`) and `httpx2` clients from `POOL`. The CLI uses `build_agent`'s `default_ranker`, which is a plain `GatewayRanker`.
-- **`auth.py`** verifies Bearer tokens against LangSmith's JWKS with pyjwt. It admits only tokens issued to the configured OAuth client for the allowed organization. Requests without an `Authorization` header fall through to LangSmith's API-key check (`allow_langsmith_api_keys`).
+- **`auth.py`** verifies Bearer tokens against LangSmith's JWKS with pyjwt. It admits only tokens issued to the configured OAuth client (`OAUTH_CLIENT_ID`) for the allowed organization (`ALLOWED_ORGANIZATION_ID`). Requests without an `Authorization` header fall through to LangSmith's API-key check (`allow_langsmith_api_keys`).
+- **Game ownership.** A game is a thread owned by the player who started it. The threads handler stamps `metadata.owner` with the caller's LangSmith user id on create, run-create and update, and filters every thread access to that owner, so other players' games read as 404. Assistants are read-only for players, and other resources (assistant writes, crons, the store) are Studio-only. Studio requests, and `langgraph dev` without sign-in, see everything. `studio.py`'s `MarkStudioRequests` ASGI middleware flags Studio requests by their `x-auth-scheme: langsmith` header so the auth handlers, which see no headers, can tell them apart. This flag is a convenience, not a security boundary.
 
 ### `langgraph.json` wiring
 
@@ -198,7 +200,7 @@ The Agent Server image builds from the uv workspace with `langchain-chess-server
 
 ### The custom HTTP app
 
-`app.py` is deliberately tiny. It serves no UI, because GitHub Pages hosts the UI. Its FastAPI app (docs and OpenAPI disabled) exposes one route, `GET /model-facts?model=…`, which returns `max_input_tokens` (from the cached `model_limit`, or null if the model has no known limit or can't be built) and `takes_effort`. Its lifespan, which the Agent Server merges with its own, closes the process-wide `POOL` and `DECISIONS_POOL` on shutdown. Custom routes shadow the Agent Server's own, so new routes must stay clear of its API (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, …).
+`app.py` is deliberately tiny. It serves no UI, because GitHub Pages hosts the UI. Its FastAPI app (docs and OpenAPI disabled) adds the `MarkStudioRequests` middleware, which also wraps the Agent Server's own routes, and exposes one route, `GET /model-facts?model=…`, which returns `max_input_tokens` (from the cached `model_limit`, or null if the model has no known limit or can't be built) and `takes_effort`. Its lifespan, which the Agent Server merges with its own, closes the process-wide `POOL` and `DECISIONS_POOL` on shutdown. Custom routes shadow the Agent Server's own, so new routes must stay clear of its API (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, …).
 
 ## How the web apps reach the agent
 
@@ -211,7 +213,7 @@ The Agent Server image builds from the uv workspace with `langchain-chess-server
 
 Sign-in lives entirely in `apps/web/src/auth/`. That covers config from `VITE_OAUTH_CLIENT_ID`, `VITE_LANGSMITH_ORGANIZATION_ID` and `VITE_LANGSMITH_SSO_SLUG`, the `Session` type and its headers, the `oidc-client-ts` LangSmith OAuth flow, the access check, `SignIn` and `useSession`. `Root.tsx` composes them and renders `App` only when signed in.
 
-**Build and hosting.** The Vite+ build writes to `dist` by default. `OUT_DIR` overrides the output directory and `BASE_PATH` the base URL. The build has two inputs: `index.html` (the app) and `render.html`, LangSmith's custom output renderer for the evals positions dataset. The `pages` workflow builds with `BASE_PATH=/<repo>/` and `VITE_API_URL` and publishes `apps/web/dist` to GitHub Pages. The server does not serve the UI. See [Deployment](../operations/deployment.md).
+**Build and hosting.** The Vite+ build writes to `dist` by default. `OUT_DIR` overrides the output directory and `BASE_PATH` the base URL. The build has two inputs: `index.html` (the app) and `render.html`, LangSmith's custom output renderer for the evals positions dataset. The `pages` workflow builds with `BASE_PATH=/<repo>/`, `VITE_API_URL` and the three sign-in variables, and publishes `apps/web/dist` to GitHub Pages. The server does not serve the UI. See [Deployment](../operations/deployment.md).
 
 **apps/review does not talk to the agent.** It reaches only the LangSmith API through `window.langsmith.call`. It reads threads, each game's last root run and the grader's `game_review` feedback. Its Analyze action writes a `grade_status` mark and launches `lcchess grade --sandbox-job` in a LangSmith sandbox. Because it depends on chess-ui via `workspace:*`, it can only be built from a checkout of this repo.
 
@@ -227,7 +229,7 @@ Sign-in lives entirely in `apps/web/src/auth/`. That covers config from `VITE_OA
 | Game rules, state, prompts, core middleware contract, chat-model construction, grading | `libs/chess` (must not import systemone) |
 | System 1 ranking/gating, new `ChessContext` settings, agent assembly shared by all surfaces | `libs/systemone` (`build_agent`); then run `generate:settings` |
 | Terminal, UCI or grading command behaviour | `libs/cli` |
-| Deployment-only behaviour: auth, pooled clients, `setup` recording, a new HTTP route for the web UI | `apps/server` (keep graph topology fixed; avoid Agent Server route names) |
+| Deployment-only behaviour: auth and game ownership, pooled clients, `setup` recording, a new HTTP route for the web UI | `apps/server` (keep graph topology fixed; avoid Agent Server route names) |
 | Board/move-list UI or TS state types used by more than one app | `packages/chess-ui` |
 | Game-screen UI, sign-in, calling the server | `apps/web` (over HTTP only) |
 | Replay or grade-launch UI for graded games | `apps/review` (LangSmith API only) |

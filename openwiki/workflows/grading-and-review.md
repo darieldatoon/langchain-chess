@@ -4,8 +4,8 @@ title: Grading and review
 description: How `lcchess grade` selects game threads from LangSmith, rebuilds each game from its root runs, evaluates every distinct position once on a pool of UCI engines, grades moves the Lichess way, and publishes fingerprinted feedback (a `game_review` header plus size-capped `game_review_part` values); how the review app loads, validates and replays it and launches grading jobs in a LangSmith sandbox built from the grader snapshot.
 tags: [grading, lcchess, langsmith, feedback, stockfish, review-app, accuracy, sandbox]
 verified:
-  - by: openwiki/0.6.0
-    at: 2026-11-01T01:10:29.908Z
+  - by: openwiki/0.9.0
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-1367020fc794d7846ab57adc
     resource: repo://.github/workflows/deploy-grader.yml
@@ -53,7 +53,7 @@ sources:
     resource: repo://mise.toml
   - id: openwiki-source-27a918e9e11693d5de03d421
     resource: repo://scripts/grader-snapshot.py
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Grading and review
@@ -74,10 +74,7 @@ The code is split into layers:
 | Review app | `apps/review/src` | Reads threads, last runs, review and `grade_status` feedback, replays the graded game, launches Analyze jobs (`analysis.ts`) |
 | Grader image | `docker/grader.Dockerfile`, `scripts/grader-snapshot.py`, `.github/workflows/deploy-grader.yml` | Builds the `langchain-chess-grader` sandbox snapshot (Stockfish + `lcchess`) |
 
-<!-- openwiki: broken internal link [/openwiki/concepts/state-record.md] link "/openwiki/concepts/state-record.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/architecture/web-frontends.md] link "/openwiki/architecture/web-frontends.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/operations/deployment.md] link "/openwiki/operations/deployment.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-For the shape of the run outputs the grader reads (`start_fen`, `moves`, `plies`, `outcome`), see [the state record](/openwiki/concepts/state-record.md). For how the review app is built and hosted, see [web frontends](/openwiki/architecture/web-frontends.md) and [deployment](/openwiki/operations/deployment.md).
+For the shape of the run outputs the grader reads (`start_fen`, `moves`, `plies`, `outcome`), see [the state record](../concepts/state-record.md). For how the review app is built and hosted, see [web frontends](../architecture/web-frontends.md) and [deployment](../operations/deployment.md). The UCI engine side is covered in [UCI engine](../integrations/uci-engine.md).
 
 ## End-to-end sequence
 
@@ -296,7 +293,7 @@ On any error after the mark is written, it deletes the mark and (if it may exist
 
 The Analyze sandbox boots from a LangSmith snapshot named `langchain-chess-grader`:
 
-- **Image** (`docker/grader.Dockerfile`): Ubuntu 24.04 with `ca-certificates` (the sandbox adds its proxy's CA to that bundle, which access delegation needs), an unmodified, checksum-verified Stockfish 19 binary at `/usr/local/bin/stockfish` with its licence files, and a Python 3.13 venv at `/opt/lcchess` into which `uv` installs the locked requirements and then the three workspace wheels with `--no-deps`. `PATH` includes the venv and `STOCKFISH_PATH` points at Stockfish, so `lcchess grade` works without flags.
+- **Image** (`docker/grader.Dockerfile`): Ubuntu 24.04 with `ca-certificates` (the sandbox adds its proxy's CA to that bundle, which access delegation needs) and `curl`, an unmodified, SHA-256-verified Stockfish 19 binary at `/usr/local/bin/stockfish` with its licence, authors and source note (its URL and checksum are bumped together with `mise.toml`'s pin), and a Python 3.14 venv at `/opt/lcchess` into which `uv` (copied from the `uv:0.13` image) installs the locked requirements and then the three workspace wheels with `--no-deps`. The interpreter is installed under `/opt/python` with uv's cache disabled, so the venv keeps working in the captured snapshot. `PATH` includes the venv and `STOCKFISH_PATH` points at Stockfish, so `lcchess grade` works without flags.
 - **Build** (`scripts/grader-snapshot.py`, run via `mise run review:snapshot`): stages a build context with the Dockerfile, wheels built by `uv build` for `langchain-chess`, `langchain-chess-systemone` and `langchain-chess-cli`, and a frozen `uv export` of the CLI's requirements. It then calls `SandboxClient.create_snapshot_from_dockerfile` so the build runs in a LangSmith sandbox (no local Docker needed). It tags the capture `latest` so the app's bare snapshot name resolves, and rebuilding moves the name to the new snapshot. It needs `LANGSMITH_API_KEY`, plus `LANGSMITH_WORKSPACE_ID` (sent as `X-Tenant-Id`) when the key reaches more than one workspace.
 - **Deploy** (`.github/workflows/deploy-grader.yml`): on pushes to `main` that touch what the snapshot is built from (`libs/chess`, `libs/systemone`, `libs/cli`, the lockfile, the Dockerfile, the snapshot script, mise and CI config), or on manual dispatch from `main`, it resolves main's tip, runs the reusable CI workflow on that SHA, then builds the snapshot. Runs are queued in push order per ref. Before building, a guard uses `scripts/superseded.sh` to check whether a newer commit on main changed grader paths: if a newer non-cancelled run exists it skips, otherwise it fails so someone re-runs it. A missing path in the filter would silently leave a stale snapshot, so the list errs towards over-including.
 
@@ -324,6 +321,4 @@ The Analyze sandbox boots from a LangSmith snapshot named `langchain-chess-grade
 - `libs/chess/tests/test_engine.py`: search limit mapping, settings that leave out the path, fingerprint sensitivity, White-side scores, the error when no score comes back, and pool start-up and shutdown with a fake engine.
 - `apps/review/tests/`: logic (`logic.test.ts`), the Analyze flow (`analysis.test.ts`), review tools (`tools.test.ts`, `tools.view.test.tsx`), components, `App`, and entry rendering.
 
-<!-- openwiki: broken internal link [/openwiki/operations/runtime-behavior.md] link "/openwiki/operations/runtime-behavior.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/workflows/system-one-evals.md] link "/openwiki/workflows/system-one-evals.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-See also [runtime behavior](/openwiki/operations/runtime-behavior.md) for how the traced runs that grading reads are produced, and [System 1 evals](/openwiki/workflows/system-one-evals.md) for offline evaluation of the move policy.
+See also [runtime behavior](../operations/runtime-behavior.md) for how the traced runs that grading reads are produced, and [System 1 evals](system-one-evals.md) for offline evaluation of the move policy.

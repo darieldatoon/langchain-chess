@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e0bc31e28aee68077eba816b645197d90d7d8dd7d1a576a240592380084e1299",
+  "pageVersion": "sha256:7b722636036882386b0b2937bb8639b2ac1c81b7586783697effa79553ee5b75",
   "claims": [
     {
       "id": "claim_a50886a5280b49d4af4fb84597f74dd4",
@@ -8,19 +8,19 @@
       "evidence": [
         {
           "resource": "repo://apps/web/src/settings.ts#L65-L71",
-          "version": "repo-lines-v1:sha256:623b8f141e8a9c24eaa73f19fe5c8177f576c8f9ff3d177984b7b52fe043f4d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1MTM5MjIyMjE3ODNhMjU5OTUxMzdiZDg0YTBiOTJlNDgzMzA2YzJhYjUwMDUxN2U3NTQxZGZlYjUwZmRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFhNWRiMWRjZTE4ZDc5NWZmY2E5YmRiMDQwZDU0ZTYzMGQwYjcxZDdmMDUyOWM0YjY0YzNhOWU0ZDM2ZjA3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTliOWY0ZTI1Y2U3Mjg3ZGM3ZTJmMjVlMTMzZGFjOTgxNWVhNzdlZDdlMzI2MGVlZGRjNDA4ODk2YWVkZGY1ZSJ9"
+          "version": "repo-lines-v1:sha256:623b8f141e8a9c24eaa73f19fe5c8177f576c8f9ff3d177984b7b52fe043f4d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1MTM5MjIyMjE3ODNhMjU5OTUxMzdiZDg0YTBiOTJlNDgzMzA2YzJhYjUwMDUxN2U3NTQxZGZlYjUwZmRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGIxZDg5MjExOWNjMDdhYzY0ZGZlZmY1ZGJkNmU4NTk1NGNlZWNiNWQ3MWMxMzg0ZTNlYzMyZmZlY2E2NDVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTliOWY0ZTI1Y2U3Mjg3ZGM3ZTJmMjVlMTMzZGFjOTgxNWVhNzdlZDdlMzI2MGVlZGRjNDA4ODk2YWVkZGY1ZSJ9"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L147-L177",
-          "version": "repo-lines-v1:sha256:3a0cd5c3b2909b5acebbd43dc402bcb8a4c15652f5d4ae0ae8f9206041db6719:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNjFiMTc0MDY1MDk0YTM0NGFkMjdjMDUzMDhjYmNhMDJhOWJhMzI3NjY2ZjljY2E2ZTEzYTkzYTg3OTUyYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NWE4OWU1OGQ3N2ZhMWMyOGVhMWM2ZDZmZDU4MzI0NzQ5OWY3YTAyM2Y4MTQ5YmRhNDM2OWI0MTUyNTlkM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MjdlMjA3ZGYxMzRiMjgzMGIyYWE3NzgwOGQ4ZDQ0ZmMzNTY2ZWU1MmZjNDE1MTlhY2IwNTk2ZTM0ZjAzOTkifQ"
+          "resource": "repo://apps/web/src/useGame.ts#L163-L173",
+          "version": "repo-lines-v1:sha256:0144e1d90e939c592afd83294f3498c4b302d56008a435711b119ad8e15eb31e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwM2UzNjU2NTZjYmY3NjA2ZDM5MWExYzAzZGJhYmNiMGNhNmYyZGQ5NTgyYmZkOWZlYTYzZTgyZTlkYzhhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0YzFjNjc3MmRiNWY0ODViNDVmYzVjYTE1ZTkyOTk4N2E4MDFmZTJjOTNiNzExNmNkODRhZTI5MWJhMjZmNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NTI2NzBlMTJjN2YyY2VhNzIzZjJjNTE4NWYzYjIxODhlNDFhNjk5YzI5M2Y0M2JkNWExMTdkMDFjZGJhYmEifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L231-L250",
-          "version": "repo-lines-v1:sha256:3e54dc5edc798e255dde17b335a512d47bc5954c72bc86b42ce0fbaf7867aa93:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZmI5ZDQ5Zjc1ZWUxOGUxZjJhZmVkMjk5NmE5ZmIxNjExNjY4Yzk1ZWViZDljYzU1MmNkNzZjZDRiNmVlNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YWZiYTE5MWQyOGI1YTU3YzU3N2Q1YTdmMmU1OTc5ZjI0MzVhZTY1NWVhMzNkZDMwM2YyZDRmYTYwNjU3Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2Nzk5ZDY0MjZjODk3NDgwMTI3MGM0M2QxNzZlZjVjMjA5MDBmNGE5MWE4YmMyODAxZDY2MGU5NGQ2ZTY4ZTgifQ"
+          "resource": "repo://apps/web/src/useGame.ts#L238-L262",
+          "version": "repo-lines-v1:sha256:0fbcd70bdd3a3fae93723e18c1f2c4aa738679c99386832b4fb7b9bcd858d2cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNmYxODVlZGY5ZDQ3MmYwN2EyN2FkYjM4YzhhYTBiZTBiNWU2Y2JhNGZmZGE2Y2Q2M2YxMGRiOTZhMzg1MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNGJjNTQ5YjM1NmMxYTZkNzA0Mjk4MDRhMjdhZGFiNWM1NWE3ZjIzODk0NTVjN2Y1OWZmMDgwYzUxNGNhYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2Nzk5ZDY0MjZjODk3NDgwMTI3MGM0M2QxNzZlZjVjMjA5MDBmNGE5MWE4YmMyODAxZDY2MGU5NGQ2ZTY4ZTgifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L33-L35",
-          "version": "repo-lines-v1:sha256:b4cd75ed715d80abbebaaae21a93a5d4900487ee5ef2c6024c68cf7033400df5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWViYTVlYjA4MjA2ZGQ1MzUxNGM5ZTVmNDhhOWUwYTQwYzgxZGZmN2RlZWRkZTc1M2U1MDc2OTVmMWNjMjk3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBmNTYyZDQ2NTNmN2Q1NTQxZTI5MmIzZWNlNTZiZTQ2ZGMxMGEzMmVhMjM3ZTRiYWNmMTkwYzIyZDA0ODQxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBiYTkzYzJlY2EwNTA0YTc4MmE3MmVjZDU5NDhhOGI1MmJlOTk5MTkyNTIxNjE5ODI4OTU2NGQxYTRjMTcwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU5ODI2NmMzNWI0YmRkYjViZmY0MzY1ZWVjNjNlYjI1MWZjYWVhZjY3MGI5N2ZkNTMwZDExMTYyMDg2YWIwZiJ9"
+          "resource": "repo://apps/web/src/useGame.ts#L33-L36",
+          "version": "repo-lines-v1:sha256:a6cf429746229b28dc6202963f4ff7deaa93894c8ad4d0b9577560882a7051dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBmNTYyZDQ2NTNmN2Q1NTQxZTI5MmIzZWNlNTZiZTQ2ZGMxMGEzMmVhMjM3ZTRiYWNmMTkwYzIyZDA0ODQxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM5NzQ3ZDI5ZTdlOWM5OTRlOTAzOTEyODYwMTc1MjEzMjlhMjNhMWEzMzBlMjU3MjM0YzcxMjAxM2NkZmNmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU5ODI2NmMzNWI0YmRkYjViZmY0MzY1ZWVjNjNlYjI1MWZjYWVhZjY3MGI5N2ZkNTMwZDExMTYyMDg2YWIwZiJ9"
         }
       ]
     },
@@ -33,11 +33,11 @@
           "version": "repo-lines-v1:sha256:73e2174fa951ff50f2517f9b154a2678045a9474b2f81ac454d597538e64be40:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU4YmRhNjlmMGY5YWRiMTVlMzFlZDM3MGUwOWM4ODU4MzI4NDlmM2RkY2JkYmRkMTJmOTk0NWZhMzM3OGE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZiOTk3NTlkYWZmOGZhM2QzM2Q4NWNlODgyMDIzMDg2MjI5ZDQ3YzNkNmEyNzMwYzVlNGQwMjc4YTc0M2QzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA4ODg0N2Q3NmNlNmE3ZWNmMjVmYTU3MTJlYTljYWQ1MWNhMGM2NDRjZTQyZjNlMmNkYWM2MWY3Y2YxNDNhNSJ9"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L166-L177",
+          "resource": "repo://apps/web/src/useGame.ts#L163-L174",
           "version": "repo-lines-v1:sha256:562c32ca8dc5a77f4db90905c9b254ebb40eff5cc961c5f2d38f7f8c1ac9d760:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwM2UzNjU2NTZjYmY3NjA2ZDM5MWExYzAzZGJhYmNiMGNhNmYyZGQ5NTgyYmZkOWZlYTYzZTgyZTlkYzhhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0YzFjNjc3MmRiNWY0ODViNDVmYzVjYTE1ZTkyOTk4N2E4MDFmZTJjOTNiNzExNmNkODRhZTI5MWJhMjZmNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MjdlMjA3ZGYxMzRiMjgzMGIyYWE3NzgwOGQ4ZDQ0ZmMzNTY2ZWU1MmZjNDE1MTlhY2IwNTk2ZTM0ZjAzOTkifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L38-L47",
+          "resource": "repo://apps/web/src/useGame.ts#L39-L48",
           "version": "repo-lines-v1:sha256:61162e28da57191972a4ff5383d15bec35df07088d152388178c0aece66832e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNTRkYWVhYTY3MjliOTQwYTUyNDc4OTE1YmFkNjAwNTkxZDdiNzlhOGRmOGJkZjE3YjU3MjVmZjZhMjkwZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlYzg0YTUxYjVmNDU5NDdjY2NhMDRmNzY4YTk3ZGU2NDI3ZTAwYTI3NWI5MDliMTVlNjViOTRkZDIxMjU4MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwN2FjYmJhNjc3ZmI4MjlkM2NlM2NiNjFmM2U4NTg5YjBhYTlmOWQ4ZTJlMWJkMTJmOWE5YzYyODAzN2NiMGQifQ"
         }
       ]
@@ -81,11 +81,11 @@
           "version": "repo-lines-v1:sha256:acdfba4338aae0c57d486bec0c97f695323fb48aa69dc511092fdcaa16bc0bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L252-L258",
+          "resource": "repo://apps/web/src/useGame.ts#L264-L270",
           "version": "repo-lines-v1:sha256:6956440b333c9e49f4a2e04812c4755803fca39cec4cb2518b03051cf0cc7a93:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAwODBlYTA3YzY4NWQ2ZmMxODYxNjFkN2Q1M2Q4YWIwYjgwNzMxZDA2M2ViYTMyNjAxM2ZkOTVhYmIwNzdjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI3YmNjZDA1NzUzYzQ4Mjk3Y2MwYTVlYjQxODE4NWVlZmJiY2Q0OWUxOTgwMzM4YTQ4MWYxMWMwOWE3ZWQwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWNiNGQ1YmMyMzg3YTU3NDdhOWI5NWNlNjBjYjc3OTUwYWRiOTc1ZDcyMjFmNjI2NmVkMDY3YWQ5YTY4MDJkMSJ9"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L155-L156",
+          "resource": "repo://apps/web/src/useGame.ts#L152-L153",
           "version": "repo-lines-v1:sha256:85f2944ab4d0e3d9a0cdfb8bb0f985344787e9bc5a8dbddda8c05e4e268c4f28:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQzOGY5M2IwY2JmYjRmMmNiZDI1NjViNjA2OTQ4NjNmN2EzMjY0ZjE1ZTQ1MTJlMTQwOGJhYmMzZDZlMzIyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I0NzE4ZjgxOTM3N2FmYThjMWUxYThlZDExZGI1NGE2MmFmNzQzMzczM2U0MGZkODU4MTJhOTI5MjY1N2FhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2YzYzdjYWE0ZWZkZDdjOTE0MWY1NDVjMWU0ZjIzM2QyMmNjZGUyYjA3ZmJmODEyYzIzOTQ3MzgyZjcxZTU0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNiZWVlYjMxMjNjNGM3NWY3MTU5ZTA4N2E5NmZiM2EwODg3ZTQ0MzdkNmQ0Y2YwYTliZTYyMWNkYzJlOGIwOCJ9"
         }
       ]
@@ -99,11 +99,11 @@
           "version": "repo-lines-v1:sha256:822f78309ad4b86663455c3fdf1f08526a447a01788ad7980e3e5aa673470061:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMwMWE4NDg3NWNmZWQzYjE0ZjZiMDhkMzg0ODVkNzE4MGNhZjUzN2QyY2UzMDU1YmQyMDVhMzA0NDkwZDE1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY5ZTIxYjZlNTRkMjY5ODg5MDRiOGVmMTkzMDBkNTI0YzEzYzJiMzg1NDBjNmQyNGJmMDk5Y2UzZDY1M2Y3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNkMjBiNWFkZTEwNjA5MTdlOTEwZDIyMjdlYTk4MGJkZTA4NWY1OTFkNmUxNTQzNjc5ZTEzNmJmOTJiNDVmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVhYTUwMzA3MzNkY2E2NzY4YzgyNjU5NjE5YTUyZjRkMDNhY2FiMmViOWQxYzg2MDc4MzM3NWRhYzhjMTFiMSJ9"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L280-L304",
+          "resource": "repo://apps/web/src/useGame.ts#L292-L316",
           "version": "repo-lines-v1:sha256:c13b576e00710c2de760c80a93b08c148ee893b694c5e5a01a34e23a959885f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzhkNjBlYWRjOThhNmI5NTIzNDQ3MWQxMmE0N2E2MWQwNjZmMmMzMTJhOGYwNjIzNWExOGFiYTA0ZDA5MTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmOWMzODc2N2Q5Zjg5ZGVmYWFkM2ZkNGU4NTQ4YjdhYjc0YzJjNzRhZjYxZTdlOTI5YjFiZDc1MGU2OTIyYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyOTc0ZTRmZDc0ZjZmMWM4NGU5OTg4ZTA4Mjg2Zjk2MjM5MGNhMGY0NzAyNGM1OWU2ZDRlMmE0MzYyOTdlN2UifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L319-L321",
+          "resource": "repo://apps/web/src/useGame.ts#L331-L333",
           "version": "repo-lines-v1:sha256:f2050347370c2a937a7a42136e1b772a8548746c25341ffe9505d3affb0ca33c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdiMjI1N2Y4MDUzOTEwMzlhYTE3MmUyN2M1OGEyZjVmOTliOTI0MjkyYWYxZjMwMjk1ZmUwNDg0NWRlOGYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmYjJjZjJlZTYzYTQ3YTBmZDViY2FmY2QzMTRhOTVjMWYwYWQwNDcwYTQxOGI0YzRlMDQ0MDZjYWUzNzUyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4NGFmYmVhMmJkOWQzYzE2NTg3YzhhYjJiZjdhMzhhMmFjMGQ0MTI5ODY5ODVlMDVlNmVjMDUxMGY5MDk5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNhYzJiMWFkNzM0ZjgwNTM2MDI3MGZlNjRhODUzMGEwNDk5YTQ3OWEzZTJiYTYxNTQ3N2FiZDQzNGYzNmJiZCJ9"
         }
       ]
@@ -135,7 +135,7 @@
       "statement": "Auth failures (HTTP status 401/403, or SDK request messages anchored at the start as HTTP/Protocol/Thread state request failures with 401/403, so a model provider's 401 inside a run does not match) show a 'Sign-in needed' banner with an Open settings action; the Settings dialog has no editable setting and only describes the current session and offers Sign out for any session other than none.",
       "evidence": [
         {
-          "resource": "repo://apps/web/src/Table.tsx#L521-L539",
+          "resource": "repo://apps/web/src/Table.tsx#L542-L560",
           "version": "repo-lines-v1:sha256:527b4e091ce7a4f322acc8ba7bd62f0d774d7bc424f15ffd4f309a6c744f30db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MzY2NWU0MWY5ZWIzMmEwMDA4MjM3NDZiZTE5Yjk5NWJmNjc4MTY5NzM3ZTQyYmIyMWMyNGRkY2Y4YTY0MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzAwNDg0N2UwNGQ4ODQxMmY5NGVhYjZiMDU2NDlkNjJiMDQyM2QwNDliYjRiMzI3YTgxNjMxNmQ2NDQzY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NDVlMmZiYTMzYTVmMzdiNDQ1MjZjMTgzMGQwZmQ2YTFjYzMxMWRlODE2ODRlMGExZTJiYmVlNTUxZTJmMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZjM3Y2UxZTllNGNkYzlhYzQwM2U0MDhjMmU0OTQxZjBiYmViZGNlYjcyYTk2ZTIwMDdjOTI1MjVhY2MxMTgifQ"
         },
         {
@@ -143,7 +143,7 @@
           "version": "repo-lines-v1:sha256:d469b6fbb7cdd6006dabe722dc243f6d6b7b461d999981ca38814980b08a2621:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MGM5YjAzZmE0MjM1NjBmZjVkZGMzYjFiMjBjZTMxNDI2NDUzMTA2ZGE5OTNhNmIxNTczN2UxMzFmMzRkNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYWNmYzI1NzNlMDk5YTkzZGI5ZTFjOTY3MGFlNjc1MGJhMWM4M2YxM2RiMGNlNDkxYjJiOGNjN2Y0YjllZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://apps/web/src/format.ts#L14-L28",
+          "resource": "repo://apps/web/src/format.ts#L22-L36",
           "version": "repo-lines-v1:sha256:76b5e3581c12f2c8b0947752af194d482b82cbfc5e83f195c53e00ac9e131f2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMmNmOWVlNzQ1ZmM3YTc3YzgzNjVjYTA0NzZiNjk3NTA5YjI1OWJjNThkODQ1ZjEyYzgyOWQ2MjlhMDE5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkZjkzYmU3MmY1YWFmM2M2MmY4NzQ3M2Q2N2Q2ZmRjZGNhYjhkN2FmZWFmZDdhMWE4NDExYWViYzI5YTYzZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MjllMDU1NjJjM2I2NzJlOTUxMmQ1ZmY3YjY4ZDFmNzY1ZWE2M2I3ZmI2Mzg3OTRiM2IyZjEyYzg1ZWZlY2MifQ"
         }
       ]
@@ -219,8 +219,8 @@
       "statement": "No frontend fetches a settings schema from the server; the settings types, specs, labels, help and defaults are compiled in from chess-ui's generated settings, and the web app's CONTEXT_CHECKS is derived from the generated specs through isSetting.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L28-L43",
-          "version": "repo-lines-v1:sha256:e057fbbe9cb8ef222a49e25289b961af2d71ab1df93e5f927ffb21ad3cb44507:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MTgyOTc0NzkyNjRjNGIzMTA4MWJhMDE4MDUzYmQ5ZDE0YjcyM2JjYTY3ZTA3NzI2MDdlZTRiMjE1ZDU4ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNjdiNDY2Mzc4NzVjM2JiN2Y5MDNiMWRiODczNGI0YTI5NjY4NWRmNGRiZTY2YTRmNmNlZjdmZGM0MTE2M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMWU2MWNlZTYyMzcwOTNmNThlN2UzMzI3MDgxZmFhNTQ1NDMwMTIwN2I1NjZlN2ZkYmYxMTNmMmFmMWVkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZjdlNzJkYTFjMTA1MmNjMDBhY2U2MDBjMGNlZjljODAzZGViYWM5NmFlN2ZjYmY5MGViMTlmZjlmMTNhMTQifQ"
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L30-L46",
+          "version": "repo-lines-v1:sha256:bd2df74384511ecb98a9890686887c0888148491a661ae88dffa9c6090b5244e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MTgyOTc0NzkyNjRjNGIzMTA4MWJhMDE4MDUzYmQ5ZDE0YjcyM2JjYTY3ZTA3NzI2MDdlZTRiMjE1ZDU4ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNjdiNDY2Mzc4NzVjM2JiN2Y5MDNiMWRiODczNGI0YTI5NjY4NWRmNGRiZTY2YTRmNmNlZjdmZGM0MTE2M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMWU2MWNlZTYyMzcwOTNmNThlN2UzMzI3MDgxZmFhNTQ1NDMwMTIwN2I1NjZlN2ZkYmYxMTNmMmFmMWVkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZjdlNzJkYTFjMTA1MmNjMDBhY2U2MDBjMGNlZjljODAzZGViYWM5NmFlN2ZjYmY5MGViMTlmZjlmMTNhMTQifQ"
         },
         {
           "resource": "repo://apps/web/src/settings.ts#L22-L25",
@@ -270,15 +270,19 @@
     },
     {
       "id": "claim_88f5be2f9e19483e97a8b9d2797b975e",
-      "statement": "packages/chess-ui is a private package whose exports point at TypeScript source (src/index.ts, styles.css, testing.ts) with no build step, so consuming apps compile it and must include its source in their Tailwind content globs and import its stylesheet.",
+      "statement": "packages/chess-ui is a private package whose exports point at TypeScript source (src/index.ts, styles.css, testing.ts) with no build step, so consuming apps compile it; styling uses Tailwind v4 configured in CSS (no tailwind.config file, PostCSS loads only @tailwindcss/postcss), and each app's index.css imports the Macaw and chess-ui stylesheets, Tailwind theme and utilities without preflight, the Macaw tailwind preset via @config, and an @source for packages/chess-ui/src so shared components' utility classes are generated.",
       "evidence": [
         {
-          "resource": "repo://apps/web/src/index.css#L1-L2",
-          "version": "repo-lines-v1:sha256:9b4c7539a0c83d66616b70ce34d51be38ab7536390b3c3850b164670f6bb1370:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRkNTVlNGJkOTg4YmE0M2ZhODAwYjNhNGYwYjhkYzE0MzUwMjdjZGU1Y2RmZDRhNzEzYjdkZTBjZjdmMjAwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNhZmE3NGIxNWE2ODVjZWI2OWVjZTQwNTk0N2IzZTBlZjliMGYzOTZiYjFkNjE1MTc0ZDkwZWM4OTgwOGQ2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYzYzY5YmQ4Nzc2MmJhNjgwMWUxNjcxY2Q0NzlmM2Y0MTQ1YWI4Yjg3NmQyZjBmYjRlYTgzN2VhZDIzZGJiNyJ9"
+          "resource": "repo://apps/review/src/index.css#L1-L9",
+          "version": "repo-lines-v1:sha256:67138d2e34fb4bbaa6b2df0fd6100a6af4a72d46e444b49cfdca0461c97c056a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRkNTVlNGJkOTg4YmE0M2ZhODAwYjNhNGYwYjhkYzE0MzUwMjdjZGU1Y2RmZDRhNzEzYjdkZTBjZjdmMjAwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ1MzM2YWIwMDczNGZiYTQyZjZiODY0OWJjMDVhYjAwMDc4YzZlNjBiNzMyNDg5MTA3YjQzM2FkMWMxZTM5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWMyZTQ4M2U5NDE0M2QyOWFjNmNkMGM1NzhhYjRjMTUyY2QxMDllZDVkYjNiOTc5NmY4NjcyMjQ3MjcyOTQ3MyJ9"
         },
         {
-          "resource": "repo://apps/web/tailwind.config.cjs#L3-L11",
-          "version": "repo-lines-v1:sha256:649c7a7635ac232f10ca82e7c6a6688d3eb2db28b9a3a31cbf1f449d2876b6fe:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhlNjFmZGYyMDI4YTM5NDEwZjA1MWY5N2JlMGRiNTgwYzNlZmJhYmY1YTdmMjdiNzZkNDg3ZTVkMDk5ZmIzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDEzNDY5OGZkODY3NGQyM2E1MDI5M2M2NzYxYTYxMDI1MzdmNjMxMjcyYTExNGNjNDMwYjY5ZTcwMDdjYTQ3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://apps/web/postcss.config.cjs#L1-L3",
+          "version": "repo-lines-v1:sha256:282928be521ebff3b5d9d34eba458ebe93c3c090c9ce393db7a65a0c6a9e68ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhlNjFmZGYyMDI4YTM5NDEwZjA1MWY5N2JlMGRiNTgwYzNlZmJhYmY1YTdmMjdiNzZkNDg3ZTVkMDk5ZmIzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://apps/web/src/index.css#L1-L9",
+          "version": "repo-lines-v1:sha256:67138d2e34fb4bbaa6b2df0fd6100a6af4a72d46e444b49cfdca0461c97c056a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRkNTVlNGJkOTg4YmE0M2ZhODAwYjNhNGYwYjhkYzE0MzUwMjdjZGU1Y2RmZDRhNzEzYjdkZTBjZjdmMjAwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ1MzM2YWIwMDczNGZiYTQyZjZiODY0OWJjMDVhYjAwMDc4YzZlNjBiNzMyNDg5MTA3YjQzM2FkMWMxZTM5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
           "resource": "repo://packages/chess-ui/package.json#L7-L11",
@@ -305,8 +309,8 @@
       "statement": "liveAnalysis returns the latest AI text after the current turn opened (or after the last human message), skipping AI messages already committed as a ply's message, so a previous move's analysis is never shown as live.",
       "evidence": [
         {
-          "resource": "repo://apps/web/src/useGame.ts#L323-L344",
-          "version": "repo-lines-v1:sha256:80ca75ca5b70ea9993fbe817b2c9b3081aed65ac71b38cfd8ed67e52fc5e1f6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NzdhMjEzZmRjYjQzY2I4NTBhZWY3MzI2N2RmYzE5MTNhN2UyMWU4YzY2OGI0MjY1OTY1ZjM4ZDU4MTlhZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNWMxY2RlNmU3MTlmOTY4MjUwYmQ0NzViMDc3NWU0Mzk1ZWEwNjA2MjFiZDBlNzBiNzIyYjBmNmM3NmE1NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MTI3MTIzOGE1Yzg5ODYwYzAxNzk2YjFhNWQyMTM4MGMwYzAyZDFiZTU1ZDRjM2JjNTE3ODA4ODRiZTAyNDQifQ"
+          "resource": "repo://apps/web/src/useGame.ts#L331-L365",
+          "version": "repo-lines-v1:sha256:c71b3f83176e2e06aeb2fec2ad8428c95f47294d867b63bf21d2c4284a91cabb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3YjIyNTdmODA1MzkxMDM5YWExNzJlMjdjNThhMmY1Zjk5YjkyNDI5MmFmMWYzMDI5NWZlMDQ4NDVkZThmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjM2RiOTYwYzE1MDU5MzRhNTQ3MjQzNjE5MzY3MjNlYWM5ODM1MzQzMmI4MjJiMDBiYzZiZDA5ZTJkOTY1NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhODRhZmJlYTJiZDlkM2MxNjU4N2M4YWIyYmY3YTM4YTJhYzBkNDEyOTg2OTg1ZTA1ZTZlYzA1MTBmOTA5OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZWJkZWE2Nzc2MWExNTMxYTUxM2E2NTkxOGQwOWM3NGQxNmIyNGJiODM0MDYxZDI1NjliZTQyNmQzMmUyNmMifQ"
         },
         {
           "resource": "repo://packages/chess-ui/src/selectors.ts#L76-L97",
@@ -436,11 +440,11 @@
     },
     {
       "id": "claim_4359d077aa1940319d7831fc2e7b4c51",
-      "statement": "The pnpm workspace contains apps/web, apps/review, evals/reports and packages/*, with shared dependency versions pinned in a catalog (vite aliased to vite-plus-core) and referenced as catalog: so packages cannot drift.",
+      "statement": "The pnpm workspace contains apps/web, apps/review, evals/reports and packages/*, with shared dependency versions pinned in a catalog (vite aliased to vite-plus-core) and referenced as catalog: so packages cannot drift; overrides force every vite@* to the catalog version and accept Vite+ as any vite peer.",
       "evidence": [
         {
-          "resource": "repo://pnpm-workspace.yaml#L1-L46",
-          "version": "repo-lines-v1:sha256:5c7f353f9add55f0807cc7f4a8bb6d913816f7434711ba9a460627be2eaba7b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MmVmNjg2MGFjMWY3Nzg1MzA2YTFiODI4MTQ0ZTBkZTAxYjU3ZjNmOWY2MzdiYjM1ZTVjZWNiNWVhOWU1MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NjAyNThhMjgxZWQ0NDMzZjUxOGIyOWJiNTBlMzJjN2ZhZGQ5ZmRkNWQ5ZjRkMGQxZWJmMGY3ZDQ2YjBhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://pnpm-workspace.yaml#L1-L39",
+          "version": "repo-lines-v1:sha256:9ecc90b2d483d5f80671fa362b166a65292bbc69a7f063c002e1029e721554fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MmVmNjg2MGFjMWY3Nzg1MzA2YTFiODI4MTQ0ZTBkZTAxYjU3ZjNmOWY2MzdiYjM1ZTVjZWNiNWVhOWU1MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NDAxMzEzYjI3NDM5ZGFmYjEzNGI0OTU1YWNiMzIzOTJjODk5MGIyNDAwMjYxYWY0YzNjYjc4OGI4NWM5M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -470,7 +474,7 @@
     },
     {
       "id": "claim_34260cbe240b4a27a918af56ac683ef4",
-      "statement": "Web tests replace useStream with a shared fake that records options, supports per-thread overrides and simulates thread-load outcomes, a separate suite exercises useGame on the real SDK over stubbed fetch, App takes a session plus injectable random, checkKey and modelFacts, and Root takes injectable config, signIn, check and storages, so tests are deterministic without a server or LangSmith.",
+      "statement": "Web tests replace useStream with a shared fake that records options, supports per-thread overrides and simulates thread-load outcomes (hydrationPromise, error, a mockable hydrate), a separate suite exercises useGame on the real SDK over stubbed fetch, App takes a session plus injectable random, checkKey and modelFacts, and Root takes injectable config, signIn, check and storages, so tests are deterministic without a server or LangSmith.",
       "evidence": [
         {
           "resource": "repo://apps/web/src/App.tsx#L73-L93",
@@ -481,8 +485,8 @@
           "version": "repo-lines-v1:sha256:72b0c7500915c1cff7af5749b5f7a11aa1ea330a0b8c37821867dd6f27fc2a98:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNjM0NmM1ZmM2ZGM1MDcyODBkM2ZhMWRmYWFiMzMyNGZlYTNiMzU0NDdkYjdmZTcwYzRiYmNhZjc1ZGQyODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZjQzOGVhODdiODkxZTEwMWU2Y2I2OWQzNjg5MjM3ZTMyNTE1N2NiZWU0YWI2ZTdiMWE5ODlkYzNiYzJkODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyM2Y5MzdhNTU1Yjk4MjE5NTZmNjZkZTNhZTM3Njc5ZjIwMmZmYjJkMTdhOGYwNWZmY2YyNzAzNWU2MTY3ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYTYwMjhmMjg1ZGNjMzdjYzVhMzUyNzZkZWQ5MWQwZDYxNzY3NjU4ZTBmODM2NDg0OTBhYjRkMDhhODdlNGEifQ"
         },
         {
-          "resource": "repo://apps/web/tests/support/fakeStream.ts#L1-L67",
-          "version": "repo-lines-v1:sha256:e1746c64a400d05b9bd36cc90806fc2804fc4a35f4b64fff6c58c17815fc591f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NzRlOTNjOTU3Y2UzMWNhM2QyYjE1YjU4OGM5YWRlODMyZDM5MzY4MDUyOWFjZGY4M2ZjMGRiZDc5NmY2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/web/tests/support/fakeStream.ts#L1-L69",
+          "version": "repo-lines-v1:sha256:b9083c6349a37880e29c3ff770572b5a5f750c168e33ccab0a84fe5f4ff18ceb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NzRlOTNjOTU3Y2UzMWNhM2QyYjE1YjU4OGM5YWRlODMyZDM5MzY4MDUyOWFjZGY4M2ZjMGRiZDc5NmY2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://apps/web/tests/useGame.sdk.test.tsx#L1-L22",
@@ -495,7 +499,7 @@
       "statement": "The New game dialog asks the server about the chosen LLM via GET ${apiUrl}/model-facts?model=… (debounced 300 ms, sending the session's headers), which the server's custom FastAPI app answers with max_input_tokens and takes_effort; a number-or-null limit with a boolean takes_effort is known, and non-OK responses, malformed bodies and network errors are 'failed'; a null limit disables the Summarize memory option, a failed check blocks a game with memory on and offers Retry, and late answers for a no-longer-selected model are ignored.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L37-L41",
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L40-L44",
           "version": "repo-lines-v1:sha256:873a668da2fe47eb09bf45e825e2dbbcd8e0b8d70ee107083cf73f48a72b95a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA1NTIyZDdkODQ3OTJlMDg0NmQ1ZjExYTY0NWNmZTBmYzJhMmU5NDJlZWE2NWQwODRhODFmODAxOGE4OThiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1M2NiYWYwYjQ5NGYxM2U2OGQ1MzU4MThjNzFlNzFmMTY1MGVjOGMzZTBkYTc1OWRkOGM2NmYwODQzNjJkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM0NjdjNjdkMGE1ZGYyMmFkN2I1MmFhMmUwMDhkM2NjZjc3NmFiZTRmZjRiNjA2YjYxMjRmN2QwODI2OWRkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRmYjI5YzQwMjU2Mzc5NzA0NjhiZmJlMTA4MmNmNjZkZWYzMzhkNGU0NWYzNTNmYWJiYjlmZWI3ZDhjZjBjYyJ9"
         },
         {
@@ -543,7 +547,7 @@
       "statement": "The web UI continues a game from its thread: gameOf takes the context from the thread's `setup` only when loadRecorded accepts it (a valid version with exactly that version's keys, each valid, migrated to the current version), falls back to a new game's chosen context before its first turn is recorded, and otherwise yields no record so the game is view-only.",
       "evidence": [
         {
-          "resource": "repo://apps/web/src/Table.tsx#L515-L520",
+          "resource": "repo://apps/web/src/Table.tsx#L536-L541",
           "version": "repo-lines-v1:sha256:5555c0bd6244191fe7f498bb2cc3a2421b09d3d36125c08e1068be19159cd62d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc2NmU3N2I3MmQxYWNlZmQyZjQwNTZiNGIzYjg4MTUzZDA2NDA5OGMyNTYyZTg5Njg1ODQ2YTA1Yzg2NGEzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzMDA0ODQ3ZTA0ZDg4NDEyZjk0ZWFiNmIwNTY0OWQ2MmIwNDIzZDA0OWJiNGIzMjdhODE2MzE2ZDY0NDNjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM2ODA5NmI5NDJmZDA2MDU0NWM0NmQ1YWM0OTM2MTA3YjVmYTgzODA1NTliMjBmNjI5ZTg0YzZjZDIxODEyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWYzMzQ0NDk5Yzg1YWZkZDI3YTE2ZTBhOWI5OTE3Y2ZhNTE3OGRjNjY1ZTVjYzA4ZDI1NmQwYzdiNWFjYmM3NCJ9"
         },
         {
@@ -572,19 +576,23 @@
     },
     {
       "id": "claim_2e773766bf3940f69442e0e73b1271ff",
-      "statement": "useGame tracks each thread load by the SDK hydration promise as loading, missing (a clean load for a thread id that binds no thread), failed (rejected load) or ready, ignores superseded loads settling late, reloads with a new promise when a new session creates a new client, and the Table shows a Reload banner for failed loads and a not-on-server banner for missing threads while keeping the board locked.",
+      "statement": "useGame tracks each thread load by the SDK hydration promise as loading, missing (a clean load for a thread id that binds no thread), failed (rejected load) or ready (also whenever the thread has values or the client predates the thread), ignores superseded loads settling late, and reloads with a new promise when a new session creates a new client; the Table keeps the board locked unless restore is ready and shows a Reload banner for failed loads, and for missing threads either 'This game isn't on the server' (no-sign-in server) or 'This game belongs to another player' with a Start a new game action (signed in).",
       "evidence": [
         {
-          "resource": "repo://apps/web/src/Table.tsx#L489-L514",
-          "version": "repo-lines-v1:sha256:3b229363d6bfe75a6ecc0c0642e290966f92e70d2dea16e5b4c1f7454a7bf1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzAwNDg0N2UwNGQ4ODQxMmY5NGVhYjZiMDU2NDlkNjJiMDQyM2QwNDliYjRiMzI3YTgxNjMxNmQ2NDQzY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyYTYxZDA1OWI0MzQxZDI4ZGI3MTQ4ODQyNTA2Nzk2ODFjMzdmMWZlOWFmMGNhZWVlNjJmNmU0NDUzM2UyZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NmJhZGRiNjkwNzdkMGNmMmExZDJmYmIxZWQ2NWJjOTIzNTAwZjA0OThlM2MzY2ZkNWQwODE1YWI4YjA1NmQifQ"
+          "resource": "repo://apps/web/src/Table.tsx#L134-L134",
+          "version": "repo-lines-v1:sha256:646304ae8ff2576e5bcde8255ea6f611ed6890ad6254bc618fe815996667edcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ2MzA0YWU4ZmYyNTc2ZTViY2RlODI1NWVhNmY2MTFlZDY4OTBhZDYyNTRiYzYxOGZlODE1OTk2NjY3ZWRjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ2MzA0YWU4ZmYyNTc2ZTViY2RlODI1NWVhNmY2MTFlZDY4OTBhZDYyNTRiYzYxOGZlODE1OTk2NjY3ZWRjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGEyOWQyNjMzMTliNmQ3YWQ4MThkODE1YjgwYjdiMWE5ODQ2ZmQ1YTkxNzU2ZDEwYTlhMTQyMjk1NzI3M2NhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNlNDA2OWM1NTg0YWI2NzEzNzk1ZjZkMzA2MTI5NTdjZjJhZDRjMWVhZmExNTMxODEyZmI3MzYzYmYzN2E4OSJ9"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L179-L203",
-          "version": "repo-lines-v1:sha256:28a86cc4742b490f40ca4650c1aee7ce7ad2568a13df2ca8611c9387f4bd1fc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZTkyZTQzY2Q3YjNhYzI0YzI0MWRmNDJjYmM1ZmZhMzliYzkwYTljYmEzMGVkZTcwZTFjOTM0MGE0OTM0NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjODFkOTU2YzUzZDAxMGRmYzNkODhlMTVjYTIwYzc3ZTI2YmMzNDY1YjQwMjI0NmNlMTYxZjU3MTAwMGM0OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NjM0YzkxZDQxNDkxNmE5ZDg2MTNhMzUxYmIxYjFlY2EwMmQyYTdmN2JhMTRhYmE0ZDU2MGUxYWU5YTZjMTkifQ"
+          "resource": "repo://apps/web/src/Table.tsx#L489-L534",
+          "version": "repo-lines-v1:sha256:e5d9bfddaf6cd83af719500bed8491369ab7f50f974990afc493c630bda1227a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MDk5N2IwNTY5YTE5ZThlNDEyN2ZjYzU5MTViNTIxYmI1YzJjZDZjM2ZkZWVkYmMwNDcyMjhjYzBkOTg3OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyYTYxZDA1OWI0MzQxZDI4ZGI3MTQ4ODQyNTA2Nzk2ODFjMzdmMWZlOWFmMGNhZWVlNjJmNmU0NDUzM2UyZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YjA1ZjI4NTI5YWRhOTU3ZTBjMzgxYWQ1ZGQzOTZhNTE1NjUwMWFjMzJhODBiNjc0MDA4MTY3YTU5M2EyOGMifQ"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L176-L206",
+          "version": "repo-lines-v1:sha256:4c3ee133f771323f0488555e2d22e8e6a7e694089bf0b04bdb0cd1a2e3898c9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZGVjOThhZGY3M2Q5NWU1ZGIyY2YwMjk2NDU4YmYxYzI1MTQ5NDhiOTc1NjM5YTFmODUyZDc2MmNiODIyNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZDM0ZTU2NzlkMmY2M2JmMjk4Zjc0ZWJkZWY4ZTgzNTYxZWIzYzc3ZjY0ZjlmZTdhYWJiNGQ1M2MyMTIwMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NTYxZGQzODE1NjgwYWMwNmRjMWM3MzRlZTUzYjUwYTRhMzkwYTg3MGE4YWFiNDRhOTAyMmE1MTNkMDg3MzcifQ"
         },
         {
           "resource": "repo://apps/web/src/useGame.ts#L49-L53",
-          "version": "repo-lines-v1:sha256:f8ce6913d4123dbf112b4678658437d1331c25ffb3b5f8b82c4434026d00a03c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMxZmQ2Y2FjOGUzODlhYWNiZTNhNjA0Mzk3MzM3OTM0MzUyNjhkYWIzMmMyOTgwOTMwZmY4ZjQwYzJkNDhmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODEyMjU5MGYxMTYwMWFhYTJlMGQ3NTg0NTgyOGY5MjU3NjNlZmIzNWFhMDYzY2EwMWZmNWMzY2EwMmIyMWQxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNiNzU1MTM2NjY0MmM5NjVjNzZjNTEwMWI5NTQ5NDgzMmU5YjQ1ZjgwMDdlOWNkMmM4NmRiMTEyNjUxM2ViMCJ9"
+          "version": "repo-lines-v1:sha256:0f190ab1944f98a48f9b045f296f4b340beb754455b65daaac3a5cb514e82155:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFjNjk0MzQyMTkyYTUyM2I2Y2EzN2UyODVlMGIwY2Q1ZmViYjA4MzVlN2IzMTQ1M2FjMzNmMjIzMDVhZjE5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTVhNDM5NTRkMjgzODI5ZDdmZDBmMTU3MTBiNDA2Y2UyNGI5MmU4ZGViZmI3MjYzNmMyY2ZiZDY3ZmRjMWRlNyJ9"
         }
       ]
     },
@@ -799,16 +807,16 @@
       "statement": "The deployed web UI is hosted on GitHub Pages: the pages workflow builds the tested tip of main with vp build in apps/web, BASE_PATH set to the repository path, VITE_API_URL set to the agent deployment's URL and the VITE_OAUTH_CLIENT_ID, VITE_LANGSMITH_ORGANIZATION_ID and VITE_LANGSMITH_SSO_SLUG sign-in variables, uploads apps/web/dist, and is skipped until VITE_API_URL is set; the Agent Server's custom app serves no UI.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/pages.yml#L104-L120",
-          "version": "repo-lines-v1:sha256:f55e1496be584c99a99ede779d1e89ee294d25bd355644ebb7162707530b9078:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkOWQ0NTM4NzM2NDFkNTJhOTQwODI2MmE2NGFlZWJmN2NlZjQ5Nzk4NzRmMTBlNDc1MDA2NzIwZjRiMmU1OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZGQ4MmNkYzk0MDkwYTE2MGQyYzU2ODhmOWVlZmU5ZTRhMWE2NzEzOTgwNzU1ZTUxZmZlMTI3NDNjMzkwYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhOWEyMmVmZTc2MWE0YzM4OTFiMjQwODZiM2IxZmFlODE1OWUyYmNhNjIyN2UxNDE3NGE5OTg4NDhkNWQ3ODgifQ"
+          "resource": "repo://.github/workflows/pages.yml#L106-L122",
+          "version": "repo-lines-v1:sha256:d437b86355ee3ccda137aae3b6a6e10a5e27051b986e95880e8d56ba65cb6302:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYzZmZDk0OTdjNmQ2MzkzNjhjMTg5MzA2ZDE5ODljMGU3MjUzOGEzYzJkNTU4OTNhODViN2U3OTA3YmEwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZTY2ZmQ1YzViOGJmNWRlNGUyOTEwYzE4NTZkNzQyNmQ5ZjAwMjA3ZjJiNDQ5ODRjODJjMDUzNWU3MTgxMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyODU1NzM0N2IyOGQ0ZTg5OGJjYzg0NzVmZDY3OWZmZTU2YWZiMGNhMDU0NjI1NzcxMTA4N2E0ZTNlMWFlNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NjliYjY3ODYzMjJlOTYxMTA0MzYyYTBjMzNhNTA4YmFiZTZiMGE4NGFjMjE4NGY2MGZkMGI0ZjU3NTA1ZTQifQ"
         },
         {
-          "resource": "repo://.github/workflows/pages.yml#L36-L40",
-          "version": "repo-lines-v1:sha256:99c25e41440ff481070f3b7645ad298af286d50c8346a07b725f1c832daa4cc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJiNzE3YzIxZDM4NTZhYjNjNjFmNTA5NTUwMTFiMmU0YzNkYmJmNzQzMDIzMWE5ZTk3MTIwOGVmNjJiNGFjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYzNTYzNmI4M2IxNDRjZjI3NjAyZTI3Njc5Y2VlMmFiY2U2OWJlZGZiNjdkZDcwNWZhZWExOTllYWYxMWU2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODYzODQwYzk4MWUwYTgwMzk4MWRkMmY2YWJlMzI3OWViMDA5MmZmZTg1NjkzNDUwZTZiOTU5MmQyMzU5YmIzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI2ZGE1MWQ3OTIwNGUyNGRmN2VkODQzMDhjOGUwM2FjMTRjMDRlNjU1OTQ0MzhhZDVkMGQzZGRiNTNmYjA0OCJ9"
+          "resource": "repo://.github/workflows/pages.yml#L38-L40",
+          "version": "repo-lines-v1:sha256:a93fbea59c4d8f2e01167244476dc0cd295ef82b620438fdf86a964471acbd0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ3OTg2YTIxYTAyZTNiYzFlOTA0ZGVhMDY5MTI2ZDViN2U4YWE4YjFhOTIxNzAxZTNmZjMxZGU5OTNhOThmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYzNTYzNmI4M2IxNDRjZjI3NjAyZTI3Njc5Y2VlMmFiY2U2OWJlZGZiNjdkZDcwNWZhZWExOTllYWYxMWU2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJkZjY3NTViZjE2MzZlOGI0YjYyY2M4Yzc1ZWY1NzBjMWI3MTc5MmY2NTI1Y2M4MjQ2YzFiNTUxNjdkNjgzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI2ZGE1MWQ3OTIwNGUyNGRmN2VkODQzMDhjOGUwM2FjMTRjMDRlNjU1OTQ0MzhhZDVkMGQzZGRiNTNmYjA0OCJ9"
         },
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L1-L5",
-          "version": "repo-lines-v1:sha256:3770435c35633f1d8a4d3172586356e9df811504c1dcecd4d098e71e64c6f8ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiMDIxMzA5Y2ExMjA3NzMwOWJiNzljMTQzMTRlZDYwYmU1ZDVlOGIzZDMwOTkzMGQ5ZTNkZTJlM2ZhNmU2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJhMjAyOWRkNGQ1Y2I4N2U3MzExZjJjZTQxMmEzNjJjNTc4ZDdlMWE4OWM1MDRiN2I1NjJjMDdkNzg0Zjk1YyJ9"
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L1-L6",
+          "version": "repo-lines-v1:sha256:6cd66a96831f42616f39ffc23d1033f36a262783f6c3cbe14f8adaeebbca3a16:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiMDIxMzA5Y2ExMjA3NzMwOWJiNzljMTQzMTRlZDYwYmU1ZDVlOGIzZDMwOTkzMGQ5ZTNkZTJlM2ZhNmU2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM0MWNlYmRhYzk2YTJlYjg2MjE4MTRlMDRhYmM1MGNkNTVjM2M3ZDczNTRhMzNjYzQzYjZkNTliOGJhYTI1MyJ9"
         }
       ]
     },
@@ -835,7 +843,7 @@
       "statement": "A new web game from a non-standard starting position opens with a single `position` input (never a message) carrying the start FEN and, for a human first move, that move; the hook resends exactly that packet on retry until the server accepts the root (any turn exists), and an error response with no turn marks the start as rejected, which the Table answers with a Change position action that reopens the dialog with that FEN.",
       "evidence": [
         {
-          "resource": "repo://apps/web/src/Table.tsx#L540-L562",
+          "resource": "repo://apps/web/src/Table.tsx#L561-L583",
           "version": "repo-lines-v1:sha256:6f44bef0633f182e911f99dc684266512e86cf6a0741bf0ec49d6c0c07aae2d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzM2I0NWU4OTI2M2QyZWMwY2UwZTIzYTM5ZWFmNzFhMmI0MzJlZmQxZGU2YjcxZTU0ZDYxZWFiODEwMjliYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MDk5N2IwNTY5YTE5ZThlNDEyN2ZjYzU5MTViNTIxYmI1YzJjZDZjM2ZkZWVkYmMwNDcyMjhjYzBkOTg3OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNDM4Njk0ZWI4MzI1MTRjMzAzZTljMmIwZGRhZThmOWY3NWI4YjY4OTQ5NDg4MDBlMmRmOGQ1NzdlM2ZiZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyODVlOTZjMDhmNTUwZGNjMTU5MmZiYWU1ODBmZmEzZmZiOGQyMGRhZjc4YTk3OTNiNTJkOTkzM2YzOGVlMDUifQ"
         },
         {
@@ -843,11 +851,11 @@
           "version": "repo-lines-v1:sha256:3aab6c4c3cb371a97d38c3a2dfc9d1d963a8b0d00589684a03e85f7aa4bd3be2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhZmVkNTY3M2E1YTdmMjVkYzhmMGJhMGI3Mzk5Nzk5ZTBjNTRjYjg0Y2UzYzFiNjU3NzJjZDg0MGY4MjRiMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1MTA4M2EyNDhhY2ZlNmIxMWMwZmVlYzVlZWNiMGRhNmZhM2QyZWU0ZTI4YzQyNTE0YzU4YzJhYWVjZTA1NTcifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L260-L304",
+          "resource": "repo://apps/web/src/useGame.ts#L272-L316",
           "version": "repo-lines-v1:sha256:3182d929449a9e1e58ca790acfa240d51e4cdf9efe4c9ae9eb8f1441aaa2f056:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNmEzODI2ODA3NDk5Y2NjMjg5MzkxOTVlMDFlMjc1NTM0NDgxNTc4NTcyYWFmMGZkNWYwOTUwZDM4ZTI1NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3OWJiMGYyOWY2YzFkNDc3NmM3NmVlZjg1ZWUyZDE1MTcxMTNlZDg0ZTNlNTc1ZjY4YjE1OTY2NzFlNDk2ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyOTc0ZTRmZDc0ZjZmMWM4NGU5OTg4ZTA4Mjg2Zjk2MjM5MGNhMGY0NzAyNGM1OWU2ZDRlMmE0MzYyOTdlN2UifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L319-L321",
+          "resource": "repo://apps/web/src/useGame.ts#L331-L333",
           "version": "repo-lines-v1:sha256:f2050347370c2a937a7a42136e1b772a8548746c25341ffe9505d3affb0ca33c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdiMjI1N2Y4MDUzOTEwMzlhYTE3MmUyN2M1OGEyZjVmOTliOTI0MjkyYWYxZjMwMjk1ZmUwNDg0NWRlOGYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmYjJjZjJlZTYzYTQ3YTBmZDViY2FmY2QzMTRhOTVjMWYwYWQwNDcwYTQxOGI0YzRlMDQ0MDZjYWUzNzUyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4NGFmYmVhMmJkOWQzYzE2NTg3YzhhYjJiZjdhMzhhMmFjMGQ0MTI5ODY5ODVlMDVlNmVjMDUxMGY5MDk5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNhYzJiMWFkNzM0ZjgwNTM2MDI3MGZlNjRhODUzMGEwNDk5YTQ3OWEzZTJiYTYxNTQ3N2FiZDQzNGYzNmJiZCJ9"
         },
         {
@@ -891,7 +899,7 @@
           "version": "repo-lines-v1:sha256:ea43f43e5ac9cba80bd0d8d184c21da53c20ed7f88f64092632b4fc96be4e667:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNDUzY2NmZDBjMGRmMjBhZDcyMTc3MzhkMjFmYzg3MmFjYjJlMTMwMzBlNWMxMDIwNjgwMTZlNzY2ZGYxMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNzMzNmIzZjg4YzEzNzJhY2U1NWQ5Y2E2MWI1NjMzZDFlOTkxNDFmZTljZjgzMDk3OTdmYzQ2YzI5ZGI4Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MWM5YWYzNzM2YTAyZDg5MWQyZjQ5N2NmZGMwZmM1MjJjMGFiZDk4NjAzNjc0YmIzMzM5Y2U4MThhOTI4YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxYTcyMTlmM2M4MzRlOTg2MTM0N2RlYWMwNTQzM2RmZTMyY2E1OGE0OTJjZjI3OWRkNmUzNTM2MWNiNjE2ZWMifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L305-L318",
+          "resource": "repo://apps/web/src/useGame.ts#L317-L330",
           "version": "repo-lines-v1:sha256:d754c245228c47f1c3dbbf9c538642775622e74be3dbb82c264892f4941a957d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlM2EwNzgwMTM0ODM1NmM1ZWNhODhiNzA1NGIwMjhlMGVkMDIxZjU5ODM1Nzk0MGRiZGM2NWJkOGE4NWNmYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkN2JjMmY1NmJhMDU3M2M3ZGE5ZWYwNWRlODM4ZDAxNjk4OGNlMDdiYmQwMDNiZGM1MWFkYjZkOWJlZjMxMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMzI4Njc3YWRhYzYxODFjMDMwZDI2ZTRmYmYxY2EwM2QxY2JmZDMzYmFjZWVjY2ZhODM2ZTQyODQzNDBiOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMDUwMzQ3MzcwYzJhOTM3YTdhNDIxMzZlMWI3NzJhODU0ODc0NmMyNTM0MWZmZTk1MDVkM2FmZmIwY2EzM2MifQ"
         }
       ]
@@ -905,7 +913,7 @@
           "version": "repo-lines-v1:sha256:19ee4dbc574cd9c93708a082408020d35055d83999ab12527384df88be304642:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZjM2YTIzM2E0Zjk3YTU4ZmM0OTM1ZDdlOTI3NjNkMDQ4NzNlNGU4YTIwZDA0Y2Y0ZmM3MTVhZGU3YWI5NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjODg5MGU1OWM1MmQwYTAzNjE5NDM4MzllZTA0OTMyOWY4MzFiY2YwMTFjYTI0ZWM5NWE3YWYyN2Q3ZjQzMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZDI1NDcyZThkMmNjYTMwMGQ4MjZlM2RlOGE0Y2YyMjc5OTMzMmZhNGQxNTg3NmMwMTBkNmY1ODBhMDQ5NDgifQ"
         },
         {
-          "resource": "repo://apps/web/src/Table.tsx#L571-L577",
+          "resource": "repo://apps/web/src/Table.tsx#L592-L598",
           "version": "repo-lines-v1:sha256:0411a7443f1ef520246cefb17e44568b82c97c97d33c538cdb9c0deade55a7f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVhNjI0Yzc2ZWU1MTU4NzdlMTkxYzFkNDM5NGIxZjRmYzEwZDUxZGQ2MTgzNzU2ZjQ5YmJmNGM1ZjdjMDFlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzMDA0ODQ3ZTA0ZDg4NDEyZjk0ZWFiNmIwNTY0OWQ2MmIwNDIzZDA0OWJiNGIzMjdhODE2MzE2ZDY0NDNjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQwMWY3OTU5NmJhNGRhNzJiMmM1Y2EwZTNhZmMwZDQzMzE2ODRiNjkwZDg5NDU5ZGRiMWU1N2Q2Y2Y1MTIwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMzMjk2Nzg2MGFiODIyN2RlZDM2OThiOTY4MzFkMmI1MjNmODA4MzMyYTE5MjFhMTFjN2I2NzJkMGY4ODI2YiJ9"
         },
         {
@@ -971,7 +979,7 @@
       "statement": "render.html is a second input of the same web build as index.html, so GitHub Pages serves the LangSmith output renderer next to the play UI.",
       "evidence": [
         {
-          "resource": "repo://apps/web/README.md#L88-L102",
+          "resource": "repo://apps/web/README.md#L99-L113",
           "version": "repo-lines-v1:sha256:20d5f6ec7eb25c018931cd1d2e80ee67cc35d41236920e5a7ecb5ceb24d621ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZTE1NzA3NTA0MjliNWQ2M2E4NmM4ZmI5ZmM5NDc5ODQ2NGQ2ZTMxMzhkMzQ1ZTk1ZGE0ZGZkOTZhNDdjMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwM2ZlMmE3MWQ2NTY4OWQ2Mjg2N2FkMTUxMTgwOTNhYjM1NmQxODQ2MDIwMmRmMTU0NzA4NGI2MTIyNDU1NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMjMzMmFhMDZiNDIzZjY3ZWQzN2UwODQyYjYzOGViZDNmNjQzN2Q3ZTI5N2RhYjc5MWI1NjFiMTMwMjkzOTAifQ"
         },
         {
@@ -1003,14 +1011,36 @@
           "version": "repo-lines-v1:sha256:37a1f4e4b06d728c2f2062e3933326c03a07509b20b94349decc6486404be26d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdhMWY0ZTRiMDZkNzI4YzJmMjA2MmUzOTMzMzI2YzAzYTA3NTA5YjIwYjk0MzQ5ZGVjYzY0ODY0MDRiZTI2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdhMWY0ZTRiMDZkNzI4YzJmMjA2MmUzOTMzMzI2YzAzYTA3NTA5YjIwYjk0MzQ5ZGVjYzY0ODY0MDRiZTI2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZkODE2YmQxYTI0YTE5MmQyY2MyOTZkZmIwNjBmODQ2MzNmMDkxNjY3ZjliYWUzM2RlNDUwNDAxOWVkMzlmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDgzNWM5ZTIwNDZkNzU4YTI4YzNhYzU0ZTFiZWIwZjU2MjNkZDRlOWRiNjlkYTE0MDZmZTQ4NjBhNmM1NTM3ZSJ9"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L166-L166",
+          "resource": "repo://apps/web/src/useGame.ts#L163-L163",
           "version": "repo-lines-v1:sha256:303e365656cbf7606d391a1c03dbabcb0ca6f2dd9582bfd9fea63e82e9dc8a24:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAzZTM2NTY1NmNiZjc2MDZkMzkxYTFjMDNkYmFiY2IwY2E2ZjJkZDk1ODJiZmQ5ZmVhNjNlODJlOWRjOGEyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAzZTM2NTY1NmNiZjc2MDZkMzkxYTFjMDNkYmFiY2IwY2E2ZjJkZDk1ODJiZmQ5ZmVhNjNlODJlOWRjOGEyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRjMWM2NzcyZGI1ZjQ4NWI0NWZjNWNhMTVlOTI5OTg3YTgwMWZlMmM5M2I3MTE2Y2Q4NGFlMjkxYmEyNmY0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQxNTBiZmMyY2Q1MDEzZjE3OTc2ZWY3N2JiZmE2YTI5NWMyN2E0MjA3Mjg4ZWM3NGU0NzdmODZmNjY2ZDFhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa93231e1eec44589a73f24cf8b92b35",
+      "statement": "When a submit gets no reply (the SDK's ConnectionError, detected by isLostReply), useGame re-reads the thread once per such error via stream.hydrate() after the stream stops loading on a bound thread, joining the run if still going; if the reload shows the run's turn landed and is not pending, the error is no longer reported, otherwise it stays and Retry resumes the open turn.",
+      "evidence": [
+        {
+          "resource": "repo://apps/web/src/format.ts#L14-L20",
+          "version": "repo-lines-v1:sha256:25c91ae757f82294dc663363810cb7573b209691e2d77af9ee60050e52b70af3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRmOTNiZTcyZjVhYWYzYzYyZjg3NDczZDY3ZDZmZGNkY2FiOGQ3YWZlYWZkN2ExYTg0MTFhZWJjMjlhNjNkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA1YmJjZWUzMTFkY2FjNDkxN2ZjODA3NjhkYWUyNDFkYjQ4ZGFhYTE0ZGI5OWY5OGI2MWE4NzU3YmM5MjRkOCJ9"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L208-L216",
+          "version": "repo-lines-v1:sha256:b241b058748db231712ac3fe472410b3a606208c601a11dda51e441ceaf455af:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y4ZTRkZWQ3NmNlMmY4YjJiOTlhZTNhYWVjMjRiN2U2OThjOGY1YmQ1YjkwYzNhNGZjY2UzMDEwNWUxMDYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZkNjViNzE4MTRhYTdkMGYzYzQxY2U0YThkYjIyM2M2ZTYzYTg5ZDg5ZjQ2ZGM2NWY1OWI5NGU1ZWRmZWUyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2NiZmI3YjhjMjZhM2YyZmNiZDAzNzY5YjI3MzA5NjNhODVlMjZhYzM4ZDMzZDczYWMwZWVlNWRkZjViYWEzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNhMGU2NGEwY2Q1YzYzNWZmYzkyNGYyMTZlNDNjYzQ4YTZiYmY0ODdlNWU3ZmEzZDI4ZDU5OTExYTAxYzQ2OCJ9"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L325-L330",
+          "version": "repo-lines-v1:sha256:9176872d75de338a3b81a215168645d88aced4a36439701e90c025df5cb15e8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ3YmMyZjU2YmEwNTczYzdkYTllZjA1ZGU4MzhkMDE2OTg4Y2UwN2JiZDAwM2JkYzUxYWRiNmQ5YmVmMzEyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ5NTFmMWFhMTdjOWNlMzY4OTBiNTRjNTY2MGI3OTdkOWYzMDNhNzM3OGY5NThhYjQ2MTljNGJkMGE0YmY3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjIwNTAzNDczNzBjMmE5MzdhN2E0MjEzNmUxYjc3MmE4NTQ4NzQ2YzI1MzQxZmZlOTUwNWQzYWZmYjBjYTMzYyJ9"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L395-L395",
+          "version": "repo-lines-v1:sha256:2a5e00970d52e18f0ef6090f104d8e5edf8be1637a01d1b32877237dc5919427:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE1ZTAwOTcwZDUyZTE4ZjBlZjYwOTBmMTA0ZDhlNWVkZjhiZTE2MzdhMDFkMWIzMjg3NzIzN2RjNTkxOTQyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE1ZTAwOTcwZDUyZTE4ZjBlZjYwOTBmMTA0ZDhlNWVkZjhiZTE2MzdhMDFkMWIzMjg3NzIzN2RjNTkxOTQyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ1ZmM1ZDI5MjVmNjEyMjk2NmFlNzc0NTRhMGJiYmY2ZDhhYmFiYjI3NGIyODkyZWIxOTBmODA3Y2E0Y2FlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgxZjM0YjJhYzFkZWM5Yjk3Mjk0OWMwNDI5OTdlNTNiMWY0YTA3N2IyN2Q4MzJhYmQ3YzUwYjAwNTc0NDE0MSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T19:10:14.398Z"
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }

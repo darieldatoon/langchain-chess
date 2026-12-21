@@ -1,11 +1,11 @@
 ---
 type: Concept
-title: Prompt and memory
+title: Prompt and memory modes
 description: What the chess LLM reads on every call (system prompt, stored messages filtered by model_view, one never-stored per-turn position message), the on/off memory switch, and how ChessSummarization triggers from the model's input limit, including the GET /model-facts lookup the web UI uses before offering memory.
 tags: [prompt, memory, summarization, position-message, model-view, input-limit, model-facts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-b9886f4aee6bc16bdaea61ff
     resource: repo://apps/server/langchain_chess_server/app.py
@@ -51,7 +51,7 @@ sources:
     resource: repo://libs/systemone/langchain_chess_systemone/settings.py
   - id: openwiki-source-95af6ce374db999cf2c4a7e0
     resource: repo://libs/systemone/tests/test_agent.py
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Prompt and memory
@@ -171,8 +171,13 @@ fractional default trigger.
 
 The stock summarization hook runs inside a `summary` recorder sink and `provider_errors()`.
 Its provider calls are recorded as kind `summary` on the current turn's calls, in the same
-state update as the message rewrite. The summary `HumanMessage` has no id when it is created.
-`ChessSummarization` gives it one and marks it consumed, so it is never treated as a command.
+state update as the message rewrite, so the summary and its cost are checkpointed together. If
+the move call after a summary fails, the rewrite and the `summary` call stay in state. Messages
+already carry an id when they are created (langchain-core 1.9), so a missing id no longer marks
+the summary. `ChessSummarization` instead finds the summary `HumanMessage` by the
+`lc_source == "summarization"` marker that `SummarizationMiddleware` puts in
+`additional_kwargs`. It adds that message's id to `consumed_message_ids`, so the summary is
+never treated as a command.
 
 ### Context overflow
 
@@ -180,7 +185,14 @@ state update as the message rewrite. The summary `HumanMessage` has no id when i
 whose text matches overflow hints are re-raised as `ContextBudgetError`. The hints are "prompt
 is too long", "context length", "context_length", "maximum context", "too many tokens" and
 "input is too long". Provider 400 errors about the reasoning effort become
-`ReasoningEffortError`. Other errors propagate unchanged, and the turn stays pending.
+`ReasoningEffortError`. When the error names a parameter, that parameter must be
+`reasoning.effort` or `reasoning_effort`. Otherwise the message must mention "effort". Other
+errors propagate unchanged, and the turn stays pending. The summarization hook uses the same
+mapping, so a summary call can raise either error too.
+
+If a wrapper already completed provider calls before the failure, `ChessCore` keeps those
+calls on the turn and stores a `failed_call` marker. `after_model` then re-raises the original
+error in the run that failed. A resumed run calls the model again instead. An overflow after a completed call is still a `ContextBudgetError`.
 
 ## Where the input limit comes from
 

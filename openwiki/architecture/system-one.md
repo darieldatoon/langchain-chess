@@ -1,11 +1,11 @@
 ---
 type: architecture component
-title: System 1 (SystemOneMiddleware)
+title: System 1 ranking
 description: How SystemOneMiddleware ranks the allowed moves with a System 1 classifier (Jev over TypeSafe, or an OpenAI Decisions model, via GatewayRanker), gates on margin or confidence to either play the top move or suggest a shortlist, runs a seeded tournament when a capped classifier gets more options than one request holds, behaves when ranking fails with and without an LLM, publishes its decision live, and is wired per opponent policy by the shared build_agent in libs/systemone.
 tags: [systemone, middleware, ranker, tournament, jev, openai-decisions, gate, typesafe, build_agent, settings]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-b9886f4aee6bc16bdaea61ff
     resource: repo://apps/server/langchain_chess_server/app.py
@@ -19,6 +19,8 @@ sources:
     resource: repo://apps/server/langchain_chess_server/settings.py
   - id: openwiki-source-38435c7b4bb18f89613f47ba
     resource: repo://libs/chess/langchain_chess/models.py
+  - id: openwiki-source-6c9b823f6aaa5fb3802d7fae
+    resource: repo://libs/chess/langchain_chess/pricing.py
   - id: openwiki-source-abe54986bd51a87223916132
     resource: repo://libs/cli/langchain_chess_cli/main.py
   - id: openwiki-source-595fa5f62bc6bdbfd212eed8
@@ -57,10 +59,10 @@ sources:
     resource: repo://libs/systemone/tests/test_tournament.py
   - id: openwiki-source-fd0e9360c0eb5b2cec5ea440
     resource: repo://packages/chess-ui/src/types.ts
-generated: { by: "openwiki/0.6.0", at: "2026-11-01T01:10:29.908Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
-# System 1 (SystemOneMiddleware)
+# System 1 ranking
 
 `libs/systemone` puts a fast "System 1" classifier in front of the chess LLM. Each turn,
 `SystemOneMiddleware` asks a ranker for a probability distribution over the moves that are
@@ -143,7 +145,10 @@ For an `openai/<model>` System 1, `DecisionsClassifier` translates this request 
 Decisions request (`Choice` to `od.Choice`, `Score` to levels, each `Noul` to a predicate whose
 yes and no meanings are folded into the instructions) and translates the answers back. A refusal
 has no TypeSafe counterpart and is dropped, so the ranker sees a missing answer and treats it as
-malformed.
+malformed. Usage is translated too: a Decisions response that reports no input token count is
+passed on as no usage at all (TypeSafe's usage has no "unknown" count), and a missing output
+count is read as 0. All calls go through LangChain's `OpenAIDecisions`, never the HTTP endpoint
+directly.
 
 The async path builds the request (including the move descriptions, which can take most of a
 second in a crowded position) in a worker thread via `asyncio.to_thread`, so it stays off the
@@ -288,8 +293,11 @@ as a stalled connection and retried.
   is kept.
 - **Cost.** Each request records a `Call` of kind `systemone` through `make_call`, whose model
   is the canonical `provider:model` derived from the gateway-style name (`typesafe:jev-latest`,
-  `openai:gpt-6-luna`). Jev and OpenAI Decisions report token usage and are priced. A classifier
-  that reports no usage gets `cost_usd=None`, so the turn's cost is incomplete (see
+  `openai:gpt-6-luna`); a bare name without a prefix falls back to provider `typesafe`. Jev is
+  priced from its token usage like any model. An OpenAI Decisions call (kind `systemone`, vendor
+  `openai`) is priced instead from a per-model input-token rate (`decisions_price`). A classifier
+  that reports no usage, or a Decisions model without a known rate, gets `cost_usd=None`, so the
+  turn's cost is incomplete (see
   [models, gateway and cost](../concepts/models-gateway-and-cost.md)).
 
 ## The tournament

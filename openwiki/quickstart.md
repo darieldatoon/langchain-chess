@@ -5,7 +5,7 @@ description: Entry point for coding agents changing langchain-chess. Covers what
 tags: [quickstart, overview, package-map, development, routing, settings, evals, deployment]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-6766b7a0c14857435d2077c9
     resource: repo://.github/workflows/deploy.yml
@@ -25,6 +25,8 @@ sources:
     resource: repo://apps/server/langchain_chess_server/graph.py
   - id: openwiki-source-e3b0d2af80ee0702b2be4a6b
     resource: repo://apps/server/langchain_chess_server/settings.py
+  - id: openwiki-source-f0e5aae24d84baef5731c3ea
+    resource: repo://apps/server/langchain_chess_server/studio.py
   - id: openwiki-source-f5485618fdea35eba238fd7b
     resource: repo://apps/server/pyproject.toml
   - id: openwiki-source-64a074f8a0917e42ea22836a
@@ -81,7 +83,7 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Quickstart: working in langchain-chess
@@ -126,7 +128,7 @@ flowchart TD
 | `libs/chess` (`langchain-chess`) | `langchain_chess` | `create_chess_agent`, `ChessState`, the middleware contract and write guard, `ChessCore`, `StallRetry`, `CoreSettings`, `model_kwargs` checks (`model_arguments.py`), `chat_model` (`chat_models.py`), the call recorder and pricing, grading math, test fakes |
 | `libs/systemone` (`langchain-chess-systemone`) | `langchain_chess_systemone` | `SystemOneMiddleware`, `NoSystemOne`, `GatewayRanker` (TypeSafe or OpenAI Decisions client), the tournament, the versioned `ChessContext` settings (`settings.py`), and `build_agent` (`agent.py`), which every surface uses |
 | `libs/cli` (`langchain-chess-cli`) | `lcchess` | The UCI engine, the Textual TUI, `lcchess grade` |
-| `apps/server` (private) | `langchain_chess_server` | The `chess` graph factory (`make_graph`), context resolution, `GameSetupMiddleware`, settings codegen, the auth handler, and a small FastAPI app whose only route is `GET /model-facts` (its lifespan closes the System 1 client pools) |
+| `apps/server` (private) | `langchain_chess_server` | The `chess` graph factory (`make_graph`), context resolution, `GameSetupMiddleware`, settings codegen, the auth handler (sign-in checks plus per-player game ownership), and a small FastAPI app whose only route is `GET /model-facts`. Its lifespan closes the System 1 client pools, and its `MarkStudioRequests` middleware marks Studio requests for the auth handlers |
 | `evals` (private, never published) | `lcchess-evals` | The Lichess + Stockfish positions dataset and System 1 experiments. `evals/reports` holds the static reports |
 | `apps/web` | — | React UI, hosted as a static site on GitHub Pages, that signs in (`src/auth/`) and then talks to the `chess` graph over the Agent Server API. Also ships the LangSmith `render.html` output renderer |
 | `apps/review` | — | LangSmith custom app that replays graded games |
@@ -166,7 +168,8 @@ Both paths use `fixed_topology=True`, so every build has the same nodes and stat
 - **One run plays at most one turn, and one thread is one game.** Input is either a chat message (`go` or one move) or a `position` that extends the thread's game. A position that doesn't extend the game is rejected. A run with no new command retries a pending turn or does nothing. → [Turn lifecycle](architecture/turn-lifecycle.md), [State record](concepts/state-record.md)
 - **Clients read only `start_fen`, `moves`, `plies`, `turns`, `outcome` and `error`, plus the server's `setup`.** `messages` is the model's working context and may be summarized. The thread-state API also returns private channels. → [State record](concepts/state-record.md)
 - **Keep the graph's topology fixed on the server.** Any new server-side middleware must also go into `shape()` or get a no-op placeholder like `NoSystemOne`. Otherwise reads made with the runless graph won't match the running graph. → [Agent Server graph and HTTP surface](integrations/agent-server.md)
-- **Name custom routes clear of the Agent Server API.** Routes in the custom FastAPI app shadow the Agent Server's own (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, …). → [Agent Server graph and HTTP surface](integrations/agent-server.md)
+- **Name custom routes clear of the Agent Server API.** Routes in the custom FastAPI app shadow the Agent Server's own (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, …), and the app's middleware wraps the Agent Server's routes too. → [Agent Server graph and HTTP surface](integrations/agent-server.md)
+- **A game belongs to the player who started it.** The auth handler accepts only "Sign in with LangSmith" tokens issued to this deployment's OAuth app for members of its organization. API keys never reach it: `allow_langsmith_api_keys` sends them to LangSmith's own key check. When a player creates or updates a thread, or starts a run on one, the handler stamps the thread's `metadata.owner` with that player's LangSmith user id. Thread reads are then filtered to the player's own threads, so another player's game answers 404, just like a thread that doesn't exist. Players may only read and search assistants. Every other action (writing assistants, crons, the store) is for Studio only. A request counts as Studio's when it carries the `x-auth-scheme: langsmith` header. That header is a convenience, not a security boundary: any workspace member can send it. Under `langgraph dev`, a request with no credential sees everything. → [Sign in with LangSmith](integrations/langsmith-sign-in.md)
 - **Settings are versioned.** `ChessContext` (System 1 settings over `CoreSettings`) is one schema shared by the server, the CLI, the web apps and the evals. It is currently at version 3, the version that retired SemIf and made Jev the default System 1. Any schema change must bump `VERSION`, add a frozen `DEFAULTS` entry and a `MIGRATIONS` step, and be followed by `mise run generate:settings` so the TypeScript in `packages/chess-ui` stays current. A test fails if the committed generated files are stale. → [Settings and model arguments](concepts/settings-and-model-arguments.md)
 - **The middleware contract:**
   - `allowed_moves` can only narrow.
@@ -259,7 +262,7 @@ The agent and the web UI ship separately, each from its own workflow on pushes t
 | Change the prompt, the listed moves (`move_list`), or memory and summarize eligibility | [Prompt and memory](concepts/prompt-and-memory.md) |
 | Add or read a field in `plies`/`turns`/`setup`, or change input and thread semantics | [The state record](concepts/state-record.md) |
 | Change `make_graph`, `shape()`, context resolution, `GameSetupMiddleware`, the client pools, the `/model-facts` route or add a custom route | [Agent Server graph and HTTP surface](integrations/agent-server.md) |
-| Change sign-in: OAuth PKCE, the API-key fallback, or the server's auth policy | [Sign in with LangSmith](integrations/langsmith-sign-in.md) |
+| Change sign-in: OAuth PKCE, the API-key fallback, the server's auth policy, game ownership or Studio-only actions | [Sign in with LangSmith](integrations/langsmith-sign-in.md) |
 | Change the terminal UI or the shared CLI options | [Terminal UI (lcchess play)](integrations/terminal-ui.md) |
 | Change the UCI adapter: time management, fallback moves, `bestmove 0000` | [UCI engine adapter](integrations/uci-engine.md) |
 | Build or upload the positions dataset, run a System 1 experiment or the baseline grid, read the metrics, or write a report | [System 1 evals](workflows/system-one-evals.md) |
