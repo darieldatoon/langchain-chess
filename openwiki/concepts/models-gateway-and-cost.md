@@ -1,6 +1,6 @@
 ---
 type: "Reference"
-title: "Model specs, the LLM Gateway and cost"
+title: "Model specs, LLM Gateway and cost"
 description: "How chess agents name models (init_chat_model specs and the langsmith: gateway provider), the default models, which models take a reasoning effort (the probed efforts.json snapshot), how model_kwargs resolve into the shared chat_model builder's output budget and input-limit profile, how CallRecorder captures and locally prices every provider response (genai-prices plus the OpenAI Decisions rate), why stalled calls record nothing, and when a turn's cost is incomplete."
 tags: [models, llm-gateway, langsmith, pricing, cost, callbacks, genai-prices, model-kwargs, reasoning-effort]
 sources:
@@ -78,10 +78,10 @@ sources:
     resource: repo://libs/systemone/langchain_chess_systemone/settings.py
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 ---
 
 # Model specs, the LLM Gateway and cost
@@ -266,8 +266,11 @@ is a fraction of) depends on the route:
 
 Examples pinned by tests: gateway Opus 5.5 gets `1,000,000 − 64,000`; GLM-5.3-Flash via Baseten
 (no Baseten integration installed) gets `1,048,000 − 64,000`; `openai/gpt-4` (8,192 window) gets
-`max_tokens=4096` and `8192 − 4096`; `gpt-4-turbo` and `gpt-4o` are held to their 4,096 and 16,384
-output limits, over the gateway or natively.
+`max_tokens=4096` and `8192 − 4096`; `gpt-4.1` and `gpt-4o` are held to their 32,768 and 16,384
+output limits, over the gateway or natively (over the gateway, `gpt-4o` gets
+`128,000 − 16,384` and `gpt-4.1` `1,000,000 − 32,768`; natively, `openai:gpt-4o` keeps its
+native profile with `max_input_tokens` lowered to `128,000 − 16,384`). A native output limit
+above the cap (`openai:gpt-5.6-sol`) keeps `MAX_TOKENS`.
 
 The shared `build_agent` and the surfaces turn this into user-facing behaviors:
 
@@ -415,7 +418,7 @@ are `llm`, `summary` and `systemone`.
 
 No gateway route returns a cost. The gateway prices calls asynchronously for its own spend caps.
 So `pricing.py` prices each call from LangChain `usage_metadata`, using `genai-prices` pinned at
-`0.1.9` in `libs/chess/pyproject.toml`. Its bundled snapshot is used as-is. **Never call
+`0.3.0` (`genai-prices==0.3.0`) in `libs/chess/pyproject.toml`. Its bundled snapshot is used as-is. **Never call
 `update_prices`.** Prices (and the context windows derived from the same snapshot) change only
 when the pin is bumped, and each priced call records the version in `priced_with`
 (`"genai-prices <version>"`, the module constant `PRICED_WITH`). Unpriced calls have

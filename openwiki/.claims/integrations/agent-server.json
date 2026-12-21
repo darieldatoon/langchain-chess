@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b137a16a8fd08d8fa755572e193c55f67534b8b32f6fcf54e5cf6cf21ce65ef3",
+  "pageVersion": "sha256:88ec308a507f87e6f91b411f6e5410f9b0d4daa1fcc7df78c521fa4e06757af3",
   "claims": [
     {
       "id": "claim_495217e2e42746a0869773e28b35d924",
@@ -235,7 +235,7 @@
       "statement": "model_limit builds default_model(ChessContext(model=model)) through the shared chat_model factory and returns its input limit, or None when the model has no known limit or cannot be built; GET /model-facts (which requires a `model` query parameter, else 422) returns it as max_input_tokens together with takes_effort, and the web client's fetchModelFacts calls `${apiUrl}/model-facts` with the session's headers and maps the answer to known or failed (request or body error) so the new-game dialog can decide whether to offer memory and a reasoning effort.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L37-L41",
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L40-L44",
           "version": "repo-lines-v1:sha256:873a668da2fe47eb09bf45e825e2dbbcd8e0b8d70ee107083cf73f48a72b95a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA1NTIyZDdkODQ3OTJlMDg0NmQ1ZjExYTY0NWNmZTBmYzJhMmU5NDJlZWE2NWQwODRhODFmODAxOGE4OThiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1M2NiYWYwYjQ5NGYxM2U2OGQ1MzU4MThjNzFlNzFmMTY1MGVjOGMzZTBkYTc1OWRkOGM2NmYwODQzNjJkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM0NjdjNjdkMGE1ZGYyMmFkN2I1MmFhMmUwMDhkM2NjZjc3NmFiZTRmZjRiNjA2YjYxMjRmN2QwODI2OWRkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRmYjI5YzQwMjU2Mzc5NzA0NjhiZmJlMTA4MmNmNjZkZWYzMzhkNGU0NWYzNTNmYWJiYjlmZWI3ZDhjZjBjYyJ9"
         },
         {
@@ -297,8 +297,8 @@
       "statement": "ClientPool creates its client pair lazily under a lock so concurrent first uses make one pair, and aclose closes the pair so the next get makes a fresh one; the FastAPI app's lifespan (merged by the Agent Server with its own) closes both POOL and DECISIONS_POOL on shutdown.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L18-L25",
-          "version": "repo-lines-v1:sha256:3ffa90d0561de7a3dd5ee9ecf2ec533818015b4156a014dac8a00204b22e5036:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODdjZmYzZjE3ODQyZGVjNmU3ZTkxYzNlM2I4ZmNlMGE4MjJmYzMxMTI3MzgxYjAwZjQ0YTlmMTMzMzMwM2EyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U0Y2M2MWI0OGM2ODNiMDY4N2M0ZmUwZjlkZWY0ZGRlZjk3YzlmMDQ1ZjMyZmRhNzY3ZmQ4MzQ5Y2E2NWRiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZiZDAwOTMxNGJjMjcwODQxNjczNGEwMmFlNWZmMzlhMWU0OGEwNTBiZTkxZjQzYjJmYWE5MjAwMmM2MmJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY3YTg2MDE0ZjAzNmZmZGFkOGE0OTIyNmI5ZjRkNzE1YWU4MjI1ZWNjMWJjMmNiYTU0MWQ4MDFjOWUyZGJhZCJ9"
+          "resource": "repo://apps/server/langchain_chess_server/app.py",
+          "version": "repo-file-v1:sha256:555774a263c63cc27f0dfa46d9927ab29908b9751b72c2e763a2cc79dfe064bb"
         },
         {
           "resource": "repo://apps/server/langchain_chess_server/clients.py#L26-L54",
@@ -379,12 +379,12 @@
       "statement": "The graph's context_schema is ChessContextInput, a lenient TypedDict with every key optional and nullable, so LangGraph builds context without validating and assistants saved by older versions still run; resolve performs validation.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/graph.py#L105-L119",
-          "version": "repo-lines-v1:sha256:d4b719621b685a6ee14ef8b91dbe3c8d32949b82be067a878549c1141a3ab387:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWE5MzAzNmNhM2MyMzY3ZmEyZmFhYjVjNGYzOTA3MjAwMzU3ZjY5NzUzNzMyMDc0YmRkNDE4NjQ4N2Y0ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNWQyZmQ2M2U5MWEwMTdlODFlY2UzMmNlMjE0YTA5Zjk5YmIxYmViZDdlM2MxZmMyYmEyYjNlYzFmN2ZkODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyM2Q1NzVkZWVlMmNjMDZiYzc1YWVkZjNkZTZjNDNiNDM3N2VmM2FhZTJjNDdhYzdiOWZkMWUyYTIwMWIzNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0NWEyMmQ2YWM3ZWJjZjEyZGNkZWRjNWE1OThiYmE4MGNjZDg3YTIzZTdlZDY1NWU3NTk1ZWQyNWE5OTEyMjgifQ"
+          "resource": "repo://apps/server/langchain_chess_server/graph.py#L92-L119",
+          "version": "repo-lines-v1:sha256:ef7363c678147e93007fbe385907670e3a28510312243cef465d261f2e8d0abb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NjE3NGYxNDBiNWU5NGRmZTk0ZGI4YzU3ODAyN2E1OTE2ZGJhY2Q4Yjc1NGQ2OTdiODllYjUzMjNhYTRhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNWQyZmQ2M2U5MWEwMTdlODFlY2UzMmNlMjE0YTA5Zjk5YmIxYmViZDdlM2MxZmMyYmEyYjNlYzFmN2ZkODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNDg5MTBhOTMwN2E4YmFiMDA3YzU0NmY1YjIyODNmZmE2MTQyYjhiZDUyOTU0ZjhjMGQzMmYxOGMzMzI3OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0NWEyMmQ2YWM3ZWJjZjEyZGNkZWRjNWE1OThiYmE4MGNjZDg3YTIzZTdlZDY1NWU3NTk1ZWQyNWE5OTEyMjgifQ"
         },
         {
-          "resource": "repo://libs/systemone/langchain_chess_systemone/settings.py#L404-L418",
-          "version": "repo-lines-v1:sha256:39b72031d29566a0d4d54aa1582046d9af59258a9ff2d8259a0f9d87c10dc686:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NTYzZGYyNjZmODYwZWE5OGJmMGZmMDc3MTU2YTViNGM2NTVkOTQ0ZWY5ODY0YjVkNzlhZGU5Y2JiMDdjMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiYTA1YjgzNTE4NmU3ZTg4NzUyOTYwMzgwYTkyYTU1MDIwZTJlMWVmYjFkMjYzYzE1YTkyYTc2Y2QwNzRiZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5M2Y0NzhiNDM3Y2U4NWNmM2M4N2JiNDJiOGY1MDM5MzBjNTdmMmRlY2MzNjI0ZmUwZDA0NmE5NDIwZmM3MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://libs/systemone/langchain_chess_systemone/settings.py#L404-L420",
+          "version": "repo-lines-v1:sha256:fa96bee6eb18b2e1d779ee8a1e03e49a6d8a566897e4b28f8a76ad42ba270523:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NTYzZGYyNjZmODYwZWE5OGJmMGZmMDc3MTU2YTViNGM2NTVkOTQ0ZWY5ODY0YjVkNzlhZGU5Y2JiMDdjMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiYTA1YjgzNTE4NmU3ZTg4NzUyOTYwMzgwYTkyYTU1MDIwZTJlMWVmYjFkMjYzYzE1YTkyYTc2Y2QwNzRiZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5M2Y0NzhiNDM3Y2U4NWNmM2M4N2JiNDJiOGY1MDM5MzBjNTdmMmRlY2MzNjI0ZmUwZDA0NmE5NDIwZmM3MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -535,8 +535,8 @@
       "statement": "langgraph.json registers `apps/server/langchain_chess_server/auth.py:auth` as the custom auth handler with `allow_langsmith_api_keys: true`, so requests without an Authorization header are checked by LangSmith's API-key check and never reach the handler.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L7",
-          "version": "repo-lines-v1:sha256:1f8ca325e3c5df959f1539d92b881c234c118499f6a7b16ccb32537e061a11ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYwZjQ3YjljNGYwZmZjMDMzOTQ0MDhiYmJhNDNjZTQ1YTQwYjY0YTI5MzUzZGIzM2QwZGY5NDM5OTk5ZDcxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY0MDBmMGU1OGYwOTYxZDhmMjQxMjQ2ODE1ZTYwMjc1OGJkYzhiYzNlMWE0YWRlZGQ3MGQyNzY4NDYyNTFhOCJ9"
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L13",
+          "version": "repo-lines-v1:sha256:3acb47a8210a12c6b72651d826c9b58388a15cb9881d99fca9fa73e3fbd687f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjExYmQ5NzBlZDg4NmNmN2Y5YzQ4MmZmZjUxNzk0OGM4NmQ3MjkyNTQ3MjkyY2YyNDc1OGNhNjgzMWMyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViZWNmZDQyNWNmYTQ3ZGNiMmMzNzU2Mjg0MTc1OTE4NWVkODZkNDA5ZDc1NGQwOGI3MjM5YWI1NDNiMDFlYzMifQ"
         },
         {
           "resource": "repo://langgraph.json#L20-L23",
@@ -549,7 +549,7 @@
       "statement": "The auth handler verifies a Bearer JWT against LangSmith's JWKS (EdDSA, LangSmith issuer and audience) and admits it only when its client_id equals OAUTH_CLIENT_ID and its organization_id equals ALLOWED_ORGANIZATION_ID, returning the token's sub as identity; missing or invalid tokens get 401, policy mismatches get 403, and an unset client or organization refuses every token.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L27-L99",
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L36-L108",
           "version": "repo-lines-v1:sha256:4fc153f5a05dd8a549630ac020322a17362665b49ca962580f8b76be4b602bce:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjQ5NzUzMzdjM2NjZjkwZGI3ZmU1NTJmN2RmYzU0MjkxMGE0MGIwMGE4NGIxNjVjMTJkYTM3NjdjM2EzNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0N2NkY2M0MDYzNWE5NjZlYmNhOTRkZTcxMzYyZGI0ZTM0YzhmMGNkMjEwOGZlMWExN2Y4NjU1Y2IyOGM3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -566,15 +566,19 @@
     },
     {
       "id": "claim_d6d7f7e42c5b4417bc8a942ea371a8ab",
-      "statement": "create_app() takes no arguments and builds a FastAPI app titled `langchain-chess` with docs, redoc and OpenAPI routes disabled and the pool-closing lifespan attached; its only route is GET /model-facts, and the server serves no web UI (GitHub Pages hosts it).",
+      "statement": "create_app() takes no arguments and builds a FastAPI app titled `langchain-chess` with docs, redoc and OpenAPI routes disabled, the pool-closing lifespan attached and MarkStudioRequests added as middleware; its only route is GET /model-facts, and the server serves no web UI (GitHub Pages hosts it).",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L1-L46",
-          "version": "repo-lines-v1:sha256:38b6de33f23b4319ddedd90224aaed2e6886f4dfcb217b97d3e837432194535f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YjAyMTMwOWNhMTIwNzczMDliYjc5YzE0MzE0ZWQ2MGJlNWQ1ZThiM2QzMDk5MzBkOWUzZGUyZTNmYTZlNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNzUyOGIwMjRjMzQ2YmIwZGJjMmVkZjQ2YjMyZGI1M2I0NzEwMDQwMDg4ZmQyOTRhNWM3NjEzNjkwNzU0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/server/langchain_chess_server/app.py",
+          "version": "repo-file-v1:sha256:555774a263c63cc27f0dfa46d9927ab29908b9751b72c2e763a2cc79dfe064bb"
         },
         {
           "resource": "repo://apps/server/tests/test_app.py#L25-L26",
           "version": "repo-lines-v1:sha256:e9bb585c0ec8ffa8c72f9cd2cab77c7c0ad1209d97b51660dced99d90869ffd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk1NGQ2YzY5Njk4OTFkNzVmNWNkZDQ3ZThiOTBhODliYWYwMzEzOGZiMGI1NjUzZWNlYmJhOWM0YWU5Y2MzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU4NDViMzYyZjZhNjllNWVmMTU1YjZjMzI2OGJmMjE2MTY2ZDc3ZGM4ZTUwZWJmYjIzNmYwMjU1NGNkYmQwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2FjMzk2NDY2ZjlhZGUxYzAxYzgyNjhmMmI5OTEyNzM3NDEzMDRlMDUwNDcwNDEyOTcxOWNhZDNhZjVmZWZjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTEzZTI1ODQ1OTE4MmNlYzdlMzRlNmIwZTI3NWVmYWEzOTQyYmI0Y2JiMTdhMDcyMDBjMDQ2NWJiMGM5MWI0NSJ9"
+        },
+        {
+          "resource": "repo://apps/server/tests/test_studio.py#L40-L41",
+          "version": "repo-lines-v1:sha256:89856aee7b88ba350377b93abb89a6ac922dd024140bb5116fdad4f62eedb659:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNmMTJiNzY5OWQxZjQ0ZGNiZGI5NDQ0NGQxMmVmYjBmYTYyMjc2NmRiMGJmOGUwZjY3Y2IzMjBlMjhmZDEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBhYmVkYWU4ZjE2MjQyYmI5MzNkYmRiNzk3MTRkNjcxYmU0MzRiZDQ1YjhjNDMxOTQ1YTY5ODE5OTUwZWI3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U3YTI0ZmI1ODgwNTI2NDU4MThiMzRjOWVlNjk3OWVlNjJmYTQzYzYzZTNmM2EyYWZjZjUzNThhOTViM2FmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -583,8 +587,12 @@
       "statement": "Custom routes in the server's FastAPI app shadow the Agent Server's own routes, so new routes must be named clear of its API paths such as /threads, /runs, /assistants, /store, /ui and /ok.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L1-L5",
-          "version": "repo-lines-v1:sha256:3770435c35633f1d8a4d3172586356e9df811504c1dcecd4d098e71e64c6f8ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiMDIxMzA5Y2ExMjA3NzMwOWJiNzljMTQzMTRlZDYwYmU1ZDVlOGIzZDMwOTkzMGQ5ZTNkZTJlM2ZhNmU2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJhMjAyOWRkNGQ1Y2I4N2U3MzExZjJjZTQxMmEzNjJjNTc4ZDdlMWE4OWM1MDRiN2I1NjJjMDdkNzg0Zjk1YyJ9"
+          "resource": "repo://apps/server/README.md#L14-L22",
+          "version": "repo-lines-v1:sha256:0cc1d948b0d0e12d97399a782602fb7596557fc63c4325ad1e55153cf9d5e97a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWVkNTZhNDMyMGZiNDVjY2JiNWM2NzM5ZDY3Y2JmODRmYjNjYWMzNTMxMjg2YWQ4ODlmZTRmYTAxMWY2Y2Q2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQ0ZDc2ZDE5MjU5MDE5MjAxZDRkNWJhYmJjYWY3NDVhNmEzNWU3ZjI3MDk4NTZlMDUzNjVmNWY5ZGE4MWRjZCJ9"
+        },
+        {
+          "resource": "repo://apps/server/langchain_chess_server/app.py",
+          "version": "repo-file-v1:sha256:555774a263c63cc27f0dfa46d9927ab29908b9751b72c2e763a2cc79dfe064bb"
         }
       ]
     },
@@ -601,10 +609,108 @@
           "version": "repo-lines-v1:sha256:ccda305026b77770d2a286325a1846f4e5cf4ff91bb5376b86914dd71471d7af:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGIzYjU1ZTA3YzdhNjY1YzEyODEzMWZjZDkwZjM2OGJjMTJhODZkZjlmNjhhZjA2ZGFmOThkYmFmYmRhNjQyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJmMzJiMjRlZTMzMjY4ZTA2MzUxOTNiYTM2ZmJiZDI0OWE1NTVhMTVjMmE3YzI4Zjk5NmVhMGM0OWZmYWIwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EyNTUwZjIxMzY2NGU5ZTYwNDViZGNhMTc0OTFjYzI5MTRlNjNmYTdkNGIyNzBlYzgyODQwMjM3MmY4YTMwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg4N2M3OGM5ZWVjZmMxMzdlOTUxYTIwMjY4NzJjMjU2Zjg3YjU1YmMwZTM0YTk3ZGZiN2VlYWQzYjY0NGQ1MyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_95c577a7c3b0438b99b72abbd2332445",
+      "statement": "MarkStudioRequests is a plain ASGI middleware that, for each http or websocket request, sets the STUDIO_REQUEST contextvar to whether the request carries the header `x-auth-scheme: langsmith` and resets it afterwards, keeping the mark set while a streamed response is produced.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/studio.py#L11-L35",
+          "version": "repo-lines-v1:sha256:343ab3c0365d9ad299dd96f0c5438cc033c42ec4f5b32de379340732fbe083a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMmE3NWYwNjQwZjVhNWNkNTI5MDgzY2VlNjIxNjM5ODRjYzFhNTEzMTBmNWI1ODMxMDc1OTdkNjJhMTgxY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MDZiNmNiMDdjYjFjNzBiN2M3OWEyZDI3MzE0YTdiOWU4NWUwZTU5NDQ4YmVjYzc1NjcxOGVhZTU5YWMwM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NjYwM2FlNTBlNzA5YjUwZjQzNDE5YTAzMzliZWI3Zjc1OTMyOWEwOGIzZTEzODMzOGYxMWE0YTQ3ZTUwM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://apps/server/tests/test_studio.py#L29-L37",
+          "version": "repo-lines-v1:sha256:35d36cc27cc71b18890abae0973aa1c9f8de1841e861e6309e303ac03716e7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFhY2YyYmYyOTEwNTdmNzIwZmQxMWZjNzE4YTY1Yjg5YmZmNTlmNWMwNGI0ZjIxOWE0ODhjZjdmYTk2ODZlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM3YmI2NzJjMDk5MTk4YzAyNGY4NjZiNjQ0Y2U3ZDU4YzU1YTM5MjllMDY4OTZlZWM5YjU3ODViYWFiODUwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA3OTliODgwZDJmMGUyOGNhYzRmOTZlODk0YjExZjA0ZjY4MWY2N2RiOTVkNTAwYmQ3NDVjYmQ0MGYzNzQ4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM2MDg1ZWU3ZDM1ZTI5MzZhYjkxM2Y3MTcyMTBiNGY2N2JkNzlkNTJjY2JmZDk4OTJmODA3N2MxNzk4MGFlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_57a6a1aec75746c2959dc4827c95544b",
+      "statement": "The Studio mark is not a security boundary: any workspace member can open Studio or send the x-auth-scheme header with their key and so see every game.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/README.md#L105-L115",
+          "version": "repo-lines-v1:sha256:13c24e6b7046a0ff57d10fbbf573ebdc9e11df95f74fc40c04d1f6770f8c397c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMTViYjcwMmJhNzljMmZlMGZlZDVhYWI1ZTY0ZGM5YjJjYjllYjQ4MDQwYjk0ZGY5MTUxYzYwOTg0MGFmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNTljZmZkYTEzMGQ2ZmM5YmUxOWE3NGE2MDFiZWM0Mzc3MWJhN2Y5NjI5MDNhMGIxNDc2YmQ0YTU2NTk0MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MjRkMjZjM2RhMWZmYTA2ZGZiODU3MmNjYzlhYTk0ZDk4YWQ0NWU5OWJkM2FjZTRjNjVmOWFmMzViMTgzMTMifQ"
+        },
+        {
+          "resource": "repo://apps/server/langchain_chess_server/studio.py#L14-L16",
+          "version": "repo-lines-v1:sha256:baf139114e74c9d355d7552124bc8429bd1c24dfa3a308867b6f0263e391c644:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgyNTUwYWE5MWQxMjZkMDc0YTg5Zjc5MGQwNWE0OGFlZTc2Y2Q2NDk3MzVkNGVkMTlhMGEyODdlYjM4MzgyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgwZGI3ODM3OWUwMjczNmViYzY0MmE1YTU2OWZmOTM2NmFhNzk5Nzg4ZDE1M2E2MTA2MGVjN2Y5NDg2ZmFiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjExNWY3MTAwNjVkYTE1NjIwYzI4MmZmYjdhOTViYTBkYjA4NjkyMmU2Y2YxNDZjMzhjNDBjMDQ1ZDZiY2M1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIzZmExNzI2YTVjNzhkNDBjZTExNDhjOWE0ZjQ2Y2VhM2QwYTdmNDBmMTEyYzVlN2YxZmZmODYzOTYzY2FhYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6e2912c833749c698ce840c8c152503",
+      "statement": "Because the custom FastAPI app's middleware wraps the Agent Server's own routes, MarkStudioRequests marks graph API requests too, not only /model-facts.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/app.py",
+          "version": "repo-file-v1:sha256:555774a263c63cc27f0dfa46d9927ab29908b9751b72c2e763a2cc79dfe064bb"
+        },
+        {
+          "resource": "repo://apps/server/tests/test_studio.py#L40-L41",
+          "version": "repo-lines-v1:sha256:89856aee7b88ba350377b93abb89a6ac922dd024140bb5116fdad4f62eedb659:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNmMTJiNzY5OWQxZjQ0ZGNiZGI5NDQ0NGQxMmVmYjBmYTYyMjc2NmRiMGJmOGUwZjY3Y2IzMjBlMjhmZDEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBhYmVkYWU4ZjE2MjQyYmI5MzNkYmRiNzk3MTRkNjcxYmU0MzRiZDQ1YjhjNDMxOTQ1YTY5ODE5OTUwZWI3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U3YTI0ZmI1ODgwNTI2NDU4MThiMzRjOWVlNjk3OWVlNjJmYTQzYzYzZTNmM2EyYWZjZjUzNThhOTViM2FmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7a995d34900467a9d8b8723f9a3c3a9",
+      "statement": "STUDIO_REQUEST lives in studio.py, imported by package name, because the Agent Server loads auth.py by file path as a second module copy; both copies and app.py share the same contextvar.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/studio.py#L1-L5",
+          "version": "repo-lines-v1:sha256:08a45d2dfdb118a43b1e7e71486601b3d91243d0368cc2b073383b28d38fb27d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZmZjExYjY5NWU0ZTgwNjc3ZTA5ZWEzOGQ1MjgwMDY4ODFjZmZiYWVmYTMzZDAyNzM3NTNkYzk0ZWUzODA3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMyYjUxYjRjMGRjNTYwZmRiMzc0MTJmODhiNDg0MGQ4ZDFmZjdjZTExYzgwNTIxYjdlM2YwODUwZDM3YjVkNSJ9"
+        },
+        {
+          "resource": "repo://apps/server/tests/test_auth.py#L304-L313",
+          "version": "repo-lines-v1:sha256:7e31294e347e96e4abc67b9e027a38d3931dd2b8fe1a5b7c076071e6a50b0ac0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZWY2YWZhNDBhZTM5ZjFjZjVjNTNhMWM1NjJiNDVjY2VjOGZmOWJmOWM3Njg5MDk0MDg4NTkxM2JiZDkxMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGI5MWM1ODhjN2Y3MTNiNTU2NDgxZTRmZmE1Y2E5NmQxMTYyYmY4NzQ5NmExYWQ1OWE2ZGFjNjEzZjJhMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81ef26e6272f4fca9b586175af54233e",
+      "statement": "A thread belongs to the player who started it: for thread create, create_run and update the threads handler writes the caller's user id into metadata.owner in place (overriding any requested owner), and for every thread action it returns an owner filter so other players' threads read as 404.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L111-L181",
+          "version": "repo-lines-v1:sha256:5b2c341b3b760c0b218e698cef1d2a0dc6aa351ea9d5306dcf6b2e103fccab67:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YTU3MmQyNGMwN2EyYTQwYjEzYzE0MTIyOGFkZWE4ODQ2M2Q1ZGM4ZWZhMmE2ODUyYjI0NjNlNDJmNjM3ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMmM3ZGY1YmMyMjNhMDllNDRlZGMyNDJmNWI2NjkxOTg2OWFhN2NjMjIxMmZkZTJkYjNhMjgyYjNlMmY4MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZmU1YjQ3OGI4NzJkYTEyMDg5MzQ2YjZhY2FhN2E0NDcxNWU3NmQ2NDk4MjNiNGVhN2JiNzExZWFmZDcwNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://apps/server/tests/test_auth.py#L221-L243",
+          "version": "repo-lines-v1:sha256:4a24d15ad3baf571834aa8692bcdbb658da1022dbf8e2ae9e5602974d1a0d1f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYjAzYjFkMTg0NDhmZGY4MjQ4MzE1OTEyMjk0MDBiMDhhMjJhOTYyMDgzMDQwNGRhMWQ2NzNjZGZiNWY5OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliN2FmZWMzYWE0ZmJiYzllMzMzNjg3NGYzMzQ2NjEzYmNkMjZmN2E5ZGFlZWVjZDBkNWJjNzdkN2M0MzZiZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4YjMxZmYxZTVhYzRlYmY3NWU2ZjNlYmJkODdhN2ZlMTU0OGEwOTYwYjZlYWE3MjQyYzEwMWJhN2ZkZWFlNjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1fc710dacf64916aa11d5e0028378aa",
+      "statement": "player() limits signed-in tokens to their identity (sub) and API-key StudioUsers to their ls_user_id, refuses keys without a user with 403, and returns None (see every game) for Studio-marked key requests or when LANGGRAPH_AUTH_TYPE is not `langsmith` (langgraph dev).",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L119-L145",
+          "version": "repo-lines-v1:sha256:a87b833ee50fb04e0e3f264c63c7fb0769a0c709e2b8c5f2fcd53ec1a3c40b0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OTc2NWEyYTNiZDgwM2U0Y2U4MDI3NmZiOGIwNmIxYzU3NGNjNDNiNzcyZGM1Y2UyZjA5MjE5MDJmNTg4NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MzA1NzkwOWY4ZDVlYjA5ZmQ4NzIwNjRmYzIyMTAyZDZjYjIzYmU3MDk0MTI1YjZmOTllZmNkMTlmYTBlYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YTk4ZTk1OTYyOTFjM2M3MjAxZThjN2RhOTg4MGE5ZGUzNmU2Yzk0NzY3ZjA3ZmM3ODM2ZTBmYWEwMTQ2Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNmJiOTA0Yzk0MDVkN2I3ZGMyMTUyODViZjQxZTBlZTcwYTM0MWFkMzM4ZmI5MDIwNzcxYzllYWI0ZGQwZDcifQ"
+        },
+        {
+          "resource": "repo://apps/server/tests/test_auth.py#L182-L219",
+          "version": "repo-lines-v1:sha256:036af33489e28b6fcc3b9789671a9cb6cf93745febd9126d9e81637fd035a2c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2YmRlNGIwNmYwYzY4NWNiZTVmYTNjZDU2MmRlMDQyMGNkOTQ2MmRlY2U0YTliODlkNjRmZjVkNWM1Yjc4ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmNjhiMzY1M2NjZTZiMjdkNjBkMjZlOGRmN2M2YmZmOGEwMmYxOWVkYTNlMmU0MWI2YzM1MjI0ZDgzOThhYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5219f665db5e4d059544987241f45914",
+      "statement": "Players may read and search assistants, while the global studio_only handler refuses everything without its own handler (writing assistants, crons, the store) with 403 for any limited player, since the Agent Server would otherwise allow unhandled paths.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L148-L162",
+          "version": "repo-lines-v1:sha256:a910bc4de5a2080ba4f567dfac147410d4e5b4147c75455364af74736651f87b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOWVhYzhhY2QzNjA1ZWQ4OTFjMjZhY2IyZGQ5MDIwNDM5ZmUwZTYxZjcxYmUxZTUyZWY0MTk2ODBiNWE4OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0YTRiMzcyYjY5MTkxYzZkNzJlNTRjNDg3NjA3ZmE4ZTk0MmQzMTU4MWI3NWQ4MDY3NmQ3YjI0OWE3NzNmNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NWVjMDhkNDk5ODlmNTI0NWZiM2VjZGVmMDg2ZGY1NjBjOTEzMDBmYWY2MzY3YjllMTlhNjI2OTczNmVlYTgifQ"
+        },
+        {
+          "resource": "repo://apps/server/tests/test_auth.py#L269-L301",
+          "version": "repo-lines-v1:sha256:19ff6c5b8eff29ad20da9f65986749c05fc860e4c55711f61738dbee1b1ea0e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMzNiOWEzMjE4MGJhNGIwNjVkNGNlMDljMjk4ZjIyMzEzOTY3MWY4MmUxYzZhOGRkYzY3YjQ2NDIzYjc2N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZmYyNzVkNWJiNThlN2QyYjEyMDc1NzQ5MDViYjk1NmQzMDk4YjA3NjQzYzBlZTNhZTAzMDFlODM5MzM3ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzYjA3ZGFiOWQzNjQ5M2MxNzU5Y2YxMjU1NWUyMmQ0YzA2OTk4YTM5YzJkYjk0NTJiNTA1YTU0YzA4M2ZlMWMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T19:10:14.398Z"
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }

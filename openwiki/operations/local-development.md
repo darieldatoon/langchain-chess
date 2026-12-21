@@ -5,7 +5,7 @@ description: How the repo's single mise.toml supplies every tool and task (setup
 tags: [mise, toolchain, local-development, lefthook, sfw, environment, openwiki, tasks, troubleshooting, evals, codegen, oauth]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
     resource: repo://.env.example
@@ -55,7 +55,7 @@ sources:
     resource: repo://scripts/setup-worktree.sh
   - id: openwiki-source-d40d5b1418858a88965a8a23
     resource: repo://t3.json
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Local development
@@ -70,7 +70,7 @@ Related pages: [Quickstart](../quickstart.md), [Web frontends](../architecture/w
 mise trust && mise install && mise run setup
 ```
 
-- `mise install` fetches the pinned tools listed under `[tools]`: node 24, pnpm 12, uv 0.12, lefthook 2, Socket Firewall (`sfw`, from `SocketDev/sfw-free`), fastchess (used by `test:uci`), Stockfish (used by `lcchess grade`) and the `langsmith` CLI (used by `dev:review` and `langsmith apps push`). The README asks you to activate mise in your shell (`mise activate`), which puts these tools on your `PATH` inside the repo.
+- `mise install` fetches the pinned tools listed under `[tools]`: node 26, pnpm 12, uv 0.13, lefthook 2, Socket Firewall (`sfw`, from `SocketDev/sfw-free`), fastchess (used by `test:uci`), Stockfish (used by `lcchess grade`) and the `langsmith` CLI (used by `dev:review` and `langsmith apps push`). The README asks you to activate mise in your shell (`mise activate`), which puts these tools on your `PATH` inside the repo.
 - `mise run setup` runs `sfw uv sync --all-packages --all-groups`, then `sfw pnpm install --frozen-lockfile`, then `lefthook install`.
 
 **Git worktrees.** `scripts/setup-worktree.sh` prepares a new worktree in four steps:
@@ -106,7 +106,7 @@ The script finds the main checkout through `T3CODE_PROJECT_ROOT`. When you run i
 | `eval:systemone:baseline` | `lcchess-evals systemone baseline` (with `.env`) | The four baseline experiments in `evals/experiments/systemone-baseline.toml`: Jev in both description styles, Luna Decisions, and a Jev control capped at 16 options |
 | `generate:settings` | `python -m langchain_chess_server.codegen packages/chess-ui/src/generated` | Regenerates the settings JSON Schemas and TypeScript from `ChessContext` |
 | `probe:efforts` | `python -m langchain_chess.efforts` (with `.env`) | Asks each recorded model, and any model given after `--`, whether it takes a reasoning effort. Makes real calls |
-| `deploy` | `langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --deployment-type dev` | The UI ships separately to GitHub Pages. Prefer deploying from CI, because `langgraph deploy` sends `.env` as the deployment's secrets. See [Deployment](deployment.md) |
+| `deploy` | `langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --agent-server-type dev` | The UI ships separately to GitHub Pages. Prefer deploying from CI, because `langgraph deploy` sends `.env` as the deployment's secrets. See [Deployment](deployment.md) |
 | `agent:tag` | `bash scripts/agent-tags.sh` | Tags the positions dataset and the agent's tracing projects |
 | `wiki:init` / `wiki:update` / `wiki:view` | `scripts/openwiki.sh code --init/--update --print`, `openwiki visualize` | OpenWiki `0.9.0`, pinned per task |
 

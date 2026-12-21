@@ -1,11 +1,11 @@
 ---
 type: operations guide
-title: Deployment and the image build
+title: Deployment and image build
 description: How CI gates merges and how four workflows ship from main — deploy.yml (Agent Server image for the langchain-chess agent's production environment, no UI), pages.yml (web UI to GitHub Pages, skipped until VITE_API_URL is set), deploy-review.yml (review app) and deploy-grader.yml (grader sandbox snapshot) — with a tip SHA resolved inside a queued concurrency lock, on.push path filters, and a superseded check. Also how langgraph.json builds the image from the uv workspace, why dockerfile_lines lists member pyproject.toml files while workspace sources live only in the root pyproject.toml, and why evals changes never redeploy anything.
 tags: [deployment, ci, docker, langgraph, uv-workspace, github-actions, github-pages, oauth]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-715dace563ef484b6e8bd1e2
     resource: repo://.dockerignore
@@ -61,7 +61,7 @@ sources:
     resource: repo://scripts/grader-snapshot.py
   - id: openwiki-source-5d3885b801ad37ac84a9169b
     resource: repo://scripts/superseded.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Deployment and the image build
@@ -81,14 +81,14 @@ This page covers the image build inputs, the workflows, and how to check a build
 
 `langgraph.json` is the build spec that `langgraph build` and `langgraph deploy` read:
 
-- `python_version: "3.13"`, `image_distro: "wolfi"`.
+- `python_version: "3.14"`, `image_distro: "wolfi"`. (The workspace packages still declare `requires-python = ">=3.13"`, and ruff and ty target 3.13, so the image runs a newer interpreter than the code's floor.)
 - `source: { kind: "uv", root: ".", package: "langchain-chess-server" }`. The image is built from the uv workspace and its `uv.lock`, not from a requirements list. The package installed as the app is the `apps/server` distribution.
-- `graphs.chess` points at `./apps/server/langchain_chess_server/graph.py:make_graph`, `auth.path` at `./apps/server/langchain_chess_server/auth.py:auth` (with `allow_langsmith_api_keys: true`), and `http.app` at `./apps/server/langchain_chess_server/app.py:app`.
+- `graphs.chess` points at `./apps/server/langchain_chess_server/graph.py:make_graph`, `auth.path` at `./apps/server/langchain_chess_server/auth.py:auth` (with `allow_langsmith_api_keys: true`), and `http.app` at `./apps/server/langchain_chess_server/app.py:app`. With that flag, requests without an `Authorization` header go to LangSmith's own API-key check, while Bearer tokens reach `auth.py`, which verifies them against LangSmith's JWKS and admits only tokens issued to the configured OAuth client for a member of the allowed organization. The same module then limits each player to the threads whose `metadata.owner` names them (see [LangSmith sign-in](../integrations/langsmith-sign-in.md) and [Agent Server integration](../integrations/agent-server.md)).
 - `env: ".env"`. The agent deploy job writes this file (see below).
 
 ### Why `dockerfile_lines` copies member `pyproject.toml` files
 
-langgraph-cli copies only the root `pyproject.toml` into `/tmp/uv_export/project` before it runs `uv export`. (`apps/server/README.md` names langgraph-cli 0.4.31 as the version with this behaviour; the root dev group now pins `langgraph-cli[inmem]==0.4.40`, and the workaround is still in place.) The root is a *virtual* workspace with no package of its own. Its `[tool.uv.workspace] members` list is `libs/chess`, `libs/systemone`, `libs/cli`, `apps/server` and `evals`, so the export needs member manifests to resolve the workspace. `dockerfile_lines` fills the gap with one `ADD <member>/pyproject.toml /tmp/uv_export/project/<member>/pyproject.toml` line per member. `apps/server/README.md` records this workaround and says to keep the list in step with the workspace members.
+langgraph-cli copies only the root `pyproject.toml` into `/tmp/uv_export/project` before it runs `uv export`. (`apps/server/README.md` names langgraph-cli 0.5.2 as the version with this behaviour, which is also the version the root dev group pins as `langgraph-cli[inmem]==0.5.2`.) The root is a *virtual* workspace with no package of its own. Its `[tool.uv.workspace] members` list is `libs/chess`, `libs/systemone`, `libs/cli`, `apps/server` and `evals`, so the export needs member manifests to resolve the workspace. `dockerfile_lines` fills the gap with one `ADD <member>/pyproject.toml /tmp/uv_export/project/<member>/pyproject.toml` line per member. `apps/server/README.md` records this workaround and says to keep the list in step with the workspace members.
 
 **Current state:** `dockerfile_lines` has `ADD` lines for `libs/chess`, `libs/systemone`, `libs/cli` and `apps/server`, but **not** for `evals`, which was added to the workspace members later. The README's rule says the list should match the members. The repository does not show whether `uv export` tolerates the missing `evals` manifest. If you touch the workspace or `langgraph.json`, run a local smoke build (see below) to confirm the image still builds, and add `ADD evals/pyproject.toml …` if it does not. `libs/cli` is copied even though the server does not depend on it. This is also why the agent path filter watches `libs/cli/pyproject.toml` (only that file, not the rest of `libs/cli`).
 
@@ -111,7 +111,7 @@ It does not exclude `evals/` or `docker/`, so the evals sources (minus their tes
 
 ## The server app at deploy time
 
-`app.py` builds its FastAPI app through `create_app()` (title `langchain-chess`, with the docs, ReDoc and OpenAPI routes switched off). It registers a single route, `GET /model-facts?model=<spec>`, which returns `max_input_tokens` (from `model_limit`, or `null` for an unknown model) and `takes_effort` for that model; a request without `model` is a 422. The Pages-hosted UI calls it when the new-game dialog opens or the model changes. There is no static mount and no `/ui` route: GitHub Pages hosts the UI. The module docstring warns that custom routes shadow the Agent Server's own, so new ones must avoid its paths (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, …).
+`app.py` builds its FastAPI app through `create_app()` (title `langchain-chess`, with the docs, ReDoc and OpenAPI routes switched off). It registers a single route, `GET /model-facts?model=<spec>`, which returns `max_input_tokens` (from `model_limit`, or `null` for an unknown model) and `takes_effort` for that model; a request without `model` is a 422. The Pages-hosted UI calls it when the new-game dialog opens or the model changes. There is no static mount and no `/ui` route: GitHub Pages hosts the UI. The module docstring warns that custom routes shadow the Agent Server's own, so new ones must avoid its paths (`/threads`, `/runs`, `/assistants`, `/store`, `/ui`, `/ok`, …). The app also installs the `MarkStudioRequests` middleware, and the docstring notes that this app's middleware wraps the Agent Server's routes too; it is how `auth.py` tells Studio's requests (`x-auth-scheme: langsmith`) from players' clients.
 
 The app's lifespan closes both shared graph client pools (`POOL` and `DECISIONS_POOL`) on shutdown; the Agent Server merges this lifespan with its own. `apps/server/tests/test_app.py` covers the `/model-facts` route (a known model, a model that takes no effort, an unknown model, a missing parameter) and checks that shutdown closes the clients of the graph module as langgraph loads it by path.
 
@@ -121,7 +121,7 @@ The task builds and pushes the image only; it never builds the UI:
 
 ```toml
 [tasks.deploy]
-run = "uv run --all-packages langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --deployment-type dev"
+run = "uv run --all-packages langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --agent-server-type dev"
 ```
 
 `--no-remote` builds the image locally (on the CI runner, or on your machine, which needs Docker with buildx) from the `.dockerignore`d context and then pushes it to the `langchain-chess` agent's `production` environment. The task's comment says the UI ships separately to GitHub Pages, and to deploy from CI, because `langgraph deploy` sends `.env` as the deployment's secrets and a local `.env` names the local environment.
@@ -195,7 +195,7 @@ The two sign-in variables are handled the other way: `ServerSettings` treats a b
 
 The whole workflow is skipped until the repository variable `VITE_API_URL` (the agent deployment's API URL) is set: `tip` requires both `main` and a non-empty `VITE_API_URL`. Its concurrency group is `pages-${{ github.ref }}` with `queue: max`, like the others.
 
-The `build` job (15-minute timeout) sets up without Python (`python: false`), runs the superseded check against `pages.yml`, and then, unless superseded, runs `pnpm --dir apps/web exec vp build` with `BASE_PATH=/<repository name>/` (the site lives under that path), `VITE_API_URL`, and the sign-in build variables `VITE_OAUTH_CLIENT_ID`, `VITE_LANGSMITH_ORGANIZATION_ID` and `VITE_LANGSMITH_SSO_SLUG`. These three take their values from the repository variables `OAUTH_CLIENT_ID`, `LANGSMITH_ORGANIZATION_ID` and `LANGSMITH_SSO_SLUG`; unset, the UI offers API keys only. `apps/web/vite.config.ts` takes `base` from `BASE_PATH` (default `/`) and `build.outDir` from `OUT_DIR` (default `dist`, with `emptyOutDir: true`), and builds both `index.html` and the `render.html` LangSmith renderer. The job then uploads `apps/web/dist` with `actions/upload-pages-artifact`. A separate `deploy` job, skipped when `build` reported `superseded`, runs `actions/configure-pages` and `actions/deploy-pages` in the `github-pages` environment with `pages: write` and `id-token: write`.
+The `build` job (15-minute timeout) sets up without Python (`python: false`), runs the superseded check against `pages.yml`, and then, unless superseded, runs `pnpm --dir apps/web exec vp build` with `BASE_PATH=/<repository name>/` (the site lives under that path), `VITE_API_URL`, and the sign-in build variables `VITE_OAUTH_CLIENT_ID`, `VITE_LANGSMITH_ORGANIZATION_ID` and `VITE_LANGSMITH_SSO_SLUG`. These three take their values from the repository variables `OAUTH_CLIENT_ID`, `LANGSMITH_ORGANIZATION_ID` and `LANGSMITH_SSO_SLUG`. Without a client id the UI offers API keys only (`langsmithAppConfig` in `apps/web/src/auth/config.ts`), and a client id built without the organization id is reported as a configuration problem rather than silently offering sign-in. `apps/web/vite.config.ts` takes `base` from `BASE_PATH` (default `/`) and `build.outDir` from `OUT_DIR` (default `dist`, with `emptyOutDir: true`), and builds both `index.html` and the `render.html` LangSmith renderer. The job then uploads `apps/web/dist` with `actions/upload-pages-artifact`. A separate `deploy` job, skipped when `build` reported `superseded`, runs `actions/configure-pages` and `actions/deploy-pages` in the `github-pages` environment with `pages: write` and `id-token: write`.
 
 The UI's `apiUrl()` returns `VITE_API_URL` when it is non-empty and otherwise `http://localhost:2024` (`langgraph dev`), so the Pages site talks to the deployed agent. Changing `VITE_API_URL` touches no watched path, so republish by dispatching `pages.yml` by hand. The OAuth variables are read by both `pages.yml` and `deploy.yml`, so after changing them dispatch both workflows.
 
@@ -207,7 +207,7 @@ The UI's `apiUrl()` returns `VITE_API_URL` when it is non-empty and otherwise `h
 
 30-minute timeout. It sets up without web dependencies (`web: false`), runs the superseded check against `deploy-grader.yml`, and then, unless superseded, runs `uv run --all-packages python scripts/grader-snapshot.py` with the `LANGSMITH_API_KEY` secret and the optional `LANGSMITH_WORKSPACE_ID` repository variable. The same script backs `mise run review:snapshot` for manual builds.
 
-The script stages a build context holding `docker/grader.Dockerfile`, wheels of `langchain-chess`, `langchain-chess-systemone` and `langchain-chess-cli` (`uv build --package … --wheel`), and a `requirements.txt` from `uv export --package langchain-chess-cli --frozen --no-dev --no-emit-workspace`. It then asks the LangSmith `SandboxClient` to build the snapshot `langchain-chess-grader` from that Dockerfile, tagging it `latest` so the review app's bare name resolves to it. The build runs in a LangSmith sandbox, so the runner needs no Docker. The Dockerfile starts from `ubuntu:24.04`, installs Stockfish 19 from a pinned URL checked against a SHA-256, copies `uv` 0.12, and installs the locked requirements and then the wheels (`--no-deps`) into `/opt/lcchess`, with `STOCKFISH_PATH` set. This image does not use the uv workspace or `langgraph.json`, so `evals` plays no part in it.
+The script stages a build context holding `docker/grader.Dockerfile`, wheels of `langchain-chess`, `langchain-chess-systemone` and `langchain-chess-cli` (`uv build --package … --wheel`), and a `requirements.txt` from `uv export --package langchain-chess-cli --frozen --no-dev --no-emit-workspace`. It then asks the LangSmith `SandboxClient` to build the snapshot `langchain-chess-grader` from that Dockerfile, tagging it `latest` so the review app's bare name resolves to it. The build runs in a LangSmith sandbox, so the runner needs no Docker. The Dockerfile starts from `ubuntu:24.04`, installs Stockfish 19 from a pinned URL checked against a SHA-256, copies `uv` 0.13, creates a Python 3.14 virtualenv at `/opt/lcchess` (with the interpreter kept in `/opt/python` so the venv survives into the snapshot), and installs the locked requirements and then the wheels (`--no-deps`) into it, with `STOCKFISH_PATH` set. This image does not use the uv workspace or `langgraph.json`, so `evals` plays no part in it.
 
 ## `ci.yml`
 

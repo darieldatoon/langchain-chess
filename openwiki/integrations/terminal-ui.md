@@ -4,8 +4,8 @@ title: Terminal UI (lcchess play)
 description: How `lcchess play` runs a Textual game against an in-process chess agent, laid out like the web app. Covers the app state and run workers, the board widget, the New Game screen and opponent setup, the Last Reply panel, browsing, resign/draw, PGN/FEN/Lichess export, opening names and themes, plus the CLI's shared flags, the `--config`/`--reset` overlay, `build_agent` and `run_config`.
 tags: [cli, tui, textual, lcchess, settings, chess-context, tracing, installation]
 verified:
-  - by: openwiki/0.6.0
-    at: 2026-11-01T01:10:29.908Z
+  - by: openwiki/0.9.0
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-65bee4ff16ecbe51243c1e47
     resource: repo://libs/chess/langchain_chess/chat_models.py
@@ -69,7 +69,7 @@ sources:
     resource: repo://mise.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.6.0", at: "2026-11-01T01:10:29.908Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Terminal UI (`lcchess play`)
@@ -97,7 +97,7 @@ lcchess play --policy llm --model claude-opus-5-5
 
 An installed `lcchess` doesn't read `.env`, so you must export the variables from `.env.example` in the shell. While `LANGSMITH_GATEWAY` is `true`, bare model names also go through the LLM Gateway. Calling a provider directly therefore needs both the extra and the gateway turned off.
 
-`pyproject.toml` maps `lcchess` to `langchain_chess_cli.main:app` and requires Python ≥ 3.13. It depends on `langchain-chess[systemone]`, `langchain-openai`, `langsmith`, `textual>=6`, `typer` and `rich`, and its only optional extra is `anthropic` ([pyproject.toml](../../libs/cli/pyproject.toml)). In a clone, `mise run dev:tui` runs `uv run --all-packages --env-file .env lcchess play`. Pass extra options after `--`, for example `mise run dev:tui -- --side black` or `mise run dev:tui -- --fen "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"` ([mise.toml](../../mise.toml), [README](../../README.md)).
+`pyproject.toml` maps `lcchess` to `langchain_chess_cli.main:app` and requires Python ≥ 3.13. It depends on `langchain-chess[systemone]`, `langchain-openai`, `langsmith`, `textual>=8.2.8`, `typer` and `rich`, and its only optional extra is `anthropic` ([pyproject.toml](../../libs/cli/pyproject.toml)). In a clone, `mise run dev:tui` runs `uv run --all-packages --env-file .env lcchess play`. Pass extra options after `--`, for example `mise run dev:tui -- --side black` or `mise run dev:tui -- --fen "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"` ([mise.toml](../../mise.toml), [README](../../README.md)).
 
 ## Shared settings flags
 
@@ -397,7 +397,7 @@ When the game is over (`outcome` set):
 - **Browsing.** `action_go`, `action_step` and `action_go_live` set `viewed`, where `None` means following the game. While you browse, the board shows that position and is not interactive. The input is disabled ("Back to live to type a move"), and arriving moves don't move you. The move list follows new moves only when you are already viewing the end.
 - **Openings.** [openings.py](../../libs/cli/langchain_chess_cli/tui/openings.py) names openings from Lichess's CC0 chess-openings table. The lookup is by position key (`epd(en_passant="legal")`), so transpositions are named too. `opening_at` returns the latest named position at or before the index, so the name holds after the game leaves the book. `openings.json` is a link to the same file the web app uses (written by `scripts/openings.py`). Don't copy it.
 - **Export** ([export.py](../../libs/cli/langchain_chess_cli/tui/export.py)).
-  - `to_pgn` writes the web app's headers. `Site` is `lcchess play`. Custom roots get `SetUp`/`FEN` headers.
+  - `to_pgn` writes the web app's headers in the web app's order. `Site` is `lcchess play`. `Date` is the UTC day of the game's first model call, or `????.??.??` before any call. `Result` is the outcome's score (`1-0`, `1/2-1/2`, …) or `*`, and `Termination` is `Normal` or `Unterminated`. Custom roots get `SetUp`/`FEN` headers right after `Result`, and the movetext is numbered from that root (for example `41... Kd7`). python-chess writes and wraps the movetext at 80 columns.
   - The leading comment holds the opponent label, the changed knobs and `Thread <id>`. The opening's ECO and name are attached at the ply it was reached.
   - Copy PGN and Copy FEN use the terminal clipboard (OSC 52). Copy FEN copies the position shown.
   - Save PGN writes `langchain-chess-<thread>.pgn` in the current directory.

@@ -5,7 +5,7 @@ description: The versioned CoreSettings/ChessContext opponent schema (currently 
 tags: [settings, chess-context, versioning, model-kwargs, codegen, json-schema, web-settings, server-settings, oauth]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-d6b546398e3b1c03ecb0494a
     resource: repo://apps/server/langchain_chess_server/auth.py

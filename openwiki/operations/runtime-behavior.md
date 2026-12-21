@@ -80,10 +80,10 @@ sources:
     resource: repo://libs/systemone/langchain_chess_systemone/settings.py
   - id: openwiki-source-0e44d1e7d0101f3027cd3f67
     resource: repo://libs/systemone/tests/test_middleware.py
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 ---
 
 # Runtime behavior and failure modes
@@ -333,7 +333,8 @@ stateDiagram-v2
   pending reply card shows it too. A 401 or 403 from the Agent Server also shows a "Sign-in
   needed" warning banner, which says the server refused the request and offers "Open settings"
   so the user can sign out and sign in again. The check (`isAuthError` in
-  `apps/web/src/format.ts`) is anchored so that a model provider's 401 inside a failed run does
+  `apps/web/src/format.ts`) accepts a 401/403 `status`, or the SDK's own refused-request message,
+  which is matched with an anchored pattern so that a model provider's 401 inside a failed run does
   not look like the browser's credentials. A "run already in flight" rejection is dropped
   silently.
 - **Pending turns.** When the last turn is `pending`, the board locks and the opponent's strip
@@ -341,9 +342,52 @@ stateDiagram-v2
   because a fresh `go` would be rejected while a turn is pending. Resign stays available (it
   abandons the pending turn); draw offers do not. The human's move is shown optimistically until
   the run settles, whether it succeeds or fails.
+- **Lost replies.** When a request gets no answer at all (the SDK's `ConnectionError`,
+  `isLostReply` in `format.ts`), the run may still be going, or already done, on the server,
+  because a POST is never resent. `useGame` reads the thread again once per such error, which
+  shows what the server kept and joins the run if it is still going. If that read shows the turn
+  committed, the error is cleared and not shown as a failure. If the turn is still `pending`, the
+  error stays and Retry resumes the turn.
 - **Thread loading.** A game whose thread fails to load shows "Couldn't load this game" with a
-  Reload button. A thread the server doesn't have shows "This game isn't on the server". A thread
-  whose recorded settings can't be read can only be viewed.
+  Reload button, and the board stays locked. The SDK settles a 404 as an empty load with no
+  error. Without a session this reads as "This game isn't on the server". When signed in it reads
+  as "This game belongs to another player", because the server answers another player's game
+  with the same 404 as a missing one (see below). A thread whose recorded settings can't be read
+  can only be viewed.
+
+## Sign-in and access failures
+
+- **Server side.** `authenticate` (`apps/server/langchain_chess_server/auth.py`) only sees
+  requests that carry an `Authorization` header. Requests without one (API keys) go to
+  LangSmith's own key check (`allow_langsmith_api_keys`). A missing bearer token, or one whose
+  signature, issuer, audience or expiry fails verification, gets 401. A valid token issued to
+  another OAuth app, or to an account outside the allowed organization, gets 403. With
+  `OAUTH_CLIENT_ID` or `ALLOWED_ORGANIZATION_ID` unset (blank counts as unset), every sign-in
+  token is refused and the deployment takes API keys only.
+- **Per-game access.** A game is a thread owned by the player who started it (`metadata.owner`,
+  their LangSmith user id). A player who tries to read someone else's game gets a 404, the same
+  answer as for a thread that doesn't exist. Writing assistants, crons or the store as a player
+  gets a 403 ("Only Studio can do this"). An API key that belongs to no user (some service keys)
+  gets a 403 asking for a personal access token. Studio, and `langgraph dev` without sign-in,
+  see every game.
+- **Access check in the web app.** `checkAccess` (`apps/web/src/auth/check.ts`) probes
+  `POST /assistants/search` with `limit: 1`. Any status other than 401 or 403 counts as access.
+  A 401 or 403 with no session is "Sign-in needed"; with a session it is "Sign-in refused" and
+  shows the server's `detail`. A fetch that throws is "Server unreachable".
+- **On load.** `useSession` first resumes an OAuth sign-in, then a stored API key, then checks
+  whether the server needs no credentials at all. An unreachable server leaves the tab signed out
+  with "Couldn't reach the server" and a Try again button. The new-game dialog checks access
+  again on Play and shows the problem instead of starting the game.
+- **Expired sessions.** The OAuth session refreshes its access token on demand when it is within
+  30 seconds of expiry, with only one refresh in flight at a time. If the refresh fails, the
+  stored user is removed, the tab signs out with a "Signed out" banner, and the request fails
+  with a sign-in-expired error.
+- **Wrong organization.** After the OAuth redirect, the app compares the token's (unverified)
+  `organization_id` with the build's organization. On a mismatch it signs out and reports the
+  wrong organization. The next attempt forces LangSmith's consent page so the user can pick
+  another organization.
+- **During a game.** A 401 or 403 from the Agent Server while playing shows the "Sign-in needed"
+  banner described above.
 
 ## What the UCI adapter plays on failure
 

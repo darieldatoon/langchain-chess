@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:64dcaca229b2541787ccf3c9eeaf91224f0d10c25450cd2ad7e2af00610c1b6b",
+  "pageVersion": "sha256:662edafa8d5347da393db72d8be1d6353776fd8d4a37547051a9b97ca0132303",
   "claims": [
     {
       "id": "claim_59eebdc33d204504a19644a639b344f9",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://evals/pyproject.toml",
-          "version": "repo-file-v1:sha256:2261a90f191c5cb1b82d9fabb7a36380ab303d936eb793e5a2988dbece50fa14"
+          "version": "repo-file-v1:sha256:774919da41e7f003eb1f1475a1de4384cc9603b9430f05dca61ea280b2e92add"
         },
         {
           "resource": "repo://mise.toml#L151-L165",
@@ -329,7 +329,7 @@
           "version": "repo-lines-v1:sha256:6e3cba76d3e818812730dd6266a3b2cf0317519aea5e31be1f8b41ae5a2df446:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRlNGFhMzA3NTQ0ZmFjNDkxMWRhOTk4NzRkOWJhZWU0ZGQ1ODQwYTRkMzk2MjQyMmExZGM2ODdmYTQ2YTAxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM1MTY0MmJmZDFjNTIxYjUxMWQ2ODIwOWE1YzE3ZmIwNzEzMzI4MmUzYzkyNWQ0Nzc5MmYyM2UyZjI5NDY1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkZDYwMzA5NjFjNjZlZGE2ZDQ2MTkzMmI4YWY2MTI1NmFlMjgzZWI0M2VmNmI5OTJkNDVhZjg0NzkyYTBlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmE1OWNkMDMwMTk4OTE2OGY4MTVjZDE1MmZkZmU5ZDk1NDE5NDIyNmUzZGYzMWQ3OWEwZWEyMTAxNTlmMjAyMyJ9"
         },
         {
-          "resource": "repo://apps/web/README.md#L89-L97",
+          "resource": "repo://apps/web/README.md#L100-L108",
           "version": "repo-lines-v1:sha256:761acdb9062e73f5b851183ff3005a747796b6281cdd469909ee53d90975b79a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM3OTAyYWZhODlkZjgyMmM3OGE2MDQwNjYwMDVhMGQ4MjQ0Nzk1YzYxMmIzZGJlYWYxMzI1NDhmMzI2NDFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzUyNTcyNTdiY2ZhOGQyZDg2NTgyN2QzZTllYzM2ODgxZGE1MTJkNDY1ZTRmYTMyZGQwYTRkOWVkZTkwZjE3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI1MjcyNWQ0YzE0YTIwMTc2NGNkYmIyYmQwMDdjZjM1ZTliODlmMDVlMzlmNjdkZDFmMmM4Y2FlOWViYjJmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY1YTI2MDExY2UyYzg5OTc3MDIxNWZlYmI3YjZlMDRiM2RkMjdiMDcyNDNjZjg2OThhYzNlOWMyOTljYWUwMCJ9"
         },
         {
@@ -361,7 +361,7 @@
       "statement": "render-preview.html is a dev-only page: with vp dev running it is opened at http://localhost:5173/render-preview.html, embeds the renderer several times and posts sample messages from preview/samples.ts. It is not a build input, so it is never deployed.",
       "evidence": [
         {
-          "resource": "repo://apps/web/README.md#L99-L102",
+          "resource": "repo://apps/web/README.md#L110-L113",
           "version": "repo-lines-v1:sha256:2f342271423692e31d9e225f59f66787c19459da50e24321be0f925366e68c30:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRiMDVjYWVkODQ5MGFkYjYwMGFmMWE1NzNkODJiMDg0NGZkYjE1NGRlNjQ2Njk1NDcyNmRjMDNhZmYyNDYwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVlMTU3MDc1MDQyOWI1ZDYzYTg2YzhmYjlmYzk0Nzk4NDY0ZDZlMzEzOGQzNDVlOTVkYTRkZmQ5NmE0N2MxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFiMGNkZmEwZWE0NzY2N2RkNjJhYWNhZGZjMmRjN2VhYWY5MmViNWRiN2IzNmU3YTQ4ZGYzMTJhZTk0ZWE5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUyMzMyYWEwNmI0MjNmNjdlZDM3ZTA4NDJiNjM4ZWJkM2Y2NDM3ZDdlMjk3ZGFiNzkxYjU2MWIxMzAyOTM5MCJ9"
         },
         {
@@ -373,10 +373,24 @@
           "version": "repo-lines-v1:sha256:37ec51434a8dc5ca78bae2469e29118e9967411d4850cf93e5daf611b020f33d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhhY2M2Yjk0OGMyMjVlNGQyNjg0NmU5Mzc4NjEyYjI5MTc5YmQyNWVmZTM2ZDA1MGZhMDE5MjFjMjA3MjlkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk4YmZjNmU4YWU3NmRjOTAyNTNlN2Y2MDU0YTI3YTc1YzA2MTI3NDhmMzUxMWFkMGM1MDg2OTg1NGZlYTAwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU1M2YyZWUzZTZlMTgzMGY0Y2Y4YTY4YmQ2OTQ5ZTc5N2I2Y2MzNTFmNTU3MTBkN2FlNzVmMjUwYzAzODg5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI0NTJjMjhiZjZiMTkyNTUyYmMzNDAyNTAzNDgwMWJiZGVmYjhiODUwYWYxMTZhNGE5MWVlZjc3NzUzNjAyMiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_f0eac4cdf1a4440d9a7665c6ccaeea50",
+      "statement": "The evals package depends directly on langsmith, typer and zstandard; zstandard is used by positions/lichess.py to stream-decompress the downloaded Lichess database dumps.",
+      "evidence": [
+        {
+          "resource": "repo://evals/langchain_chess_evals/positions/lichess.py#L105-L105",
+          "version": "repo-lines-v1:sha256:70ecd52f56f2c9ff730a6db603ae45e02bc8bacbead2e623995ea91136b5a2cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlY2Q1MmY1NmYyYzlmZjczMGE2ZGI2MDNhZTQ1ZTAyYmM4YmFjYmVhZDJlNjIzOTk1ZWE5MTEzNmI1YTJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlY2Q1MmY1NmYyYzlmZjczMGE2ZGI2MDNhZTQ1ZTAyYmM4YmFjYmVhZDJlNjIzOTk1ZWE5MTEzNmI1YTJjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVkMzdiMGJlMDBkMWFhNjEzOGE0MWQxMDk0ZmZiNzg5MjQzYmEzNmNmYTQ3NDFkNDI2N2E1NDNhMDEyNDM2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM3YzAxMDJhMTQ3Y2JhMjk2YzVhOWU0NTliODAzYTI5YTUyNDUwYWY0NGNmOGI0NjcwYTNkYmU2M2QzOTY3YyJ9"
+        },
+        {
+          "resource": "repo://evals/pyproject.toml#L9-L15",
+          "version": "repo-lines-v1:sha256:ac17fff2e437f230297cc291b36afcfb49921c32a7d4e79809d29aa8f3951e5f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5NWY1ZTllZGUwMTgxNjA0M2MwNzk3YWNlOGRhMmFjNGU5OWE4YTZhNjEwZmE5ODU3MGVmMzRiOTM1NjEwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFhMjNhMmNmNjUxYjc3MDMwNzExMGMyMzY5NDQ5NDBjYmJmZDAzYjBhNWI1Yzk0YmJiZGFkODY1Y2Y3YzM1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGU3NmI4OTU2YzA4MGEzNDc2MTQzNmNiZmExNzRiYzAyNmM2YjViOWVlMGQ1OTJmNDBhNWZiMWI4Njc1ODQ3MSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T19:10:14.398Z"
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }

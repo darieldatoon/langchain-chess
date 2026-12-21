@@ -1,8 +1,8 @@
 ---
 type: integration adapter
-title: Agent Server graph and HTTP surface
-description: How langgraph.json wires the `chess` graph factory, the "Sign in with LangSmith" auth handler and a custom FastAPI app into the LangGraph Agent Server; how make_graph builds runs and runless reads over the shared build_agent with a fixed topology, how a run's ChessContext is resolved, how GameSetupMiddleware records a game's settings, the shared System 1 client pools closed by the app's lifespan, ServerSettings, the single GET /model-facts route and the rule that custom routes must avoid Agent Server API paths, and how the GitHub Pages web client calls the server.
-tags: [agent-server, langgraph, graph-factory, context, configuration, fastapi, auth, http-api]
+title: Agent Server graph and /model-facts
+description: How langgraph.json wires the `chess` graph factory, the auth handler (LangSmith sign-in plus per-player game ownership) and a custom FastAPI app into the LangGraph Agent Server; how make_graph builds runs and runless reads over the shared build_agent with a fixed topology, how a run's ChessContext is resolved, how GameSetupMiddleware records a game's settings, the System 1 client pools closed by the app's lifespan, the MarkStudioRequests middleware that marks Studio requests via x-auth-scheme, ServerSettings, the single GET /model-facts route and the rule that custom routes shadow Agent Server routes, and how the GitHub Pages web client calls the server.
+tags: [agent-server, langgraph, graph-factory, context, configuration, fastapi, auth, authorization, studio, http-api]
 sources:
   - id: openwiki-source-5f219f204b3e870beec929d9
     resource: repo://.github/workflows/pages.yml
@@ -22,10 +22,16 @@ sources:
     resource: repo://apps/server/langchain_chess_server/graph.py
   - id: openwiki-source-e3b0d2af80ee0702b2be4a6b
     resource: repo://apps/server/langchain_chess_server/settings.py
+  - id: openwiki-source-f0e5aae24d84baef5731c3ea
+    resource: repo://apps/server/langchain_chess_server/studio.py
+  - id: openwiki-source-af9ed044b3462b6126b95a6e
+    resource: repo://apps/server/README.md
   - id: openwiki-source-64a074f8a0917e42ea22836a
     resource: repo://apps/server/tests/e2e/test_browser.py
   - id: openwiki-source-0c7af728d91c2bdeaf4f3679
     resource: repo://apps/server/tests/test_app.py
+  - id: openwiki-source-daa789a353368f895ac8507a
+    resource: repo://apps/server/tests/test_auth.py
   - id: openwiki-source-85a241004b3536de61fe173c
     resource: repo://apps/server/tests/test_clients.py
   - id: openwiki-source-bae425afdb2f1082f5506562
@@ -40,6 +46,8 @@ sources:
     resource: repo://apps/server/tests/test_server.py
   - id: openwiki-source-f3c191b904053bff31100758
     resource: repo://apps/server/tests/test_settings.py
+  - id: openwiki-source-6e2aa1231dc11c11bdaefa20
+    resource: repo://apps/server/tests/test_studio.py
   - id: openwiki-source-958c86b14cece0555a5ab2c3
     resource: repo://apps/web/src/auth/session.ts
   - id: openwiki-source-7f2e3520a656d432bb97cc86
@@ -72,23 +80,23 @@ sources:
     resource: repo://libs/systemone/langchain_chess_systemone/settings.py
   - id: openwiki-source-c81a61ad418f9c19c518d61d
     resource: repo://packages/chess-ui/src/settings.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 ---
 
-# Agent Server graph and HTTP surface
+# Agent Server graph and /model-facts
 
-`apps/server` (package `langchain_chess_server`) is the Agent Server adapter. It adds no chess logic and no settings schema of its own. It resolves a run's settings into a `ChessContext` (defined in `libs/systemone`), hands them to the shared `build_agent` (also in `libs/systemone`, used by every surface) together with the pieces the server owns (a pooled System 1 ranker, a stricter model factory, and `GameSetupMiddleware`), decides who may call the deployment with a LangSmith sign-in token, and answers the web UI's one JSON route next to the graph API. It serves no UI: the web app is a static site on GitHub Pages. Nothing else depends on it.
+`apps/server` (package `langchain_chess_server`) is the Agent Server adapter. It adds no chess logic and no settings schema of its own. It resolves a run's settings into a `ChessContext` (defined in `libs/systemone`), hands them to the shared `build_agent` (also in `libs/systemone`, used by every surface) together with the pieces the server owns (a pooled System 1 ranker, a stricter model factory, and `GameSetupMiddleware`). It also decides who may call the deployment and which games (threads) each caller may touch, and answers the web UI's one JSON route next to the graph API. It serves no UI: the web app is a static site on GitHub Pages. Nothing else depends on it.
 
 `langgraph.json` wires three entrypoints:
 
 | Key | Target | Role |
 | --- | --- | --- |
 | `graphs.chess` | `./apps/server/langchain_chess_server/graph.py:make_graph` | Graph factory. The Agent Server calls it with the config and runtime. |
-| `auth.path` | `./apps/server/langchain_chess_server/auth.py:auth` | Custom auth handler for "Sign in with LangSmith" tokens, with `allow_langsmith_api_keys: true`. |
-| `http.app` | `./apps/server/langchain_chess_server/app.py:app` | Custom FastAPI app merged into the server: `GET /model-facts` plus a lifespan hook that closes the System 1 client pools. |
+| `auth.path` | `./apps/server/langchain_chess_server/auth.py:auth` | Custom auth: authenticates "Sign in with LangSmith" tokens (with `allow_langsmith_api_keys: true`) and limits each player to their own games. |
+| `http.app` | `./apps/server/langchain_chess_server/app.py:app` | Custom FastAPI app merged into the server: `GET /model-facts`, the `MarkStudioRequests` middleware, and a lifespan hook that closes the System 1 client pools. |
 | `env` | `.env` | Environment file for the server. Name the variables only. Never document their values. |
 
 For the image build (uv workspace, `dockerfile_lines`), see [deployment](../operations/deployment.md).
@@ -278,11 +286,39 @@ For the first three, a variable that is **set but empty** is a validation error,
 - A verified token is admitted only when its `client_id` equals `OAUTH_CLIENT_ID` and its `organization_id` equals `ALLOWED_ORGANIZATION_ID`; otherwise 403. With either variable unset, every token is refused, so the deployment takes API keys only.
 - An admitted token's `sub` becomes the user identity. Settings and key lookups are cached, and the check runs in a worker thread because reading `.env` and fetching keys are synchronous.
 
-`test_auth.py` covers these outcomes. The client side (PKCE sign-in, token refresh) is on [LangSmith sign-in](langsmith-sign-in.md).
+`test_server.py` checks that an offline `langgraph dev` accepts a request with no credential but still answers 401 to an unverifiable bearer token. The client side (PKCE sign-in, token refresh) is on [LangSmith sign-in](langsmith-sign-in.md).
+
+### Authorization: a game belongs to its player
+
+After authentication, `auth.py`'s resource handlers decide what a caller reaches. A game is a thread, and it belongs to the player who started it, recorded as `metadata.owner` (the `OWNER` key) holding their LangSmith user id. `player(user, studio=..., checked=...)` names the player a caller is limited to, or `None` for a caller who sees every game:
+
+| Caller | Player | Reaches |
+| --- | --- | --- |
+| Signed-in token (not a `StudioUser`) | the token's `identity` (its `sub`) | Own games |
+| LangSmith API key (arrives as a `StudioUser`) | its `ls_user_id`, which matches `sub`; its `identity` is the sign-in provider's id and is not used | Own games |
+| Key with no `ls_user_id` (some service keys) | none | Nothing: 403, "Use a personal access token" |
+| Request marked as Studio's | `None` | Every game |
+| `langgraph dev` (`LANGGRAPH_AUTH_TYPE` is not `langsmith`, so `keys_checked()` is false) | `None` | Every game, so local play needs no sign-in |
+
+The handlers:
+
+- `@auth.on.threads` (`own_games`): for `create`, `create_run` and `update`, it writes the caller as `metadata.owner` **in place** (creating `metadata` if it is `None`), overwriting any owner the request names, because the server keeps its own reference to the dict. For every thread action it returns the filter `{"owner": <player>}`, so another player's thread reads as 404, like a missing one. Studio and `langgraph dev` get no filter and stamp no owner. Threads created before ownership have no owner and open only in Studio.
+- `@auth.on.assistants.read` and `.search`: allowed for any player (they only run `_player`, so a key with no user still gets 403).
+- `@auth.on` (`studio_only`): the global fallback for everything without its own handler (writing assistants, crons, the store): 403 "Only Studio can do this" for any limited player. `test_whatever_has_no_handler_of_its_own_is_studio_only` pins the handler set, because the Agent Server allows any path that has no handler at all.
+
+Signed-in tokens stay limited even when they send Studio's header: `player` checks `is_studio_user` first, so the Studio mark only affects key callers.
+
+### `MarkStudioRequests`: the Studio mark
+
+LangSmith's key check makes every key caller, Studio included, a `StudioUser`, and the auth handlers see no request headers. So `studio.py` defines `STUDIO_REQUEST`, a `ContextVar[bool]` (default `False`), and `MarkStudioRequests`, a plain ASGI middleware that `create_app()` adds to the custom app. For each `http` or `websocket` request it sets the contextvar to whether the headers contain `x-auth-scheme: langsmith` (the header that sends a request to LangSmith auth as Studio's), runs the app, and resets it afterwards. Being plain ASGI rather than `BaseHTTPMiddleware`, the mark stays set while a streamed response is still being produced. Because the custom app's middleware wraps the Agent Server's routes too, the mark is set for graph API calls, not only `/model-facts`. `test_studio.py` checks the header values, a streamed response, the reset, and that `create_app()` installs the middleware.
+
+**The mark is not a security boundary.** Any member of the deployment's workspace can open Studio, or simply send the header with their key, and see every game. It separates Studio from players' clients for convenience; it does not protect games from people who hold a workspace key.
+
+`STUDIO_REQUEST` lives in its own module, imported by package name, because the Agent Server loads `auth.py` from its file path as a second copy of the module; both copies and `app.py` must share one contextvar (`test_the_copy_langgraph_loads_shares_the_studio_mark`).
 
 ## The custom FastAPI app: `GET /model-facts`
 
-`app.py` exposes `app = create_app()`. `create_app()` takes no arguments and returns a FastAPI app titled `langchain-chess`, with the docs, redoc and OpenAPI routes turned off and the pool-closing `lifespan` attached. It serves no UI; GitHub Pages hosts that. It has exactly one route:
+`app.py` exposes `app = create_app()`. `create_app()` takes no arguments and returns a FastAPI app titled `langchain-chess`, with the docs, redoc and OpenAPI routes turned off, the pool-closing `lifespan` attached, and `MarkStudioRequests` added as middleware. It serves no UI; GitHub Pages hosts that. It has exactly one route:
 
 - `GET /model-facts?model=<spec>` returns `{"max_input_tokens": model_limit(model), "takes_effort": takes_effort(model)}`: the input limit (an integer or `null`) and whether the model takes a reasoning effort (`false` only for a spec the probe snapshot knows to reject one). The `model` query parameter is required (omitting it gives 422). It answers what the new-game dialog offers: memory for a known input limit, and a reasoning effort unless the model is known to take none.
 
@@ -325,7 +361,8 @@ Labels follow [runtime behavior](../operations/runtime-behavior.md): **Observed*
 - `apps/server/tests/test_server.py` runs an offline `langgraph dev` with no System 1 keys: a paused run reads back as the graph that ran (via run config and via assistant context), an unversioned assistant takes a versioned partial override, and a run that fails at build leaves a readable, empty thread.
 - `apps/server/tests/test_clients.py` covers single creation under concurrent first use and closing/recreating both pools.
 - `apps/server/tests/test_app.py` covers the `/model-facts` route (the GLM-5.3 limit `1_048_000 - 64000` with `takes_effort: true`, Claude Haiku 4.5 with `takes_effort: false`, an unknown model with a `null` limit and `takes_effort: true`, and 422 without the `model` parameter), that the module-level `app` is titled `langchain-chess`, and that shutdown closes the clients of a `graph.py` loaded by file path under a generated module name, as langgraph loads it.
-- `apps/server/tests/test_auth.py` covers the auth handler: admitted members, 401 for missing or unverifiable tokens, 403 for another app or organization, and refusal of every token when the policy is unset.
+- `apps/server/tests/test_auth.py` covers the auth handler: admitted members, 401 for missing or unverifiable tokens, 403 for another app or organization, and refusal of every token when the policy is unset. It also covers ownership: writes stamp the caller as owner, reads and deletes filter by owner, keys map to `ls_user_id`, keys without a user are refused, Studio and `langgraph dev` see every game, everything else is Studio-only, and the path-loaded copy of `auth.py` shares the Studio mark.
+- `apps/server/tests/test_studio.py` covers `MarkStudioRequests`: only `x-auth-scheme: langsmith` marks a request, the mark survives streaming and is reset afterwards, and `create_app()` installs it.
 - `apps/server/tests/test_codegen.py` fails when the generated settings files in `packages/chess-ui` are stale.
 - `apps/server/tests/test_live.py` is opt-in (`-m live`) and costs money. It runs a real `langgraph dev` from `langgraph.json` and checks that the custom app is mounted (`/model-facts` answers), that assistant context reaches the factory through `runtime`, that a full game plays on the server, and that the recorder prices LLM calls there.
 - `apps/server/tests/e2e` (`mise run test:e2e`) builds the web UI with `VITE_API_URL` pointing at a `langgraph dev` running a fake-model graph, serves the build from another origin as GitHub Pages does, and plays games in Chromium, checking that a setup's settings reach the agent.

@@ -22,6 +22,8 @@ sources:
     resource: repo://apps/review/src/games.ts
   - id: openwiki-source-4b7b32df95b288a82a7b22a8
     resource: repo://apps/review/src/global.d.ts
+  - id: openwiki-source-eb44576b0c0650740c9b50c1
+    resource: repo://apps/review/src/index.css
   - id: openwiki-source-4a50211e51ae5b4042cd6e74
     resource: repo://apps/review/src/review.ts
   - id: openwiki-source-f93334adeeacab16f8dc8d99
@@ -38,6 +40,8 @@ sources:
     resource: repo://apps/server/langchain_chess_server/graph.py
   - id: openwiki-source-bae425afdb2f1082f5506562
     resource: repo://apps/server/tests/test_codegen.py
+  - id: openwiki-source-04a73b665abadc692bb267d8
+    resource: repo://apps/web/postcss.config.cjs
   - id: openwiki-source-db33746522a03b766fdba194
     resource: repo://apps/web/README.md
   - id: openwiki-source-50b51378a1829867080b74e7
@@ -100,8 +104,6 @@ sources:
     resource: repo://apps/web/src/Table.tsx
   - id: openwiki-source-611421396243f4b643f6d94a
     resource: repo://apps/web/src/useGame.ts
-  - id: openwiki-source-73497c2d4a05821b17429812
-    resource: repo://apps/web/tailwind.config.cjs
   - id: openwiki-source-af065fe99821f520742e70e5
     resource: repo://apps/web/tests/support/fakeStream.ts
   - id: openwiki-source-064d1949ab454fb89e782b7d
@@ -130,10 +132,10 @@ sources:
     resource: repo://pnpm-workspace.yaml
   - id: openwiki-source-5e1b077422a94ae165e88e4e
     resource: repo://vite.config.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 ---
 
 # Web Frontends
@@ -257,9 +259,11 @@ A game from the URL can only be played once it has loaded. `restore` tracks each
 - `loading` while `isThreadLoading`,
 - `missing` when a load for a thread id settles cleanly but binds no thread (the SDK settles a 404 that way),
 - `failed` when the load rejects,
-- `ready` otherwise.
+- `ready` otherwise, and always once the thread has any values or when the client was made before the game had a thread (a new game's client has nothing to load).
 
-A superseded load that settles late can't overwrite the current one's outcome. A new session (a new sign-in) creates a new client, which loads the thread again with a new hydration promise. The `Table` shows a "Couldn't load this game" banner with a Reload button for `failed`, and a "This game isn't on the server" banner for `missing`.
+A superseded load that settles late can't overwrite the current one's outcome. A new session (a new sign-in) creates a new client, which loads the thread again with a new hydration promise. Values from a run started on this page, or from a thread already shown, make the game `ready`, so a later reload of a game in progress never locks the board. The `Table` shows a "Couldn't load this game" banner with a Reload button for `failed`. For `missing` it shows "This game isn't on the server" when the server takes no sign-in. When signed in, it shows "This game belongs to another player" with a "Start a new game" action instead, because the server answers another player's thread the same way it answers a missing one.
+
+**Lost replies.** When a submit's request gets no answer (the SDK raises a `ConnectionError`, which `isLostReply` in `src/format.ts` detects), the run may still be going on the server, or may have finished there, and the SDK never resends the POST. Once the stream has stopped loading on a bound thread, `useGame` calls `stream.hydrate()` once for that error. This reads the thread again, which shows what the server kept and joins the run if it is still going. If the reload shows the run's turn landed and is no longer pending, the hook stops reporting the error (`streamError` is cleared). If the turn is still open, the error stays, and Retry resumes the turn.
 
 ```mermaid
 sequenceDiagram
@@ -416,8 +420,7 @@ sequenceDiagram
 
 `@langchain-chess/chess-ui` is private, and its `exports` point directly at TypeScript source: `.` is `./src/index.ts`, and there are also `./styles.css` and `./testing` (`packages/chess-ui/package.json`). The package has no build step. Each app compiles it as part of its own Vite build, through the `workspace:*` dependency. Because of this:
 
-- Each app's Tailwind `content` globs include `../../packages/chess-ui/src/**` (`apps/web/tailwind.config.cjs`, which also lists `index.html` and `render.html`), so utility classes used in the shared components get generated.
-- Each app imports `@langchain-chess/chess-ui/styles.css` next to the Macaw stylesheet (`apps/web/src/index.css`).
+- Styling uses Tailwind v4 configured in CSS, with no `tailwind.config` file: each app's `postcss.config.cjs` loads only `@tailwindcss/postcss`, and its `src/index.css` imports the Macaw stylesheet and `@langchain-chess/chess-ui/styles.css`, then Tailwind's theme and utilities layers without its preflight (Macaw already ships the base styles), applies `@config "@langchain/macaw-components/tailwind-preset"` to map semantic classes to Macaw tokens, and adds `@source "../../../packages/chess-ui/src"`. Tailwind finds an app's own sources by itself but not the shared package, so without that `@source` line the utility classes used in shared components would not be generated (`apps/web/src/index.css`, `apps/review/src/index.css`).
 - React and React DOM are peer dependencies, so there is exactly one React.
 
 What the package provides (`src/index.ts`):
@@ -472,6 +475,6 @@ Data flow (`src/api.ts`):
 ## Vite+ workspace conventions
 
 - **Tooling.** Every package uses Vite+ (`vp`): `vp dev`, `vp build`, `vp test --run --coverage`. At the root, `vp check`, `vp run -r test` and `vp run -r build` run across the workspace (`package.json`). The review app's `dev` script is `langsmith apps dev`.
-- **One version per shared dependency.** `pnpm-workspace.yaml` pins shared dependencies in a `catalog`, including `vite` aliased to `@voidzero-dev/vite-plus-core`. Every package refers to them as `catalog:`, so the apps and chess-ui can't drift. An override forces every `vite@*` to the catalog version.
+- **One version per shared dependency.** `pnpm-workspace.yaml` pins shared dependencies in a `catalog`, including `vite` aliased to `@voidzero-dev/vite-plus-core`. Every package refers to them as `catalog:`, so the apps and chess-ui can't drift. Overrides force every `vite@*` to the catalog version and accept Vite+ wherever a package declares `vite` as a peer (`"vite:peer": "*"`).
 - **Lint and format.** The root `vite.config.ts` holds only these two blocks, because Vite+ ignores `lint`/`fmt` blocks in nested configs; it has no build settings (each app's own `vite.config.ts` builds it). Oxlint runs with the react, typescript and oxc plugins, type-aware with type checking, and ignores coverage, `dist` and `apps/server`. Rules include `react/rules-of-hooks` and `vite-plus/prefer-vite-plus-imports`, which is why tests import `vi` from `vite-plus/test`. Formatting is scoped to the JS workspace: it skips `apps/server`, `libs`, the Python parts of `evals` and the built `evals/reports` pages, `.github`, `.mise`, top-level Markdown/TOML/YAML, `openwiki/**`, and the generated `packages/chess-ui/src/generated/**`, which a test compares byte for byte. `mise run check:web` runs it.
-- **Tests.** Each app runs jsdom Vitest over `tests/**/*.test.{ts,tsx}` with a **100% coverage threshold** on lines, functions, branches and statements. The review app writes coverage outside its own directory, because `langsmith apps push` uploads the directory without reading `.gitignore`. Most web tests replace `useStream` with a shared fake (`apps/web/tests/support/fakeStream.ts`). The fake records every option set, supports per-thread overrides so tests can hold two games apart, and exposes `hydrationPromise` and `getThread` so load outcomes can be simulated. `useGame.sdk.test.tsx` runs the real SDK over a stubbed `fetch` to pin how it settles a thread load. `App` takes a `session` plus injectable `random`, `checkKey(session)` and `modelFacts(session, model)`, and `Root` takes injectable `config`, `signIn`, `check` and storages, so tests are deterministic and need neither a server nor LangSmith. Focused suites include `useGame.test.tsx`, `App.test.tsx`, `commands.test.ts`, `storage.test.ts`, `setup.test.ts`, `settings.test.ts`, `files.test.ts`, `export.test.ts`, `modelFacts.test.ts`, `format.test.ts`, `Root.test.tsx`, `main.test.tsx`, the sign-in suites under `tests/auth/` (`session`, `check`, `config`, `oauth`, `stored`, `useSession`, `SignIn`), `title.test.ts`, the dialog and component suites under `tests/components/`, and the renderer's `tests/render/` suites. chess-ui's `settings.test.ts` runs the shared Python settings cases. The review app has `logic.test.ts`, `analysis.test.ts`, `components.test.tsx`, `App.test.tsx` and `entry.test.tsx`. See [Testing conventions](../testing/testing-conventions.md).
+- **Tests.** Each app runs jsdom Vitest over `tests/**/*.test.{ts,tsx}` with a **100% coverage threshold** on lines, functions, branches and statements. The review app writes coverage outside its own directory, because `langsmith apps push` uploads the directory without reading `.gitignore`. Most web tests replace `useStream` with a shared fake (`apps/web/tests/support/fakeStream.ts`). The fake records every option set, supports per-thread overrides so tests can hold two games apart, and exposes `hydrationPromise`, `error` and a mockable `hydrate` so load outcomes and lost-reply recovery can be simulated. `useGame.sdk.test.tsx` runs the real SDK over a stubbed `fetch` to pin how it settles a thread load. `App` takes a `session` plus injectable `random`, `checkKey(session)` and `modelFacts(session, model)`, and `Root` takes injectable `config`, `signIn`, `check` and storages, so tests are deterministic and need neither a server nor LangSmith. Focused suites include `useGame.test.tsx`, `App.test.tsx`, `commands.test.ts`, `storage.test.ts`, `setup.test.ts`, `settings.test.ts`, `files.test.ts`, `export.test.ts`, `modelFacts.test.ts`, `format.test.ts`, `Root.test.tsx`, `main.test.tsx`, the sign-in suites under `tests/auth/` (`session`, `check`, `config`, `oauth`, `stored`, `useSession`, `SignIn`), `title.test.ts`, the dialog and component suites under `tests/components/`, and the renderer's `tests/render/` suites. chess-ui's `settings.test.ts` runs the shared Python settings cases. The review app has `logic.test.ts`, `analysis.test.ts`, `components.test.tsx`, `App.test.tsx` and `entry.test.tsx`. See [Testing conventions](../testing/testing-conventions.md).

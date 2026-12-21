@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:441a292d84d9ad41c3df3603150ce9209e5a1ad45a6cbef2958f1e4d7ee2e5e3",
+  "pageVersion": "sha256:6c254df117a0641c80d1f967594c421c3bec9a59af8db680577e8d77641331d7",
   "claims": [
     {
       "id": "claim_d29e157062ce4530a01a8a8ceedcde0a",
@@ -17,11 +17,11 @@
       "statement": "With model=None the agent uses a NoModel stand-in whose invocation raises ChessContractError, so a System-1-only agent fails loudly instead of playing a random move when no middleware proposes.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/agent.py#L27-L39",
+          "resource": "repo://libs/chess/langchain_chess/agent.py#L34-L46",
           "version": "repo-lines-v1:sha256:46cc584991fd00f1595142206cf9b2c4a074854bd62e983dde68fd9d56cd0905:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYjViZGZhZGNhMGZmNzY4MzNkODY0NTk5NmViMmM0ZTRhNDU2MjUxZDY3ZGM0ZGZhOWRjZjBjN2Y4ZTQ2MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NmM3MDg4MTQ5YWYwMzY3ZDkxYjc5MjEyOGU0ZjBlMDFiY2Y4NTVkZmI3YzljYjBjNzFlZGExYzdjNTBiNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiYzY1NjJmNGMyODkwOTZhZWI1MDBhNDgwZjA2OWU5YWFkNTI2OTA4YTY4MzhkZDk3Y2FlZmJkM2IyN2M1YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjMzRmMjlkOWYyNmVmYWI3NzMxMGRlODQyNjE2ZjM0ODRhZDk4MDlmMjEwOWQ4MDc0MmU2ZmRiNTBiNGU5NDAifQ"
         },
         {
-          "resource": "repo://libs/chess/tests/test_contract.py#L319-L321",
+          "resource": "repo://libs/chess/tests/test_contract.py#L345-L347",
           "version": "repo-lines-v1:sha256:e6b0d10a5863ac930d4ea427541d2464842ad04c35f4f8ebde24f8dce61654f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE3YTI1MjNjNGJiMzlhZDRmZDM0ODk5ZWZhZmYwMjgzN2UxNjEzNDIwOWUwOTE1Yzk0ZjFkZTMwZTQzNDlkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZmNmY3MmU3NThkMjY5YWVjNGIyMmRmN2ZjOThkNjY3YTg5OTNmNjAyYjA3M2ZmMWI0MDRiZmU3ZjUyNjg2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGYxNDEwNjFiZGI4ODFhYTc2OTViODc5ZDc1YWI0ZTYwM2EzNDE0MGI2YzEyNzg5Yjg5YWQxM2RlMTM3ZjgwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIzY2ViM2RkMzljMjAyN2MyZmFlNjE2ZjZkOTdjYmFlMzJlYWRkNDg2OGQ2YmY0ZThkYTEyZmExZDkxYjI1YyJ9"
         }
       ]
@@ -31,11 +31,11 @@
       "statement": "create_chess_agent rejects at build time two extensions declaring the same private state key, and any compiled input schema exposing keys other than messages and position.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/agent.py#L117-L123",
+          "resource": "repo://libs/chess/langchain_chess/agent.py#L152-L158",
           "version": "repo-lines-v1:sha256:4709073380cbe3ff939f701099bfb4061df353f1d8d9ea5b22979e721638fdea:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk3NjcyNTc2MDJjYTRiZmEyNTE5ZDJhOTE5NTI3MGNjOTNiOTU1NTEwNjVjOTA1NmJiNDJhOTFlYjNhMDU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY2YzcwODgxNDlhZjAzNjdkOTFiNzkyMTI4ZTRmMGUwMWJjZjg1NWRmYjdjOWNiMGM3MWVkYTFjN2M1MGI1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTljMDIyOTY5YzUxODE1OWI2YzkxYWMxN2E0Mjk0MjcwYWMxYTYzNDY2OTRkYzNjZjVkNTRiZmQ0ODUyZGQwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVjYjQ2ZDllZTdhYzFkODg5OTZkNjBmYTk5NzJhMDk1MTZhYTJjOWQwYTQ1OGFkYTVmZDQzMDJhMDFmNzc1MyJ9"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/agent.py#L80-L87",
+          "resource": "repo://libs/chess/langchain_chess/agent.py#L105-L112",
           "version": "repo-lines-v1:sha256:a5ff5b8e80a67e9585fcf467e77fb14df66086932856197cfa2099bd1e0247e3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ1YTA0MDEwM2ZiYjdkY2QzNWQ3OWE4NjY5MDA5NmEzZmQ2YmNjMzcyOTc4NDI5MjExZWRmODg1MmU5ODllMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIwNjFkOWZlYjY4YWRiZTljNGYzYjg2MGQ5YzljNzhmN2EyY2Y4ZTFjZTIyNmY0ZTg2MmFjYjE5NDcwYjk0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQzYzgwYjg1ZjMzZmE3NGE5YzVjNWJhNjAzMTIyM2FjMjc1YzRkYTU1MDgwMTJlYWIyY2E5NTc5YTc4MmYzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzkyYzI5MDFkNzA3MWY1ODg1YzcxOTcyMGI1NzJjNWY0ZmU4NDQ0Mjk4NjZhNWExMzA4OTVhMDQyNmM1ZWQyMSJ9"
         }
       ]
@@ -45,11 +45,11 @@
       "statement": "ChessCore.before_agent classifies each run as execute, reject or noop; reject and noop jump straight to end, and only execute runs are finalized by after_agent.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L159-L178",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L176-L195",
           "version": "repo-lines-v1:sha256:a17768a945d47ea048253b3bbc075dd340e0cc468fc14835687d7a54a767e1ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3M2NlZTI1YzdmMDdhNjhlZGIwNjZhYzk1ODY2MTZhOWFmMTA5OTMzMTA5OTViZWZiNTI1NDNiZmZmODkxMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMjViYzAxOGRhMDRjM2U5YWYxN2EyMTY0NzJlMTBlZTljYTMxODE4Y2Y3OTcyOTAzZmVhZWI2N2Q4NzE1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZGRiZTU1YmM3YzgzMzM2YTc4NmYyOTYxNjQ3MjI1NzMzZThhMWI1NWQ4NTFkMWMzYjk4YTUxY2Q1ZTBjNzgifQ"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L498-L500",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L615-L617",
           "version": "repo-lines-v1:sha256:eb0fa514d602413a26c43259e24e57ecdaabbe8f7f6d7a38e33adec29545028e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThhMmFkNDI1ZWE4MDQwZTNmNzNhY2UxODljMmE0NGE4MTVjMDljZjczZjczM2U1OGMxNGU0ZGQxYjkyNWU3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIwNzgzOTJmZmU5MzUxM2E0Y2VjMDYyNDY4NmE5NzIzZjgzODFiMzhhM2M2MGZhZDQ2ZjNiMTBhNzY2NWU3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzAzNTdhZjg2YjI0NGFkMzk1ZGQwYmQ1ODE3NTU3YjRjYzI4YWRiNWI4MTRhMmZiZWI0MWIxN2Q1NmJjZTQwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM2OTE2OTk1OGY2YjRhZjUzZDRhZDkyMGE5ZmMyYWEwZjViYjExNWJhMzg4YzIxZjU0YTQzZTg3MDhjOWIxOCJ9"
         }
       ]
@@ -59,11 +59,11 @@
       "statement": "A run carrying both a position and a new human message is rejected; once outcome is set any command is rejected as 'the game is over' and an empty run is a noop, checked before any sync because a resignation cannot be rederived from the board.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L199-L205",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L216-L222",
           "version": "repo-lines-v1:sha256:63ddcf8a72073db3de5472d7b2c2f1f8c9fe1c48d5ae3a8b12d5fd3fb8c0550d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFhZjJmNjQ2YzY3NTNmMGRhYTg3ZmE1ODM5NGE5MTFkMWZiNDMwNmUwNmQ5NzY1MzYyNjc3MWI3NjFlMmQxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNkNmM1Y2NmOTU2NTJhMDRjZDA3ODAzNmExMGYxMDIwZDA3NTNiMDJkZjBhNjNhM2YyMDcwNWNlNTIwMTk0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI0OGJmNDk1ZjI0MTQ5ZjMxY2ZjNDhhNjBlYzc4YjFkZjJkYjFkNTk0MzBiM2E2MDFiM2I1OGRlZDNlMjBjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJmN2Q4NDg4ODBkZmU0ODQ2Y2NlNmQ4YzMxOGYxNzdlZDVhYjRjOTRjOTNkYzNlN2Y4ZjQ1MjczMzI3ZWJiOCJ9"
         },
         {
-          "resource": "repo://libs/chess/tests/test_lifecycle.py#L164-L177",
+          "resource": "repo://libs/chess/tests/test_lifecycle.py#L195-L208",
           "version": "repo-lines-v1:sha256:e7c794be10141d6848fa74592b3a0a5a4cee76d4ab7cf8816752d2926f85d6f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMjQ5NTg3N2E5N2ZhZDdmZmEwMTAwYTkwYTA4NzQwOGU5ZjdiMmRiMGY4N2FkY2VkNjcxNmVhZGE5MTNkY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYjA4YWM1YWE4Yjk0OTU0NWFjZjkxOTBiMDFhODI2YjQ3NjI5MWM4YjZjYzA5ODI4MDFkNGQyN2Q5YTBkY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZjUzZmMxNmY1NTgzZTQwMTVjMDhhNDg1NWIzNTkzYWNiMTRkNTBmNjYxMWU0NTIyNDhiODhmZGVkOTI2ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExZTA4MWY3YTBjNzFjMGU1YWY1MTg3NjNhYzdhMjE2ZGU5MTg2N2E5NzA5MWYzNjdkNmM5ZTY3ZWNjZDU3MTAifQ"
         }
       ]
@@ -73,15 +73,15 @@
       "statement": "The request key is a position fingerprint (SHA-256 of start_fen, moves and sorted restrict) or the chat message id; repeating the last turn's request retries it if pending and is a noop otherwise, and a run with no command retries a pending turn or is a noop.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L207-L222",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L224-L239",
           "version": "repo-lines-v1:sha256:409d9ff54ed4b61c797745cbe00ca6101b713a184147b3fa58bb9a2f2548d399:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMTM2YTlmNTM5OTM3ZmFmNmUyY2M2MDhiOWFlZDliMWVmMTcxOWUwOGIzODlhZDdkMWQ5ODJiZjVkNTBjYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYWEwNjMwM2Q3NWU5MDgzOTdhYzg4Yjg1MTFiODFiN2I5NzU4YWIxYTEzNzkyZjA0NGRiNGUzZmM1N2RmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhYjc3OWUyMWU1YjZlZjEyNDIwMWRmYzUzOTc4MGNlMzU0ZmFhMzg2MDY4ZmY0YjJiNDliMjlkOWZhODViMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1OTFiNTY1N2RjNTYyZWM3NTY4ZjA5M2IyMzJkNmIxYzdhOTY4NzIzNTRkN2Q2N2FmNzQ5YjNkOWZjZWFmNTYifQ"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/rules.py#L109-L111",
+          "resource": "repo://libs/chess/langchain_chess/rules.py#L183-L185",
           "version": "repo-lines-v1:sha256:b0ef029d0f3a1e81b3a3a0752405a0ad367fa03cb49c39aa62ed47657c22ee98:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFkMWI4Mjk1NTMwMTkwMDdkNjUyZDlhZWE5NjI1YTdjMTRmZTM4YmY4ZTY3YzhiYTZhODViODEzZjA0OTJkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlYjIzZjkwOWQ3ZjkzM2NlMWVkNzc3MzI4ZTRkZGI1MDNlNWMwZWI0ODUwNDJiMzRiYTczZWJmOGYyYjhmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyYjVhNzY2MTc0NzQzMzQ1ZDVlM2JlZWQyMWFlMzE4YmQwYmI2NmJlNjczOGU0YzYzNTdlOWNiN2I5YjMzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU4NWRjNTM5OGJlYzEzYmFjMTFlMTMxNjQyOTE2ZWMzNzhmOGFiOWZjODk1OTNhZmJhNTk4Mjk3NWZjNTEwYSJ9"
         },
         {
-          "resource": "repo://libs/chess/tests/test_lifecycle.py#L77-L86",
+          "resource": "repo://libs/chess/tests/test_lifecycle.py#L96-L105",
           "version": "repo-lines-v1:sha256:eb9f5a21e9c6931f3ded9c1fac21e0ba4e8564740143dba4789fbcdfe0bc67d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZjcwMjk5MWJmMzIzOTE2NThmMmJjYTA5ZWUyMGFjOTI3YzBhZWIwNmY1ZjNmMDI4Mjc3YzBjNWNhYTFmOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYWVkZDZjNWE5NTA1NTYzYTJlM2IyM2ExZTk3MTlhZGUyNGI3MjUwN2ZjMDUxZWQ1YTY1ZGYwMjQ0OGQyMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZTFiNDUyYjY2ZTkzYmVjMzFmOTRiMWJiZjVmZjM5NjEwNjdjZGE5NGQ4NTY0ZGIwYTg0NGI0OGI2ZTc0YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNzYxZDBmNjA4NTI5YmMwNmM4NjI2MTA5YjA0YWQ0NTk2M2EwZjdiNDYyNTg5MWIwZTdhYjM5ZTViYjEyNTYifQ"
         }
       ]
@@ -109,11 +109,11 @@
       "statement": "Rejected commands write the reason to error and remove the offending chat message from messages, without touching the game record.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L159-L170",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L176-L187",
           "version": "repo-lines-v1:sha256:a3540d7c15283eb31e355f92c3411c8f9ef04f51123e63327bbf30477e45a4bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3M2NlZTI1YzdmMDdhNjhlZGIwNjZhYzk1ODY2MTZhOWFmMTA5OTMzMTA5OTViZWZiNTI1NDNiZmZmODkxMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMjk1NmZhYTIyZjczZmNmZGIzMzU4ODFjOThkMjdiNWMxYTU2ZjYzNjUxMWEwYTlhMzRmNDZiOGM4MzVjOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxMjViYzAxOGRhMDRjM2U5YWYxN2EyMTY0NzJlMTBlZTljYTMxODE4Y2Y3OTcyOTAzZmVhZWI2N2Q4NzE1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxOWI2MDMzYzExYjU2NmU0NDQzNzBiNmM2ZGY2MjBhMzU0YTU4ZDAwNjdmYzEyZDAyOTYwZDFmNTYzYzNmMjEifQ"
         },
         {
-          "resource": "repo://libs/chess/tests/test_lifecycle.py#L219-L223",
+          "resource": "repo://libs/chess/tests/test_lifecycle.py#L250-L254",
           "version": "repo-lines-v1:sha256:b63aeb8d2cda5d8ec6bbaa19d3d37e0f474f014c0da6e78acd1e259e18233213:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYyOTdkNTg1ODViNWZmNmIzMjQyM2M2ZGRhZDc0ZDE5ZmM2Yjk1ODliNTllZjJmODcwNTI2ZmE4ZDFlZWNlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU0Y2I2MWY4ZGQ0Y2VlMzhmOWFjYzA5MTZjNmUzOGNmN2I5MWZhY2YzMjdkZDIzZDM3MjdiMmZlMzU5ZWU5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzljMTBlN2E1OTY0MzlkOTY4ZDZlODYzOWU4MzhlMDhlNmNhNTk2NGEyZTAzMjZiN2JkNWYxZjgwNmMzNjU4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY4MGIwZjI5MjhhYzBkYmYzZGQ0YTMxZDVjMTZlOTE5OGEyOWE2MDg2ZDM5Y2ZiNTdjMjBmNjBiZTMzYTY1ZCJ9"
         }
       ]
@@ -137,11 +137,11 @@
       "statement": "When a turn opens, initial_allowed is set to the legal moves filtered by restrict; if the synced position has already ended, the turn is opened directly as terminal with the outcome and a result message, and the run is a noop without calling the model.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L254-L294",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L266-L306",
           "version": "repo-lines-v1:sha256:2f096621c9a7e98f9a1232d8be563bd17f52d3db17c42262141d0e102b96b450:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNDExNTM5ZDUyNjVkZWM2M2ZjNzk1Y2Q4MzEzNWUxZGViMWRiZGE1ZTBjNzI3Y2U1Yjk3NTNkY2FlMmQzZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwYTYwZjIwYjU4NmQxOWUzNmFkYTZhNGRlOGY2ZTRkMmExYjVjYjI4ZTJkMDg3NGQwZGYxNWQzNDliZmQ5ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhM2VlYjdhM2Q2NzZkMzQzZTRjNjcwNGY1Y2Q2NDhkZTY1M2E3MzA3YzgxNTAxOWYyNjdiYWYwNzU5ZGJiOGEifQ"
         },
         {
-          "resource": "repo://libs/chess/tests/test_lifecycle.py#L255-L271",
+          "resource": "repo://libs/chess/tests/test_lifecycle.py#L257-L273",
           "version": "repo-lines-v1:sha256:8f0a5264316ecdae7f2ed0c3e33fc068f03da9e5d4a28944b3ebedf5062a19b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMzQ1ODNhNTk4NzY3YmY1NmFlZmViNjVlMjAzM2ExNjUxY2M0YzhkN2U2ZjBhZjNlNWNmZDMyOTNmOTMzYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTZkYTRkM2IxMGVlNjIzNmRjZWMxZGZjMDdjM2I1OTZjYTc5MTYwNmMyZGY4NjYzZDY3YzhhOTQ3NjNiMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMWEyOWVjYWY1M2MyZjgyNGYzY2E1MTkyMWIyYjc0YTA0YTU2NDI1ZjExOWEwMmE2MTJmNzZmMTU5OGFkYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ZWVjOWYwYzgzNjZkYTBlNDJhNTE1MTJkYmE0NTU1NTIyOTU5ZmUzYzdjOWRlOGE5YjYyMWIyODVlYzg5YTAifQ"
         }
       ]
@@ -151,11 +151,11 @@
       "statement": "Retrying a pending turn that already holds a validated proposal or terminal_intent jumps straight to end for finalization instead of calling the model again; otherwise the retry resets decision keys and restores allowed_moves to initial_allowed.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L353-L360",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L439-L446",
           "version": "repo-lines-v1:sha256:e2e57e28f2d03253ca1d7ef3a3131306fac3d50cb1ea24b22699a84503565411:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFiNzA4MDkyMDMyOGFmNmMzOGY1MzVlODUwZTIyNjJjYTRhZjdjMjdiZjRlYzM3MzVmZThkNzc0ODY3Zjg3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEyYzZkMzE5Njg5Y2IwNjU0MzJmNjU3MTI4YjQ3ODVmNWQ1OTEyNjNhNGQ0MmU0M2RjNmYwZTNjMGQ4YjdjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM2MjhlYTgwOTc2ZGI3MjQxZDY4ZWU3MWM1YTc2NjQxNWQ1NTdiMDZiOGZiMzhkOGVmYWM5OTFiZjY1OTE0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjZWE4MmQ5MzY3MTQ0NTc0MzMyYWQzNjdiMGQ4NzRkYWExNjNiNWE4NTk5NmZiZjAzYTcyOTYyYjVhZDA0MiJ9"
         },
         {
-          "resource": "repo://libs/chess/tests/test_contract.py#L324-L345",
+          "resource": "repo://libs/chess/tests/test_contract.py#L350-L371",
           "version": "repo-lines-v1:sha256:eee428a5d07950afd438833ce0c6d671cc078703e344595eda5585ab3b636343:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMzczYTFhNGQzMTEyMmJlMjM0ZjA5ZWM0NDA1MDg1NjcyYmJmYzY5NmZmMjA0MjY3NTQwOTdmYzg4NTg1ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYTZiZDM2MGMyOTJjNTZmOWIwYmQ3MjczMDJmZDQ0NzcyNTg3NjZjNDE2ZTY5ZDM5ZWVhZGY2ZmQ0NDI3MGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NDFhODM0NDRjMmRjZjIyNzUzZmEyMWRiYWE5ZjY0OTJiM2MwNjg4YjM1OTViZjlmYTRjODc4MTQ5ZjFkN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmOGM5Y2VkMDg5ZmIwMTZjOTViNGM5YmNmM2I2MTk3MjAyZTBjMjM1ZDAzZGE5YjU0OTFmNmNjOWJmMmEzZTcifQ"
         }
       ]
@@ -165,11 +165,11 @@
       "statement": "Extension before_model hooks must be idempotent because an illegal-reply retry re-enters at the first before_model; decisions should be frozen per turn_id and replayed as current allowed intersected with the frozen set.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/contract.py#L61-L62",
+          "resource": "repo://libs/chess/langchain_chess/contract.py#L66-L67",
           "version": "repo-lines-v1:sha256:ee984bf0db26bc817a5387c609eb5894aadea72db4636cbd3cd9bc5704cd614b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWYyNGU5NTAzMjRhMjk3NDJmYWUyZjYxNzZhNTU1MmFjNWZkYTlhOWYyODZhOTNkMzhlYjllNTJlZWVlYThkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI2OWQxMzg2MGE4YWQxZTVhZWE4MTBjNmRlOGI4N2UwYzE2NmZiOTc2NGQwZWMzZGI0ZjE4YmYwMzkxM2NiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGU1MDdiZGI0NTA1MGNmZTYwN2Y4Nzg2Y2IyYzA2ZWZmNmUzMjE5YmFiM2I1Yjg4NDIxZjUxNTIwNDJhMGY3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNhM2FiYmQ1MTk3YWQ3MmQzMWI5Yjc5N2I3MjdjMTgyYTYzNWU5ZjJiMmEzMmM5YTM2NThkNWYxOGU1ZjBkMyJ9"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L507-L522",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L583-L598",
           "version": "repo-lines-v1:sha256:22c5516496fc6403adccfad94a6661a3bed4a554c01c1de4a196bdf12765a1bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNjY5MGE4NWMwYTJmMzk0ODg4MjIzOGI4MDNmMzMzYzM2NDA5ZjMxYTRhMDk5ZTc3ZjkyM2E0OGUxYzBkYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzNGEzYjdiYmQ1NTk1OGE4YjAyMGI4MmYzNGJlNDcxODI4YzcxMWM5N2ZiYTA4Y2UyYjM3Y2JkOTY2MTdhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNzRjZDgzZmMyMGVlMDAxOGEzOTM4MWIwNDM3Mjk3ZWQ3MGQyYjcwMTk2Mzc2MmJjYjM3ZDJlMGFiMmJmYzEifQ"
         }
       ]
@@ -203,7 +203,7 @@
       "statement": "Empty AI replies are stored as the '[no text in reply]' placeholder because Anthropic rejects replayed assistant turns without text, and the feedback tells the model its output budget was probably spent on reasoning.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L381-L390",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L488-L497",
           "version": "repo-lines-v1:sha256:13d56019718c994f843b70d5c2636fc6a646bd02bc09b684cb0adf05445da8bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMDhjOTU4YWZjZmE1Y2IxMmYzMzc1MDFlYWE3YTUyNWJkMzIxZjQ1OTE3YzNlZjBkNGExYjQxMDQwOGM3NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMmMzYjFkZTAzMTM5YTNhMWU1YjdmZTZjMmVkZDA2YmViMDkxNjZlNTA2ZjA3ZjFkODA5NjlmZjdkMWRiMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMmRlMDg2MWY4NzBiN2VmMDM3YTdmY2E0MzkzMDAyZTdmOWZhNDg3MzJlMjlmZWUwMDdmMGEzMzI4MTgxOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZTUwODUwNGMyZjJlOTc5YzZjZDg3MDliNWI0NjVmZDFkNjQ4ZWI0ZGNhYmY3NjVlZTNjOTgwOGYyMjBlYjIifQ"
         },
         {
@@ -211,7 +211,7 @@
           "version": "repo-lines-v1:sha256:83ff0a593d691d0ac80545b3d7fbcee1dcbcc05f9b2766030d795fda356c1bce:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc2NWVjNjRkMzYxY2Q3Yjg5NDE3YmQ1NmZmMzAxMTEwMzBiZDM5NjJkODdhN2E0MDI5MGU1ODg4MTFhYTc4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgzYWIwNmNmNDEwZDU2MDFmMGNmMGJhNjA1YmJhYWNlZjc0ZWM5MTdhYmZjNjc5ZjkyMmY2OTMyZmU2ZTFmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE5ODQ0MGI3YTgwNGRlNWIwODdhNTdhNGYwMzc3M2FiZmZkM2UyN2Y0YWUxNDFlNDY4N2U3MGE3ZWZkODllOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYyZmU1NjIyODRjZDMzNDQ0MjhiZjQ5M2ZiYzZkODNmNmM0OGRiMGEzZTc1ZGUwMTQ3N2VjNTdhNDJkODliNiJ9"
         },
         {
-          "resource": "repo://libs/chess/tests/test_lifecycle.py#L321-L328",
+          "resource": "repo://libs/chess/tests/test_lifecycle.py#L352-L359",
           "version": "repo-lines-v1:sha256:b3f625178fa3ef054cb61ff5200ae4b4c77890581446ce53063efe1caa1f0f8b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ1ZWNkNDJmMWQyNDU0ZTViMzU2NzQ5YzQwMTZhNWU0Mzk3MDhhYTJiZDUwNTg4MzMxYWFjYjgwYTllNDE4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ExMDVkNjg0MzY4MWNmNWZiNjM0YzQ5MTk0NmIxMjk4OWRjM2QyYzgzZDFmMDZmZjI1NDY0ZmEyZTBmODM2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUyMTllZDRmMjNkNzllMTU2MmE0ZjI3MWI1YjZiNmZmZDc4NjBhZjg4MGUzN2VjNDYwNzlkNWI0YzYzNmY1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JkODljZTVhNTk0YjJiOTg5NjJlYzg2ZDZlNGRjMGY4ODdhYTlkNmI0ODJkOGNjOWJlYWI0MWM4YjYzMjliMCJ9"
         }
       ]
@@ -222,7 +222,7 @@
       "evidence": [
         {
           "resource": "repo://libs/chess/langchain_chess/errors.py#L19-L60",
-          "version": "repo-lines-v1:sha256:1600500638a948bc4fa49a2dfe4290b44d20778618abe815749d5217096b1493:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMmE4MDM5NTFiZTI0OGY4NzI0MGZlY2E3NmU3YjZlOTAyMTg1MjRmMWUxNDFlMjZiNjhkZGI4MzUzZGU5Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZDJmZGRmMjE4NjkxZWI3MjBiNDI1Zjk5NzM3ODRjMTk4M2UzNjI0Y2M1OTViNmE3YjE3OTczYmFmZDJlYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:b94bdd152a5e3383d1e37957d5f88cbca9c395bd5c32a20a0842673467b0e66c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMmE4MDM5NTFiZTI0OGY4NzI0MGZlY2E3NmU3YjZlOTAyMTg1MjRmMWUxNDFlMjZiNjhkZGI4MzUzZGU5Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZDJmZGRmMjE4NjkxZWI3MjBiNDI1Zjk5NzM3ODRjMTk4M2UzNjI0Y2M1OTViNmE3YjE3OTczYmFmZDJlYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L518-L544",
@@ -275,7 +275,7 @@
           "version": "repo-lines-v1:sha256:be084cd73c710e370d268946f7af3f3d366edfe713e023f6506ec99b30f45d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZGYzZDA3ZmMwNzY2MGRjNzA2ODY5MGU1YWY5YTAzNTI5NmM0ODNhNzJiMjRhOWU3ZWRmMTY1MzQzYjE2YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMDhmN2I4ODYzMmU1YTE4ZWUwOGMxM2EzMWRhNjQzMmZiNmE5NzRjMjg4MmI2NzQ4NWRlMjMwMmM1YzI0ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMjVhMzVhYTNiNDUwODIzZmZhMGMzMGU5N2RhZmY1NTZmZDgxODYxMzNkYjdjZmIyYmMyMjhkYWM2MWJmMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjM2Q0YzVjMmU0ZTQ4MmMxOTZkZmE4NzljNzI5N2Y0MTQ2Nzg1ZmFhNDg2NDM0NDVmYzJhZDJjZmViMzgxOTAifQ"
         },
         {
-          "resource": "repo://libs/chess/tests/test_lifecycle.py#L276-L284",
+          "resource": "repo://libs/chess/tests/test_lifecycle.py#L307-L315",
           "version": "repo-lines-v1:sha256:530a91098c55a826ed44b95ab3ce0efa8b491d7f5210e98bd1989c50b5a0c4db:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA4MzIzZTQ4ZmE5Nzg3M2YzYWQ4NzdjNWUxMTUyOGY5MzMxMWI2YjE0N2Y5ODgyN2JlNjU5NzU4NTdkMGZlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU4ODI0YmNlYTJmNGFkZGFmNDkzZTY5YzFmNGRiMTcwZGM4ZGMzM2FjMjE1OTJmOTViOTVlYWIxOTY0OGQ2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc1YTA1NzE3YjZhNzYxYWM4MDQ2ZmNlOTZhNDgyNTVhYzdiMTQwZGI2NmE5NDZmNjAxOGIwNmQ2NDVlZTJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRjZjcyZDZiMDZhYjQ2ZTkxMGRiMWE1OWY5ZmYxMmI4NjMwNTk4NThhNTMxOGYxYzkxNzUwMGY1MzA4MWE4ZCJ9"
         }
       ]
@@ -285,7 +285,7 @@
       "statement": "after_agent finalizes atomically: a terminal_intent makes the turn terminal with the outcome; a proposal is revalidated against legal and allowed moves (else ChessContractError), appended as a ply with source, analysis, model, turn_id, latency and extension ply_meta, and the turn is marked committed; a missing proposal and intent is a ChessContractError.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L539-L600",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L615-L676",
           "version": "repo-lines-v1:sha256:867f7bd7093456ea67efa5e6f15151866fbbfbf302e1e1aaee8eb361ea5f86c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YTJhZDQyNWVhODA0MGUzZjczYWNlMTg5YzJhNDRhODE1YzA5Y2Y3M2Y3MzNlNThjMTRlNGRkMWI5MjVlN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMzU3YWY4NmIyNDRhZDM5NWRkMGJkNTgxNzU1N2I0Y2MyOGFkYjViODE0YTJmYmViNDFiMTdkNTZiY2U0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwZDM3NTEwYWRhNGZjMGI4YzViYmFkYWQyY2Y5YmFkMzBmOTRlMWM1NDhjMzU4YThlMjUwNzdiNjhkNTFlZWMifQ"
         }
       ]
@@ -309,11 +309,11 @@
       "statement": "ending() always applies automatic endings (checkmate, stalemate, insufficient material, fivefold, 75-move) and, only with draw_claims='auto', a threefold repetition or fifty-move rule that has actually occurred, never a draw merely claimable by the next move.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/rules.py#L34-L50",
+          "resource": "repo://libs/chess/langchain_chess/rules.py#L35-L51",
           "version": "repo-lines-v1:sha256:5ab9efbb0ffdf43a8aa8ef86224e70c4a71cb86b2280ed82694e983d6af950f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNDJmOWZkMzQ5YTkxOGQ5MGVkOTY0ZjZjYzM3ZmY4ZjVkYTJhMWYzZDBmYTkwZTY5MTU1Mjg0M2JhZjE4NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTYwMGE3M2QyZTAyZjM1MmI5MGZlZjFkOGQ2MzgxMWJhNGE4ZWUwYzFiZWFhN2FlNDY1OGYzNmFhMmUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYTkzYTg1YTg4Yjg1MzQzNjZjZmM4MDU3MzdkNzBhZDA5NzU4ZDBkYTJhNjZlYjRmZmZmMWM2MTZlM2QxNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNGJhNzNkMDc3Y2Y0MDZhYWFhYTc3OTgyYmE3MzE1OGE5YWMyNjc1OTAwZmEwYTQ0ODFmODQzMjAyOTBiNzAifQ"
         },
         {
-          "resource": "repo://libs/chess/tests/test_rules.py#L39-L49",
+          "resource": "repo://libs/chess/tests/test_rules.py#L45-L55",
           "version": "repo-lines-v1:sha256:e670fecbeffff94cd6c51f103d13fb0eb05a5f78529b76e93ff66bbb1b4ef497:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYmQ3NjMxNDc0MWJkYjcwOTIxYTgxMTk3YjU5Y2M4ZDYyYmU2OTQ2OTY1NWYxNTQ3Y2M2YTRiN2MxNTY4ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZmQxY2FiOWI3NzAwYzZjZmZlYTc3YmEwMGQ3NDkxZjliNzFhNTMzNDE4YmVkNDk0YzU4Mjc0ZWQ1MjBhODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNDc0NGZhYjIxNWYzMjNjNjc5NGMzMTQyN2YyYTRjN2IyOTRhNzJkNDJkMTg5YTU0YWFkZmVkZTkyOTNiNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2Yjk1MmU0NGEzMGRkNjEyNWQxYjZjZTI3NzZjMTg1YTM5ZWU5MTJhZmJiYWI4MzZiN2FhNjQ4Y2RiODU2MzEifQ"
         }
       ]
@@ -323,11 +323,11 @@
       "statement": "replay rebuilds from the root and checks for an ending before every ply, so positions containing moves after the game ended are rejected as CommandError.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/rules.py#L78-L86",
+          "resource": "repo://libs/chess/langchain_chess/rules.py#L79-L87",
           "version": "repo-lines-v1:sha256:2717c2a0a4653958bdebd2082df31ae7cb0903190b9870683030aba02c1a9ce8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI5NTNkM2ZiNjA1MzcwN2RiYzZhZjlmNDk4YjBkZTk1ZWRiZjQ2NTA4MmQzNDYzNjgwZGY1YTU0YzJjZjY4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU4YWUwNjc4M2EzNDc5YjUxODQxYTQ4OTA5NWQ3Yjc5MjEwMjQ1MGZiYTJlYTgxMTM1MzYzY2ZjOGZiZGUwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk2ZDdmNGEzMmJiMmJhN2IzN2UwNjYwNzU5NGY5YjQ0YjVlY2JiNjk2M2QxNTFlZjM0NzU1ZTQ1ZWM5YTA2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYwOTc2MTRiNGUwODAzNzk4NDY1MzUzOWQ1NjNiMWFhMDk2MzY3YjliZDg2MDM4OTkzOTVlODAwNDU5OWM4ZSJ9"
         },
         {
-          "resource": "repo://libs/chess/tests/test_rules.py#L52-L58",
+          "resource": "repo://libs/chess/tests/test_rules.py#L58-L64",
           "version": "repo-lines-v1:sha256:95d92f320d26ff73811b2fc692b029fc250e99c36280f8aec156644f50780cfc:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI1OTFhOTVkZGQyZWVmMDU4OTlhMWJlMzllY2YyZTM0YTc3MGEzMWU1ODhkYmExYTViZjcwZDFmNTQ5MWE2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y1OGJhMmZlOTkxNTRhMjEzNmY5ZjM1MzdkNzJjMzFiMTU2ZTY3ZGRjN2I2MTc4NjQwOTYwYzMwMmQzM2MyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTJiZjUzZDM5ODg0N2U0ZjI5MjY4ZTE2MjZhZTY4ZjA4YjI4ZmViZTY3ODM2M2YzOWVkYzEwYThiMmRiNTZmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM1NmM0Yjk2MWVhNWUwOWFiZDU0NDZkZWU5YjI4NDQwMjliMmJhMmQxNDY0ODcwOTUxNzEwMzVjZGIwNWZiNiJ9"
         }
       ]
@@ -337,19 +337,19 @@
       "statement": "turn.latency_ms, copied onto the ply, is the time inside ChessCore.wrap_model_call plus each extension's turn_latency_ms added once when the turn finalizes (System 1 reports its frozen ranking time).",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L150-L157",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L151-L158",
           "version": "repo-lines-v1:sha256:9bbee8a0b8f0da39f8c7f36e1d7eb27103442ce57f3720897e3d5819950968ee:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ0MWQ0NDE1ZjVlYmQyZGVkYTRkNTlkYjMzM2YxMzczMzkzZWMwYTc2M2YyMjlhNzIyMzI5MDA4ZGJmZWU2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzZmNjk3YzQzZjg3MWIwOGNkODRiYmQ2MWQzNzdmYzJjZjFjNmY2NDJhZmM4ZGFhM2JiZjVmYzBhMjQwZGZhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU1ZTYwM2ExZGY0YzMwNDljODVlOWMxNjQ5NzFhZGUzZjkyZmM5NzgzMmFjOGEwZjc4NjQ5OTQ1OGNkNGRmMCJ9"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L389-L399",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L473-L483",
           "version": "repo-lines-v1:sha256:ec0176abf12ddc2ea3238744fb8d6aeab8fd223458fda52f653baa880f71e359:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWJjZDBjYzY5MTNkNGY1MWViMjFlNGY1YWZjMmU5MGY4NmQzNmE0NTBiYjQyY2IwNWM2ZjNlMGQ3MDZmOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MDJhYjNjOTViOWMzZGEyNTY1Y2E5YTFjZjFiODc4M2Q2ZTIwZTUwYWJiMzQzN2UxODU2Nzk4MjJlMjVlMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNmE1NjcwNTJkZGU2YTU1MWIwODQ3ZGM0ZDQwMDM2MTIxNzFmOTk5MmY1YjNlMjYzN2ExNWFkYjU3MGViZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZTM2MWI1YTQ1OWI1ZjhiMDk1MWYxZGQ5ZjRhZmQ3Nzc0YWJjYThhMDhmZTZkN2M5OWM5MThlOWMzYWMxMWMifQ"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/state.py#L85-L86",
+          "resource": "repo://libs/chess/langchain_chess/state.py#L86-L87",
           "version": "repo-lines-v1:sha256:9334fff4d7aa841099d2c7d4ae648f533c0a83061ed0996c00205b3152f9a45a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY4MGRmN2Y5MjVhMDIwYWM2ODMwODhkMjU1NzYwZWYyNWRiMWYyZjcwODg4Y2E4NDAwZTdiMzUxMjM3ZGE3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlmOTQwNGU5YjBjYjBhODMzNzRmNmVkYmZlOGI5OGMyZDQyOWNhZjQwMTRjMmNjYjQ4NGZjMTIyNWFlODM3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQzOTdhNDA0ZTk1OGI3NDg2N2IxODYwOGU4M2ZlMTJmYzc4M2EwOWFhYzdhYzQyNDFiOGM2YWM2Nzc1M2Y1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJkOGEyMTMzMTg3M2Y0YzZmOTA0OTJjNGEwZGQ2Nzg2MTNjMDVjMGM0NmFhOWRjZTcyOGJlODlmODA4MTBkNSJ9"
         },
         {
-          "resource": "repo://libs/systemone/langchain_chess_systemone/middleware.py#L298-L300",
+          "resource": "repo://libs/systemone/langchain_chess_systemone/middleware.py#L320-L322",
           "version": "repo-lines-v1:sha256:62f37943d4478ff9b3b1237f2b6033f27d62d120b4c3787e1cfd27ffda3ebbda:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVmNGQwOGJiZmZhMTc2OTJlZWJjMjAwYjc5NjI0MzJjNTJiMDBmMDYzNTY0NjRjNjlmNTM0YTdjOWIzYTVjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU2NjQ4NjZlNzJhNDkyNGNlZGUzNjFlMmI5ZGQwN2I1ZDhkYzI3M2M4NzlmZTFkOGVmZGJjNTJhYmJjY2YwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjE4M2UxYWQ3MzQ3ODBiOGUzMzBiYTc4MmVlMmQyMmRjMzlkNWFjNGQ5NDQ1OTg1NDcyZmNkMDljZjFhZGY0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjYwZGFmOGE4NzNjM2FmYTA2MGZkNWY3YTA1ODUzM2RhZTNiODZkNDBmNTg2MGEzNDY1N2JjZjg2ODQ2NTJiNyJ9"
         }
       ]
@@ -363,7 +363,7 @@
           "version": "repo-lines-v1:sha256:91bdc6245468b51795c8cc43dcd77feeb289c26bc0ef584e0f49cf181fcc142a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNDNjNGYwM2Y5ZDYyOWUyOWJlYzAxY2VhNjc5YzNmNTg1NWQ2ZTM2ODQ5MTM5MmZmYmYzMzc4ZDc4MjEyY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiY2UwZjIwYjE0MzliMmIyN2Y2ZDIzMzc4YjBkY2ZkNjA2ZDNlNzNlOTI5MzI2MDAxMGNjYTIwMGY5MDlhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NjQ1NzliN2Q0ZGRlMjU2YzRkNjVlOTViZTQwMWRmZTQ3YzQ2MTgxODU4MmU2ZmUxOTk2MjJiNmFhNGE3YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliOTI4ZGJlNDY2MWYxMGI1YzFkYTQxYzI0M2EwYTk2N2I4Yjk0N2NjYjg3YzQ0YzM3NDE2MjljNzJhYzU2MmIifQ"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/summarization.py#L169-L182",
+          "resource": "repo://libs/chess/langchain_chess/middleware/summarization.py#L170-L183",
           "version": "repo-lines-v1:sha256:cdbc14543a40f3188b3fcca23f356d1f89cd8042513c6135e11e0f53d081d578:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NjE4NjI4YzBiZDE2MzJiZGY5NzdjZmQ0OTczZWFmNTliNzA4YzFlNzQ0NzgwOGYyMGY1YjA1NjczZTlhNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlN2M5NTdiY2I0NGZiNjczYzk4YjAwNTBhNzVkMzgwODJkYjgxZDkxOGRlMzEzYTNmMDdjMTIzNTMwNmQ3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4NjE4NDVkZTQ2OWU1N2Q4OTY1OWI4N2I5YjBmZmY1MGQ3NDE1OTA2MWIwYjE0YzkzMDhjNDdiYWM0ZjljNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -377,7 +377,7 @@
       "statement": "The Agent Server always builds the chess graph with fixed_topology=True and GameSetupMiddleware, and build_agent then always includes a System 1 node (NoSystemOne when the policy is llm); the model-free shape() graph used for reads and introspection is built with NoSystemOne, GameSetupMiddleware and fixed_topology=True, so it matches the running graph.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/graph.py#L77-L117",
+          "resource": "repo://apps/server/langchain_chess_server/graph.py#L92-L132",
           "version": "repo-lines-v1:sha256:9f193a3866c85176fb9e23358cb9c0164384016262881a439734da86fb787cf0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NjE3NGYxNDBiNWU5NGRmZTk0ZGI4YzU3ODAyN2E1OTE2ZGJhY2Q4Yjc1NGQ2OTdiODllYjUzMjNhYTRhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YjVmZjlhZmFhYzY4N2E3ZDI1Njc0ZDlmOGU2YjUzMjViNTVkYjgxZDg0MjQzYjMwNWI4ODYzM2M2YzM4OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNDg5MTBhOTMwN2E4YmFiMDA3YzU0NmY1YjIyODNmZmE2MTQyYjhiZDUyOTU0ZjhjMGQzMmYxOGMzMzI3OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -391,19 +391,19 @@
       "statement": "Each run writes a fresh private invocation {id, action, opened_turn}; opened_turn names the turn this run opened (pending or opened directly as terminal) and is None for retries, rejects and ordinary noops.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L277-L294",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L289-L306",
           "version": "repo-lines-v1:sha256:9f34818bb1854e3d1797f40549b1ccf950adcee4d7f21cbb6614cfcb8c43fdd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYWIzZDI0NWEzYzNmZGRhY2RlMGM3ZTk2OWE5YTgyOTk2YjBiM2YxNzUwYzA1N2M2NjU1Yzg5ZGFmODE0ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYTg4N2U0NGVmNWMwZTJkNDk4MmI1MDZiODU2M2JjMWMxYjUzZjJlZTZlMGE0MDIyNjcyYmE1YmY0YzVlMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhM2VlYjdhM2Q2NzZkMzQzZTRjNjcwNGY1Y2Q2NDhkZTY1M2E3MzA3YzgxNTAxOWYyNjdiYWYwNzU5ZGJiOGEifQ"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L364-L371",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L439-L446",
           "version": "repo-lines-v1:sha256:e2e57e28f2d03253ca1d7ef3a3131306fac3d50cb1ea24b22699a84503565411:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFiNzA4MDkyMDMyOGFmNmMzOGY1MzVlODUwZTIyNjJjYTRhZjdjMjdiZjRlYzM3MzVmZThkNzc0ODY3Zjg3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEyYzZkMzE5Njg5Y2IwNjU0MzJmNjU3MTI4YjQ3ODVmNWQ1OTEyNjNhNGQ0MmU0M2RjNmYwZTNjMGQ4YjdjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM2MjhlYTgwOTc2ZGI3MjQxZDY4ZWU3MWM1YTc2NjQxNWQ1NTdiMDZiOGZiMzhkOGVmYWM5OTFiZjY1OTE0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjZWE4MmQ5MzY3MTQ0NTc0MzMyYWQzNjdiMGQ4NzRkYWExNjNiNWE4NTk5NmZiZjAzYTcyOTYyYjVhZDA0MiJ9"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L78-L81",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L82-L85",
           "version": "repo-lines-v1:sha256:ee3b7a40acc38b0fb71f9c1e4a78cab1e485af905cbe9ecdadf858443b00d012:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNlZGZlYTc0YjU2NmIzYTVhODEwYjg3YjFlZTg1ZWEyMmFlZWUwZDhmYTQ0ZjgwZGZjYzM1MDAwYmQ1ZWFmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4NzQzZTIxZTA2ZTBiZjU3OWJlMDM0Mzk5OTg3M2Y3M2Q5NDJhOWE5NTY3N2EyOWNlODMxMjEzN2QwNGViOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTVmZjA0YTkyZjJiMTI4ODJmNzIzNDc1MWY5M2Y1MzA3ZTVlYmEyOGZmOWQ1NTZkYjYwNDRkZjEzYzkzOTRmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmMzZmRmMDhiOWY1NzNmNzliZGZkODExMDZjY2UzMWZiZGY0NjA2NWNhMjUzZTE4MjhmNjA4ODgyODYyNGE5NyJ9"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/state.py#L89-L95",
+          "resource": "repo://libs/chess/langchain_chess/state.py#L90-L96",
           "version": "repo-lines-v1:sha256:a70888bb45546d0fec5f398cb4601de9da2ad8712cd247d1081250377ad35727:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJkNmY5NDE0YzBjNDQ2MTk5NzI0OGFlNDQ4ODI3YjI4MDJhNTNkYTQwYjY2ZjM0OTFlOWMwMTk1ZGJkODI1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgxNDMyYzFiMTI5NzRhZWJkODc2N2FmYzFkMzdhMTRhZTc4NGNmOWUyZDU2MmI1ODFjMTM3NzZhMTdlZWU2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NmODRjNjRhZDMwMjRmOTg0MWU5OGZlOTg0MzZlOGQyYzgyYjc1OTQ0OWY1YThiM2UxZGFhYjRhZDExMTAzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRiM2RhZTE5YmU0NTdkMGE2YmQ5OTYyZDIxMDJhZjIzYTlkMzg3M2VmYWFjNzc1MzA4YzllNDE1YjUzNDVjOSJ9"
         },
         {
@@ -427,11 +427,11 @@
       "statement": "illegal_attempts is counted on the durable TurnRecord rather than in the reset decision keys, so a retry after a provider error keeps the illegal-move budget.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L500-L508",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L576-L584",
           "version": "repo-lines-v1:sha256:24b686fde7d87bfbab480e7175c06d251cb4b3f4bb52e12093a8dbd085cd00c0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg5NDUzYzY0ZTQwY2Q2NjBlMTZhYmFhYTkwYzM1M2MwYTJkOTM1MTBlMDgzZmQxYWQwZTE3MTk5NTk3MTc2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjlmMzY0NjJiYmE4OTIxOWM3NDRkYTQxMDQ2NDRhMTgwMDA1ODMyNWJjYTBmOWRhYzUyYzU4NjNjN2I2MjQxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY2Njk1ODQxYWZjYjMyMzRjY2U5NDM2OGJmNmU3ZDljMDQyYWFmMTEyZjY4MTNmZGI4YWQ5OTc1NGNlYTMyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDBhNzdmMGNlNGU5Yzc1OWY4ZTgzN2FlZGFlMTY5MDk0ZTc0ZmMzY2FiNzE4NzlhZmU3MmExYjgxYzJiYmYyOCJ9"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L63-L71",
+          "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L67-L75",
           "version": "repo-lines-v1:sha256:9ee200ec424f75024c783502a2695957eb550d112cc3375356e3196bc56bf107:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQxZjljZmM4ODhlNGRmODQ0MWE2MTc1NGMyNGRjOGRhMjM3ZmY5ODFkZjJmYWZlNjQ3M2M5NjQwY2JmNGQ4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2YwNDdlODIyMGZmNmVkYTQyNmE3ZTBkZDA2ODY3MDQ4OWUzZTdmN2QzZDYwMzIwZWVlMmIwZDMwZDlhYjNiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZhYzM1MTJhZTBlY2ViNzcyMjU3MWY2YjI3YzIxNzQwYTVhYzY1MGJhOWUxMGJiYmNmZjlkMjFkOTBjMTQ1NiJ9"
         },
         {
@@ -527,11 +527,11 @@
           "version": "repo-lines-v1:sha256:cbc67f15ae95d24bfffbb4faa86a24f6dcdfa00eb0086a7bc1106c3cf7253532:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JjNjdmMTVhZTk1ZDI0YmZmZmJiNGZhYTg2YTI0ZjZkY2RmYTAwZWIwMDg2YTdiYzExMDZjM2NmNzI1MzUzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JjNjdmMTVhZTk1ZDI0YmZmZmJiNGZhYTg2YTI0ZjZkY2RmYTAwZWIwMDg2YTdiYzExMDZjM2NmNzI1MzUzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTdkOTJkOTUxMDA4MDJjNWRhMDg3NTgxZDg5YTRkMWU0NGQxY2NlNzcxOGE4YzBlM2VkMGI3OTZiZDM2Y2I4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU0NDVjMzU4ZDIzYjhlNTBmMGNkNWQ0NTYyODU2ZWFjMWNhODVhOWM3MDk2MTEzMDMwNDI3NWQxYzM5OTQzOCJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L442-L442",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L449-L449",
           "version": "repo-lines-v1:sha256:d3fc3961039b271db8659f879a4096724e13d23b16056d21e1e8d05ef399e44d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNmYzM5NjEwMzliMjcxZGI4NjU5Zjg3OWE0MDk2NzI0ZTEzZDIzYjE2MDU2ZDIxZTFlOGQwNWVmMzk5ZTQ0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNmYzM5NjEwMzliMjcxZGI4NjU5Zjg3OWE0MDk2NzI0ZTEzZDIzYjE2MDU2ZDIxZTFlOGQwNWVmMzk5ZTQ0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTJkOTdkYzBiMGFlYjE1ZjhkMWU4YzVkYWFiMDQyNjU2MDcxNTI0MmEwMGE2OTIyMjlmZWM2MTM0ZTdmY2NiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QzYjljNzI3NTdmYTk0Njg0YmM2ODlmN2RkYWZkODkzMWIzMzczYzJjOWJlZjMwZTk3YzAyMTJlZWU5ODJhNSJ9"
         },
         {
-          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L59-L60",
+          "resource": "repo://libs/cli/langchain_chess_cli/uci/engine.py#L61-L62",
           "version": "repo-lines-v1:sha256:bcc3eab8e27160e68b2ae6e8a06876702c343cd0c56dfda16bec76ea7585ae32:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ3MDc5YzI3YTg0NmZkNTlhOTVkNWVjNTdjODBlYjY3ZDBjMTFiZWNjMTdiNDQ5NTE5ZWNlMTMwMGYzMzdiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA2MjE3YTg0NDNkOWViYjYzZDc4MWRiZDM1NGNlOTI4ZWQzZGQxYTQyN2FiNmRlMTVhZmVhYTg4Y2ZmODBhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGMwODIxNjE1ODBlYmMwYzExOTlhYzZiZmMxY2FlYTNjMTkyYmFiODJiZDgwYmMxMDMzNDBiMDRlZGE3ZDcwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE4YjljYzBmYmZkZTZjZmUwZGI2MWUxMGM4YWZhOTM3ODg0OTFlNjllZWJkZGEyMmQ1ZmM5ZTM4OTE4M2UzNiJ9"
         }
       ]
@@ -548,11 +548,11 @@
     },
     {
       "id": "claim_ad5a61b481184db2badb21bf8e513d74",
-      "statement": "A provider 400 error about the reasoning effort (param reasoning.effort or reasoning_effort, or effort mentioned in the text when no param is given) is translated to ReasoningEffortError advising removal of the effort setting, and the turn remains pending.",
+      "statement": "A provider error with status_code 400 about the reasoning effort is translated by errors.provider_errors to ReasoningEffortError advising removal of the effort from settings and model arguments; when the error has a param it decides alone (only reasoning.effort or reasoning_effort match, not a bare reasoning param), and only without a param does a mention of 'effort' in the text match. The turn remains pending.",
       "evidence": [
         {
-          "resource": "repo://libs/chess/langchain_chess/errors.py#L38-L60",
-          "version": "repo-lines-v1:sha256:837a75929d220085b12db2dfb5fcd930e6b90791698b3765029068f800ccdc90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMjUwY2FjNTg0YWUxMzFlZTFjODNkYmEwOWQ3OGFhMTg1ZTNmMWM2NDQ5YzRmYTQ2MDc0ZDY1Mzg5MmZkM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyYmQ0N2ZlZmEwM2Y1M2U1MzY5ZDA5YjFlNzFjYTUwNDIzNjNjMWRmMTI1MDE1ZmNiZDJjMDE1NDQ1Zjc0ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://libs/chess/langchain_chess/errors.py#L28-L60",
+          "version": "repo-lines-v1:sha256:c2d4870f57fbe39c6c6dba1a5259042ba390381c4a398f8ab74c07ec4ab0dd69:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYTBlODMxZDg4ODU3ZDg1YmNlZWVlYjE0NWY4N2VhMGM0NzY3NGQ5YjZjMjQ1ZGM0MzNlNzg4NjczNTcxNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmMDQ3ZTgyMjBmZjZlZGE0MjZhN2UwZGQwNjg2NzA0ODllM2U3ZjdkM2Q2MDMyMGVlZTJiMGQzMGQ5YWIzYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://libs/chess/tests/test_lifecycle.py#L372-L385",
@@ -613,10 +613,30 @@
           "version": "repo-lines-v1:sha256:f4d3e88bf17c9ade8a906d8a2285fc6143c81501abf37d7eb8c65edfb76d9155:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjODZiZGEzOGYzMzhlYjUwYWNkZDUzOTkyZWNmMzkzOGI2MjIwYjMxZjQ0M2UzZjIzOTczZWIwMTBmYzhmMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOWMxZTYxNjRlZWM2OTM2NDk1ZmQxNWY1MGI2NTg5Y2E4ZDU3M2MxNDAzYjNlYzk0OGYxYjJjOGNjYWE2MGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczYTI5ZTllYmM5NDgzOWUxZTMyOTUwNDY5ZWUyYjlmZTFiNzNlODQ5YzFjMmQ4OGY1ZWNjNTE2YzEyMDdhNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNDhlYWU0YjVjNzM3NjQ1NjRmYTA1ZjUxYmEzMjY3ZmViZTdjOGM3MDAzZjVjYTk2MTg5OTU1MWI2MGY5M2UifQ"
         }
       ]
+    },
+    {
+      "id": "claim_26b43d26e26c4bf6b16214bd1ed1d116",
+      "statement": "provider_errors checks for context overflow before checking for an effort rejection, so an error matching both is raised as ContextBudgetError; errors matching neither propagate unchanged, and translated errors are chained to the original.",
+      "evidence": [
+        {
+          "resource": "repo://libs/chess/langchain_chess/errors.py#L49-L60",
+          "version": "repo-lines-v1:sha256:6435213ecff721727b9d08171e21bb6e12b6a37d8ca2ca21d299abfe8a23fcc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYzM2MxMzI1NjlhNzQ5NDZiMmZjZjU0NmNhM2M0NDI1ZGEwY2E1Y2Y2YjY4NmMyNjA5MGZhYTlkMTEyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxOWI1MTc0MTQzZGY2NGNjMjQzNzczYzhkN2I1NjEwY2E1NzZjM2ZiNjM1NTBmZmQyM2VmOTVhMzdiNDNkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e54a13aa8b1944c7bded8edb86f3a887",
+      "statement": "ChessSummarization.before_model runs its summary call inside provider_errors(), so provider overflow or effort rejections during summarization are translated the same way as in the move call.",
+      "evidence": [
+        {
+          "resource": "repo://libs/chess/langchain_chess/middleware/summarization.py#L151-L167",
+          "version": "repo-lines-v1:sha256:6949b1929a40908d3e2d58a8c3919f18bcd1e43839453a8c862b8a9ec64ba548:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YTRlNDUwMDc5MjlkN2U3YWY4ODM1YWY5NWI5OWRjODYxMGRjYzZmNDU2OWNiOGVhYjhkYWQ3Y2ZhMDMzMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjQ3N2QwNjMxMmRjMzVlNTQ3NzAyYmEwNmIzZDI4MDc2ZGJjYWEyMmE1NzBiZGI3OGI0MzdjNWYzMDAwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0OTljZmY0ODcwMjVkZGE3OGE0ZGU5ZDRiZjI0YjYxOTE5NWZiZGQxNzY0MjMwMDJhNmQwYTQ1OWM0MWJhYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3MmY0ODgxNTZmNTA2NTc3OGRjNjBkNTA5NzhiZDAyYjYwMmYxMDlhOTA0ODg4ZTc1YTlmZjQyOTUxZTg4N2QifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.6.0",
-    "at": "2026-11-01T01:10:29.908Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }

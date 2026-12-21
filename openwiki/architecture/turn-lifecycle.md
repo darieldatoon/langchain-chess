@@ -4,8 +4,8 @@ title: Turn lifecycle
 description: How create_chess_agent assembles its fixed middleware stack (including fixed_topology and the core-owned StallRetry) and how ChessCore plays at most one turn per run, covering command classification, resign and draw control commands, invocation and opened_turn bookkeeping, pending, abandoned, committed and terminal turns, reply parsing, illegal-move retries and forfeits, stall retries, the forced-move shortcut, failed provider calls, provider error translation (ContextBudgetError, ReasoningEffortError), atomic finalization and draw claims.
 tags: [chess-core, turn-lifecycle, agent-loop, middleware, retries, finalization]
 verified:
-  - by: openwiki/0.6.0
-    at: 2026-11-01T01:10:29.908Z
+  - by: openwiki/0.9.0
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-88d085345a1ecd09c61f7ab0
     resource: repo://apps/server/langchain_chess_server/game_setup.py
@@ -51,19 +51,14 @@ sources:
     resource: repo://libs/systemone/langchain_chess_systemone/agent.py
   - id: openwiki-source-3c3f476720af9ceef23b678d
     resource: repo://libs/systemone/langchain_chess_systemone/middleware.py
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Turn lifecycle
 
 `create_chess_agent` (`libs/chess/langchain_chess/agent.py`) is a thin wrapper around LangChain's `create_agent(tools=[])`. It passes no tools. All chess behaviour lives in middleware, and one middleware owns the game: `ChessCore` (`libs/chess/langchain_chess/middleware/core.py`). This page covers how one run becomes at most one turn, and the invariants you must keep when you change that code.
 
-<!-- openwiki: broken internal link [/openwiki/concepts/middleware-contract.md] link "/openwiki/concepts/middleware-contract.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/concepts/state-record.md] link "/openwiki/concepts/state-record.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/concepts/prompt-and-memory.md] link "/openwiki/concepts/prompt-and-memory.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/architecture/system-one.md] link "/openwiki/architecture/system-one.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/operations/runtime-behavior.md] link "/openwiki/operations/runtime-behavior.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-Related pages: [middleware contract](/openwiki/concepts/middleware-contract.md) (what extensions may write), [state record](/openwiki/concepts/state-record.md) (the keys clients read), [prompt and memory](/openwiki/concepts/prompt-and-memory.md) (what the model sees), [System 1](/openwiki/architecture/system-one.md) (the main proposer), and [runtime behavior](/openwiki/operations/runtime-behavior.md) (what production runs look like).
+Related pages: [middleware contract](../concepts/middleware-contract.md) (what extensions may write), [state record](../concepts/state-record.md) (the keys clients read), [prompt and memory](../concepts/prompt-and-memory.md) (what the model sees), [System 1](system-one.md) (the main proposer), [models, gateway and cost](../concepts/models-gateway-and-cost.md) (provider settings such as reasoning effort), and [runtime behavior](../operations/runtime-behavior.md) (what production runs look like).
 
 ## The stack `create_chess_agent` builds
 
@@ -212,18 +207,17 @@ Whenever a turn leaves `pending` (committed, terminal or abandoned), `_finalized
 
 `ChessCore` is the outermost wrapper. `_prepare` rewrites the request's messages as `model_view(...)` followed by a trailing position message from `turn_message`/`render_position`. The position message is never stored. It always contains the movetext, a custom starting FEN when the root is not the standard one, the side to move, check, the permitted moves on a restricted turn, and the request for `MOVE: <move>`. The renderer adds the rest: by default the FEN and ASCII board (`show_fen`, `show_board`) and, per `move_list` (`both`, `candidates`, `legal`), suggested `candidates` and the full legal-move list. A custom `render_position` replaces that section but cannot drop what every turn must say.
 
-<!-- openwiki: broken internal link [/openwiki/concepts/prompt-and-memory.md] link "/openwiki/concepts/prompt-and-memory.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-`model_view` depends on `memory`. With `memory=False` the model sees only the current turn, starting from its opening message. With `memory=True` it sees the whole history, minus earlier turns' rejected attempts and feedback. In both modes the current turn shows only its latest rejected reply (which keeps its reasoning blocks), reasoning blocks are removed from other AI messages, and every message is deep-copied so that wrappers cannot change state (`test_model_view_memory_modes`). See [prompt and memory](/openwiki/concepts/prompt-and-memory.md).
+`model_view` depends on `memory`. With `memory=False` the model sees only the current turn, starting from its opening message. With `memory=True` it sees the whole history, minus earlier turns' rejected attempts and feedback. In both modes the current turn shows only its latest rejected reply (which keeps its reasoning blocks), reasoning blocks are removed from other AI messages, and every message is deep-copied so that wrappers cannot change state (`test_model_view_memory_modes`). See [prompt and memory](../concepts/prompt-and-memory.md).
 
 Everything the provider returns inside the wrapper is captured through `recorder.sink("llm")` and appended to the turn's `calls` in the wrapper's own state update. The wall-clock time of the wrapper is added to `turn.latency_ms`. An empty AI reply is stored as the `EMPTY_REPLY` placeholder (`[no text in reply]`), because Anthropic rejects a replayed assistant turn that has no text.
 
-**Provider error translation.** The handler call runs inside `errors.provider_errors()` (`libs/chess/langchain_chess/errors.py`), which re-raises a provider's rejection as an error that says what to change:
+**Provider error translation.** The handler call runs inside `errors.provider_errors()` (`libs/chess/langchain_chess/errors.py`), which re-raises a provider's rejection as an error that says what to change. It checks in this order:
 
-- an exception whose text matches one of the overflow hints (`prompt is too long`, `context length`, `context_length`, `maximum context`, `too many tokens`, `input is too long`) becomes **`ContextBudgetError`**;
-- an exception with `status_code == 400` about the reasoning effort (its `param` is `reasoning.effort` or `reasoning_effort`, or, without a `param`, its text mentions `effort`) becomes **`ReasoningEffortError`**, with advice to remove the effort from the settings and model arguments;
-- anything else propagates unchanged.
+1. **Overflow → `ContextBudgetError`.** An exception whose lower-cased text contains one of the overflow hints (`prompt is too long`, `context length`, `context_length`, `maximum context`, `too many tokens`, `input is too long`) becomes `ContextBudgetError`, carrying the original message. Overflow is checked first, so a 400 that is both an overflow and mentions effort is reported as a budget error.
+2. **Effort rejection → `ReasoningEffortError`.** `rejects_effort` matches only an exception with `status_code == 400`. If the exception has a `param`, it decides alone: the param must be `reasoning.effort` or `reasoning_effort` (a bare `reasoning` param is deliberately not matched, because a summary-only reasoning object is rejected under that name too). Only when there is no `param` does the text decide, by mentioning `effort`. The resulting message is "the provider rejected the reasoning effort; remove it from the settings and from model arguments: <original>".
+3. Anything else propagates unchanged.
 
-Both translated errors are chained to the original (`from e`). In each case the turn stays `pending` (`test_prompt_too_long_is_a_context_budget_error`, `test_a_rejected_effort_is_a_reasoning_effort_error`).
+Both translated errors are chained to the original (`from e`). In each case the turn stays `pending` (`test_prompt_too_long_is_a_context_budget_error`, `test_a_rejected_effort_is_a_reasoning_effort_error`). `ChessSummarization.before_model` wraps its summary call in the same `provider_errors()` context, so an overflow or effort rejection during summarization is translated the same way.
 
 **Failures inside the wrapper** take one of two paths:
 
@@ -276,8 +270,7 @@ When `turn.initial_allowed` has exactly one move and no proposal exists yet, `Fo
 
 ## Observed at runtime
 
-<!-- openwiki: broken internal link [/openwiki/operations/runtime-behavior.md] link "/openwiki/operations/runtime-behavior.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-> **Observed at runtime (this pull only):** no trace figures were available for this pull. There are no measured turn counts, model calls per turn, stall-retry rates or turn latencies to report here. When a pull has figures, they go on [runtime behavior](/openwiki/operations/runtime-behavior.md). They apply only to that pull's anomaly-weighted sample, not the whole fleet, so do not copy them onto this page as stable facts.
+> **Observed at runtime (this pull only):** no trace figures were available for this pull. There are no measured turn counts, model calls per turn, stall-retry rates or turn latencies to report here. When a pull has figures, they go on [runtime behavior](../operations/runtime-behavior.md). They apply only to that pull's anomaly-weighted sample, not the whole fleet, so do not copy them onto this page as stable facts.
 
 What the code tells you to expect when you compare against traces (**Correlated**):
 

@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:61402629dbd0efe493ca530c2bfbec7878f34d70b48a3219118395edc4776e41",
+  "pageVersion": "sha256:10dbd504d8093f957f6732c3e0a1a76209daeb2563f9ff0dbc8c19910bbc2525",
   "claims": [
     {
       "id": "claim_43f5f214bfd64eabb5ac8d4b69f8cc47",
-      "statement": "The Agent Server image is built from the uv workspace and lockfile: langgraph.json sets source.kind to uv with root '.' and package langchain-chess-server, Python 3.13 on the wolfi distro, graph chess from apps/server graph.py:make_graph and http.app from apps/server app.py:app.",
+      "statement": "The Agent Server image is built from the uv workspace and lockfile: langgraph.json sets source.kind to uv with root '.' and package langchain-chess-server, Python 3.14 on the wolfi distro, graph chess from apps/server graph.py:make_graph and http.app from apps/server app.py:app.",
       "evidence": [
         {
           "resource": "repo://langgraph.json#L1-L27",
-          "version": "repo-lines-v1:sha256:d62d48db600263b8a6a15e4c301f2bc156d1be09cb47ef99f7b968c6d13f70d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:2f503172c0a25bb4368f6c4825ca266ea3259d906ecea8945479c29bb2657d82:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_bab5ca2b28ae4e1a81b367101259f726",
-      "statement": "Because langgraph-cli copies only the root pyproject.toml before uv export (the server README cites 0.4.31; the root dev group pins 0.4.40), langgraph.json dockerfile_lines ADDs member pyproject.toml files into /tmp/uv_export/project; it lists libs/chess, libs/systemone, libs/cli and apps/server but not evals, even though evals is a root workspace member and the README says the list must stay in step with the workspace members.",
+      "statement": "Because langgraph-cli copies only the root pyproject.toml before uv export (the server README cites 0.5.2, the version the root dev group pins), langgraph.json dockerfile_lines ADDs member pyproject.toml files into /tmp/uv_export/project; it lists libs/chess, libs/systemone, libs/cli and apps/server but not evals, even though evals is a root workspace member and the README says the list must stay in step with the workspace members.",
       "evidence": [
         {
-          "resource": "repo://apps/server/README.md#L98-L101",
-          "version": "repo-lines-v1:sha256:887d113c901c13a7aa7f2a2c773602bb0dc909c659ceedd051df84374422ece1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI3MWU1ZDczZTI5ZTcyODNmMGRmYjA5ZjkxMTBlYmJjMDYxMTY1Y2EzYjdkODEwY2ExY2Q3ZTE0OGJhOTVjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI4OGFlYWRjM2UwODNkNTA3MjE0MzM1MjJhNGMyMWQxYjkwYWEzNDUwYTlmOTMwMmJkODlkNzBlYWI0MDM1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjUwMDk4NzU1ZjBjY2NjYjZkNDRkYjdlZmYyMjYxOGM5M2YzYzk1NTY2MTg1ZWI1ZmJkZWJmZDNiN2QzOTllZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQ5YzU2YjUwYWI2YzFiOGI4MDBjNTdjMTdiYTBlZGI4MTIzZTRmZWU3MTUzZWZhMTRjYTQ3YWNmYTYzMThlYiJ9"
+          "resource": "repo://apps/server/README.md#L127-L133",
+          "version": "repo-lines-v1:sha256:e2e37d1dc61b8f11e3293b81f478e0fd85ae401e7fb89209d0ba13de151d3305:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA1OTI5ZjY4NWMxYjg1NTFkZjlkZDNkMGRlYzk1YjdmMmE4YzdiNDVjYzJhOTgyMjljNjJmM2EzMWRkNmNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQzM2RlN2YwOTI3ZTIzMzM1Y2EyNTg2MTNjZGM3Nzg0YWMwMjI4ZTQ3MDEwNjc2MmQzMTljNWZmNjZkOTJmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRiOTc3NjZjNzYyZTUxNjgwYmM5MzI4YjhlNjNmMGVkYjUyYWJhZmJiMDYwZjQ3MmMxYjA2YzkzZGEwMWIyMCJ9"
         },
         {
           "resource": "repo://langgraph.json#L10-L15",
           "version": "repo-lines-v1:sha256:486df06b67e7c4ebbc138f3fc2fa19e1fa8618032adbf30bad8cc565951254c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIzNjQ1M2Q2M2FlZGQ2NmRjODRhMjZmNGJkOGIxMjc3NDI5NGQ3YmZkYTljNTcyMGVmYWIzZTQ5ZjQ5N2NmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ0NjY3MTNjNzdjMWQ1MDlkNGQ5MDUxMWFjOTZmMjhkM2RhNDYwNWJkY2RmNWY2NTk5ZWIzMTAxZWExNmIwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM0ZjkyZTM2NjE4ZDgxMDNhOGM3ZWE2MGM5Y2I5YTRmNmUwMjYxZGY0MWQ2YTA5ZjYyZDI2ZjkzZTEyNzc3ZiJ9"
         },
         {
-          "resource": "repo://pyproject.toml#L1-L22",
-          "version": "repo-lines-v1:sha256:89d045e24dad1ab9dc2e45001d82f8b24fd8d74e320d896f315ed01270b1e727:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZDU5MzRiMTU0NGZhOTA4MDdiYjEzYmY0N2FhNmU3NjA5OTg5NjdlNDNjYmJhZTBmNGUyMzU3MGFiYmI0N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzAxMjg2ZThmYjc2NjViNzYyMGEwZjFjMDFhMGIxNzM0YzMwY2MxYmQ3NDAzOGY5ZjNmMmFlMmJiNzNiOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMjE4ZGFmNDZlMzZmYzA0YWQwNDE0NjlmMDU1MDVhNGFhYmZmMjIxNzBlYzlkYzM5N2I2NTMxNTgyYTUzNTAifQ"
+          "resource": "repo://pyproject.toml#L1-L27",
+          "version": "repo-lines-v1:sha256:b8c9120eab9f9cab8f6e4789379cd4da91fb56dfda5c84eb8b18918e3945fd12:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZDU5MzRiMTU0NGZhOTA4MDdiYjEzYmY0N2FhNmU3NjA5OTg5NjdlNDNjYmJhZTBmNGUyMzU3MGFiYmI0N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYTM2NjkzZTc0ZWRiZjk5NjNiOTUzNDE5NjgyNDRhYWJkYmE3MDcxNzJlOWJiYTY4NGRmOTc5MDdiYTM5NTQifQ"
         }
       ]
     },
@@ -35,16 +35,16 @@
       "statement": "The root pyproject.toml is a virtual workspace whose [tool.uv.sources] marks all five distributions (including langchain-chess-evals) as workspace = true; member manifests carry no workspace sources because each member is installed on its own in the image and a member-level workspace source fails there.",
       "evidence": [
         {
-          "resource": "repo://apps/server/README.md#L102-L103",
-          "version": "repo-lines-v1:sha256:17e659b35207021a31c549cffaad42ff90aebc3a91186be39f89b6d8811361ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA1OTI5ZjY4NWMxYjg1NTFkZjlkZDNkMGRlYzk1YjdmMmE4YzdiNDVjYzJhOTgyMjljNjJmM2EzMWRkNmNkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg3MGVhMjcyYTAzYmI4ODdmMDEzYjVhMGQzYWMxY2ZmZWY2YjhiOTYyZTY1NDU4ODljNDcxMTE3YmVjOWVkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjU3NTRkMDNkN2RkMjZmN2E3ZTEzZDAzZmU3ZjNjMTU4Yjk2MTIwNTU3NDZjYTQ3Njc0OTBkMzU5ZWFjNjgzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYxNDZiYzViYzY2NDA5MWRjNzlmYWU1NjgwYzU2NzYwMTMzNDZjY2E5YjFmNGExMDIyZjdjMDIxMDE0ZWU2MCJ9"
+          "resource": "repo://apps/server/README.md#L132-L133",
+          "version": "repo-lines-v1:sha256:a50bd9e707fcca7fb0d88280b6a481b046ccfeb27851b6973eca2f906b8ce9fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI4OGFlYWRjM2UwODNkNTA3MjE0MzM1MjJhNGMyMWQxYjkwYWEzNDUwYTlmOTMwMmJkODlkNzBlYWI0MDM1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA1OTI5ZjY4NWMxYjg1NTFkZjlkZDNkMGRlYzk1YjdmMmE4YzdiNDVjYzJhOTgyMjljNjJmM2EzMWRkNmNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UzMDMwNmJmNDU3NTNjYTU5MzE3NDQ5YTBlODQxOWEzMjliMjFlMWE0MzY3NTJjYmI3ZTBmNzg5Njc3MGQzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRiOTc3NjZjNzYyZTUxNjgwYmM5MzI4YjhlNjNmMGVkYjUyYWJhZmJiMDYwZjQ3MmMxYjA2YzkzZGEwMWIyMCJ9"
         },
         {
-          "resource": "repo://apps/server/pyproject.toml",
-          "version": "repo-file-v1:sha256:41782048b81e796a82d88430b2a9d1bbc23ff221c92542c6a67c047016193391"
+          "resource": "repo://apps/server/pyproject.toml#L1-L25",
+          "version": "repo-lines-v1:sha256:45f906ca1e7bdb4fa098e189875f761523bcee5dd133013a0943f3dc4b824dd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhM2U1NTAwODQ1ODg3NTg0NTU1ZWU0MzkwYjI5MGM3ZmE1MjRlNjE5ZmIzZTgyMzA1M2MxZGIyZjU3ZjNkZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://evals/pyproject.toml#L1-L15",
-          "version": "repo-lines-v1:sha256:6cc9d4884096f412728c7f3db99f00fabda145f515a9363488a40e99ebd8cc1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlNzZiODk1NmMwODBhMzQ3NjE0MzZjYmZhMTc0YmMwMjZjNmI1YjllZTBkNTkyZjQwYTVmYjFiODY3NTg0NzEifQ"
+          "resource": "repo://evals/pyproject.toml#L1-L26",
+          "version": "repo-lines-v1:sha256:774919da41e7f003eb1f1475a1de4384cc9603b9430f05dca61ea280b2e92add:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhM2U1NTAwODQ1ODg3NTg0NTU1ZWU0MzkwYjI5MGM3ZmE1MjRlNjE5ZmIzZTgyMzA1M2MxZGIyZjU3ZjNkZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://pyproject.toml#L1-L13",
@@ -54,11 +54,11 @@
     },
     {
       "id": "claim_c251f2fa167e44da9529471136f14fe8",
-      "statement": "mise run deploy only runs `langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --deployment-type dev` and never builds the web UI; its comment says the UI ships separately to GitHub Pages and that deploys should come from CI because langgraph deploy sends .env as the deployment's secrets.",
+      "statement": "mise run deploy only runs `langgraph deploy --no-remote --agent-id langchain-chess --agent-environment production --agent-server-type dev` and never builds the web UI; its comment says the UI ships separately to GitHub Pages and that deploys should come from CI because langgraph deploy sends .env as the deployment's secrets.",
       "evidence": [
         {
-          "resource": "repo://mise.toml#L182-L186",
-          "version": "repo-lines-v1:sha256:b9253385914e4562f5eeed905b08ff4c516ce37bd0d23a19589b9086207e5c6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZmNGRjZmRhZjg3NTVlYWM5MGJlMjdiOTY5MmEwNDhmMzk1Y2VkMmM2N2E1NTdiNGJkMzM2YjUyNDEzNWQyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU5NWZjNDZmMjFiMThjMjc5YjdiMWIwZGY0NjdkODYxNmRiMzYzNjNlNzdlMDBlZjg2MGViNTI5YzQ3NTU1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgzMmI0MmY5MjAyOGQ3MjdhZmJiMTFhMDRlNmFhZmFiYmRkZDM1NWQ2NWQyMmY4NzQwODZhMDZmMzM1Y2RiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE5ZGYwMWI0NTE3NWVlN2FmN2Y2ZTBmYmY2N2VhYmRiYjVkNGJiNTI5NDM0OWUxYjFlMDM3NDVjNWYyMTk5NyJ9"
+          "resource": "repo://mise.toml#L175-L179",
+          "version": "repo-lines-v1:sha256:eb2e11386689e75692226864a99c35ccb084014f662c587121102f45422921f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUyYjVjM2MzMjVkMDcwMjM2NDBkZDEzZGMxZmFjZDQ0OGJkOTRiMGM2MzY3NDFjMjNhZmIxYWM5NmE2ZWEwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFkMGQ5ODZiODNkOTU3NDlhMzU4ZDhhY2YxMDdlNDZkODRjZmQ0MGQ2Y2ZhZTEwZWQyODBjZmIyMWQzMmYxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk4ZGEzNzI0ZGZjZDcwYmU2NGUwZGViODg1ZmM5NzQwZmUzMDg2ZTUxZjRmM2M1ZGIxNDEzNmU5NTVmNzY3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZmOGQ3MWRjM2QyOGJlYzY3ZmJjNWExMGRlNmY0Y2M4ODUyMWJmZDg2MDFmYmY3MzBmZDFiMjYxNjYzN2QxMCJ9"
         }
       ]
     },
@@ -196,7 +196,7 @@
       "evidence": [
         {
           "resource": "repo://.github/actions/setup/action.yml#L1-L69",
-          "version": "repo-lines-v1:sha256:6adf79b5a3a58709dddd400befff21e407da5a1328e98be89a50493b546c1883:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNzc4YmUxMzg0YWMyOGE1ODZmZDY1OWQwNTgwODRlMDE3YWExOWUwZWUzYzgzYWI3MTRmOThhOGQ0YWQ0MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkOGJmY2ExMWUzMjE3NmExNjM1ZGYzYzBjNTFkZTE4OTQwODYwMGQ1NmU3NmJlNDQ3NTlkNTgyMmRiNmVhN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:c460e1e2ffffecbdbb85974787d0eab68ac243fd4056219bb32a36a822c06565:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNzc4YmUxMzg0YWMyOGE1ODZmZDY1OWQwNTgwODRlMDE3YWExOWUwZWUzYzgzYWI3MTRmOThhOGQ0YWQ0MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkOGJmY2ExMWUzMjE3NmExNjM1ZGYzYzBjNTFkZTE4OTQwODYwMGQ1NmU3NmJlNDQ3NTlkNTgyMmRiNmVhN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -205,8 +205,8 @@
       "statement": "A local image smoke build is run with `uv run --all-packages langgraph build -t langchain-chess:smoke`, and deploying needs Docker with buildx because the image is built locally.",
       "evidence": [
         {
-          "resource": "repo://apps/server/README.md#L86-L99",
-          "version": "repo-lines-v1:sha256:8e464517baaacbf7819d8436239d91c9762b5006f5236a2a73ef16356583d2b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNDA2NDJkMzMxNWJiNWJhYjk3NDI4ZTg2OTk2MzgxYmFiOGU4MzU1NmExZDA5ZWM5YTk4ZDg1N2RlOTRlMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwY2RlMmNhZDFlMTZmYWIxZjViNmY2NTExZDNmMjRhYTk4YjcxYjlhZDVmY2NmMDRiZWFkMzMxY2FiOGQyZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhOGRkYjY1ZWRlNDU5MjNkYjEwOTA0YzAzMDMyMjFiMWZkOGY2NmVhZmM1MzhmMDVlODljYTkwOWZhODk5YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjMTEyZWYwNTgyYmVjOTg1NzNjYmYyNDg0MWI2OTRlZDk3MzQ0ZmU1NGZlYTMzMzQ0MjNkNDgwYTUxNmM4ODUifQ"
+          "resource": "repo://apps/server/README.md#L114-L127",
+          "version": "repo-lines-v1:sha256:816ba8088d4d4edb78e90ebcfb653f51659ad40024e455e1b45cfb68eac7d37b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNWNhZGJiZTgzODM3M2ViMGVjZDQwMmJlY2Y3NDY1NGYzMmEwNTczZjM2Nzg5ZWFjYWQwMzllMzYxNGE2ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1OWRmNTkwN2FiODMyMDExMTdkZDlhMWVjNTQxOGFlMjBjMWZkYjljZWU2YjRkNWJkNDZhMjlmYTFhNmE0NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjNzY3ZWJjYTA0OGU1MTU1OTliYjVhMTMxYmQxMmE2Y2MyZTIwNzhhYWYyZjBiMzM4M2RiMjAwYzdmOTI5NzEifQ"
         }
       ]
     },
@@ -215,8 +215,8 @@
       "statement": "The server's custom FastAPI app registers only GET /model-facts, returning max_input_tokens (null for unknown models) and takes_effort for a required model query parameter (422 without it); it mounts no static UI and has no /ui routes, because GitHub Pages hosts the UI, and its docstring warns that custom routes shadow the Agent Server's own paths.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L1-L46",
-          "version": "repo-lines-v1:sha256:38b6de33f23b4319ddedd90224aaed2e6886f4dfcb217b97d3e837432194535f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YjAyMTMwOWNhMTIwNzczMDliYjc5YzE0MzE0ZWQ2MGJlNWQ1ZThiM2QzMDk5MzBkOWUzZGUyZTNmYTZlNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNzUyOGIwMjRjMzQ2YmIwZGJjMmVkZjQ2YjMyZGI1M2I0NzEwMDQwMDg4ZmQyOTRhNWM3NjEzNjkwNzU0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L1-L49",
+          "version": "repo-lines-v1:sha256:555774a263c63cc27f0dfa46d9927ab29908b9751b72c2e763a2cc79dfe064bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YjAyMTMwOWNhMTIwNzczMDliYjc5YzE0MzE0ZWQ2MGJlNWQ1ZThiM2QzMDk5MzBkOWUzZGUyZTNmYTZlNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNzUyOGIwMjRjMzQ2YmIwZGJjMmVkZjQ2YjMyZGI1M2I0NzEwMDQwMDg4ZmQyOTRhNWM3NjEzNjkwNzU0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://apps/server/tests/test_app.py#L11-L22",
@@ -321,8 +321,8 @@
           "version": "repo-lines-v1:sha256:55ffb3f371b6ad1999f7366c35454d13a75eeef8e12819deaeacdd426cf90960:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNDFkM2I3NWEwMWMyZjQ2NDk3YjEwOTdlOTIxZDQ5ZDBiZWEyYWYwMTYzYzc3OTJhZTVkYWRjNjNjNjY0NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMzNmZGNlZTE0MDcxYWI0NzVmZmU5YTA0NjQyNTZjZjVkZWQzMmQyZjI3MDI4OWQ0ZDFiMjJhMDkwNzRhNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZDUyN2Q2MDYwNjE1NDlhMTc4ZTlhY2JiNTVhMWI1NmVmOTcwZDY3MDI2NzlhMGE1ODJmNTM5ZmMwNmM3NDEifQ"
         },
         {
-          "resource": "repo://pyproject.toml#L59-L82",
-          "version": "repo-lines-v1:sha256:37fed29e44338f67ef23410e4b606a5ea9c3ef5bb8a4dac5fd78f2c931368937:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZGVhNmIwNDc2YWEyZGEzMDQ5MmI3ZmUxNDc3YjU3NWU5NzBkODNmNzg4ZDc2MTdhMDBlNzJhNjI5YTBhMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NTNiODUyOWM0M2MzM2Y1OWNiNGQ5ZGJlNWNiOTg3MTRmNTUyNThmNzAzNTY5ZWRjMGYwNmRmN2JiNDYwMzEifQ"
+          "resource": "repo://pyproject.toml#L56-L80",
+          "version": "repo-lines-v1:sha256:cca90400402f7ce6a5b86a3bca9da2ff6c59c0dbaa91d51c3c269370581cbc36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYzdjZGNjYWRjNDVjODI3YzgzZjM4OWU5YzZhODllODc5MGY3ZTFmZDk4MDI1YTE2M2RlZDkzN2MwMDM0ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYTg0NGIwMWEyODg2YWM4MGZkM2NmYjAwMDdlMTUxNjY0MGU0YTM5NTkyZGMxNzFkZDEwN2NmOTQzNjkzMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZjIyNmM2OTlmYmIyZTU1ODUzNWU1ZTQ0YTBiY2QzOGI0OTA5YWVjMWNiMzJiZGIxZGMwNjE4MjliODRlZDAifQ"
         }
       ]
     },
@@ -338,11 +338,11 @@
     },
     {
       "id": "claim_2d98a8aa5c794aae84b822b0592e6980",
-      "statement": "grader-snapshot.py stages grader.Dockerfile, wheels of langchain-chess, langchain-chess-systemone and langchain-chess-cli, and a requirements.txt from uv export --package langchain-chess-cli --frozen --no-dev --no-emit-workspace, then builds the snapshot via SandboxClient tagged latest; the Dockerfile installs a SHA-256-verified Stockfish 19 and the requirements plus wheels into /opt/lcchess with STOCKFISH_PATH set.",
+      "statement": "grader-snapshot.py stages grader.Dockerfile, wheels of langchain-chess, langchain-chess-systemone and langchain-chess-cli, and a requirements.txt from uv export --package langchain-chess-cli --frozen --no-dev --no-emit-workspace, then builds the snapshot via SandboxClient tagged latest; the Dockerfile installs a SHA-256-verified Stockfish 19, copies uv 0.13, and installs the requirements plus wheels into a Python 3.14 venv at /opt/lcchess with STOCKFISH_PATH set.",
       "evidence": [
         {
           "resource": "repo://docker/grader.Dockerfile#L1-L37",
-          "version": "repo-lines-v1:sha256:751e364053d25e299a441dc6c8c66a6449f840bfb2752e6e774b96fb59da44eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZDI1NzAxODMwNTc3NTc0YjYyZTcyM2RkMWJjM2E3MDMyZDY1ZjYwMzg5ZDE0MjA1NzE0MjIxNmZmNjM1MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhODFlMWUyNDQ2MmU5MzU2YTZhMmM3MmM2ZGQ1ZWU2MDE2MTM1NmU1YzQ0MzZiZTI3Nzk1MjcyOGUyNzg1YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:d4233bc289e5381defcf4490565eaf06f2a4ca7bba2d66f828f966294ebfb101:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZDI1NzAxODMwNTc3NTc0YjYyZTcyM2RkMWJjM2E3MDMyZDY1ZjYwMzg5ZDE0MjA1NzE0MjIxNmZmNjM1MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhODFlMWUyNDQ2MmU5MzU2YTZhMmM3MmM2ZGQ1ZWU2MDE2MTM1NmU1YzQ0MzZiZTI3Nzk1MjcyOGUyNzg1YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://scripts/grader-snapshot.py#L17-L68",
@@ -373,8 +373,8 @@
           "version": "repo-lines-v1:sha256:91d527d606061549a178e9acbb55a1b56ef970d6702679a0a582f539fc06c741:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE2Mjg3OTYwMDM4NzkxODQ1NjE4YzRmZTA0ZWFkMDJiNzBmYmYwODE0Yzk3ZmU2Mzc1ZGM5NmUwOTMwYzI5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyZmE3M2YwNzA0ODlkOTcyNGEwMjlkZmI1MDJhYTA4ODUwN2QwODU3OWJiYmNjOTRlZDkzNWMxYTA1MzMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjllYWFlNjk1YTY3N2VmZDE1ZTQ5NTIxYmE1YjdlYjA5ZWYzNjFiOWMwYzRkNGE1M2NmMmJlYjJmNDQwNDY1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
         },
         {
-          "resource": "repo://apps/web/README.md#L49-L82",
-          "version": "repo-lines-v1:sha256:37d76bf59ff2f485a646092a5d2c0d11743efc890cba60a4d510533a9db543df:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlOTNkZTFjMmM4NTk4NmU1NWY5MjgwMzllM2QzNzQzZGU4N2IxYjY2NDA3MzE3MGIyMGFiZTY4YmFlNjc4N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMTFkMjQ2ZWEwYmRmNzRhOTBmNDQ0ZGYyZmM0MTk1NjY2YWJjMDhkNzE0ZTQ2YjdkZDgwMTA3Zjk0ZWQwNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhY2IxMDQxZGI5ZDI5N2EzZDcyNGRkZGJjZDNkMDAyNTdmOTdmZjYyY2M3NzQ1YzgzMzlhYzc1OGNkYzlmMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1YWI3MDk1ZDk4MDliODU0N2I2MDg4NTJlNmNkOWU0OWExNTliODlkZjYwNTY5M2I0NzkwM2U2Y2IwOTMwZWEifQ"
+          "resource": "repo://apps/web/README.md#L49-L94",
+          "version": "repo-lines-v1:sha256:134034efe4b15daad22ef6b6b5150ff00d5eb7c841176a122d85c4f33e6ac233:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlOTNkZTFjMmM4NTk4NmU1NWY5MjgwMzllM2QzNzQzZGU4N2IxYjY2NDA3MzE3MGIyMGFiZTY4YmFlNjc4N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhY2IxMDQxZGI5ZDI5N2EzZDcyNGRkZGJjZDNkMDAyNTdmOTdmZjYyY2M3NzQ1YzgzMzlhYzc1OGNkYzlmMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhMmRhZDExZjcyZmJmYjIwN2VkZmMwYjQyNjVhMmMxNjNmMmQwYTViMWIxODcyNDgyNjAyNTFmNDdiNzUwYzQifQ"
         },
         {
           "resource": "repo://apps/web/src/settings.ts#L56-L63",
@@ -402,11 +402,11 @@
     },
     {
       "id": "claim_c76b4cf8fbc547e2b1b41c94ffd9f954",
-      "statement": "langgraph.json registers custom auth at apps/server auth.py:auth with allow_langsmith_api_keys true: requests without an Authorization header go to LangSmith's API-key check, while Bearer tokens are verified by auth.py against LangSmith's JWKS and admitted only when issued to the configured OAuth client for a member of the allowed organization.",
+      "statement": "langgraph.json registers custom auth at apps/server auth.py:auth with allow_langsmith_api_keys true: requests without an Authorization header go to LangSmith's API-key check, while Bearer tokens are verified by auth.py against LangSmith's JWKS and admitted only when issued to the configured OAuth client for a member of the allowed organization; auth.py then limits players to threads whose metadata.owner names them.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L99",
-          "version": "repo-lines-v1:sha256:fad36f42e6ba353ee203fc5cf1adf8fdfb4e927fc8f3164373b1ada02c8a9b8a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMGY0N2I5YzRmMGZmYzAzMzk0NDA4YmJiYTQzY2U0NWE0MGI2NGEyOTM1M2RiMzNkMGRmOTQzOTk5OWQ3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjQ5NzUzMzdjM2NjZjkwZGI3ZmU1NTJmN2RmYzU0MjkxMGE0MGIwMGE4NGIxNjVjMTJkYTM3NjdjM2EzNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L181",
+          "version": "repo-lines-v1:sha256:fbdc1196bc864c7b2277ca1a79971b3fe67ca0e88b011ccd5dc4ea637b398ea9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNDIxMWJkOTcwZWQ4ODZjZjdmOWM0ODJmZmY1MTc5NDhjODZkNzI5MjU0NzI5MmNmMjQ3NThjYTY4MzFjMjk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiMjJjN2RmNWJjMjIzYTA5ZTQ0ZWRjMjQyZjViNjY5MTk4NjlhYTdjYzIyMTJmZGUyZGIzYTI4MmIzZTJmODIyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://langgraph.json#L20-L23",
@@ -419,12 +419,12 @@
       "statement": "ServerSettings treats blank OAUTH_CLIENT_ID or ALLOWED_ORGANIZATION_ID as unset (unlike the gateway keys), because the deploy workflow writes both before the OAuth app exists; with either unset auth.py refuses every Bearer token while API keys still work, and the policy is cached per process.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L27-L45",
-          "version": "repo-lines-v1:sha256:4b9f05dfd1f9a1978dbc7e8911f6d5dfc2905b93ee2a2caf36b2b171a828cefc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTYwMGE3M2QyZTAyZjM1MmI5MGZlZjFkOGQ2MzgxMWJhNGE4ZWUwYzFiZWFhN2FlNDY1OGYzNmFhMmUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0N2NkY2M0MDYzNWE5NjZlYmNhOTRkZTcxMzYyZGI0ZTM0YzhmMGNkMjEwOGZlMWExN2Y4NjU1Y2IyOGM3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlYTk1YWQxZDRlODQwN2ExYTgzOTY3ZDUyNDEwNGI1ZDhlMTRmMWRiMTNhNzI2NTg1MTFjM2I2ZWNmNjQxMTcifQ"
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L36-L56",
+          "version": "repo-lines-v1:sha256:c4fe6211d82c7a1c3012101c38a7a17b67594fbbdd5a765d3da50aead97ec349:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0N2NkY2M0MDYzNWE5NjZlYmNhOTRkZTcxMzYyZGI0ZTM0YzhmMGNkMjEwOGZlMWExN2Y4NjU1Y2IyOGM3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmMzA3YjYzMzdmZTM1Y2FiNjFkMWJmOTU5MTBiMmQxYzliYjlmNmIzZDUzZmE5MGRmZjY1YWNlYzBlOGY3M2MifQ"
         },
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L79-L81",
-          "version": "repo-lines-v1:sha256:bb5485e6dd8f4f9582ca19801d7a5f10f9a046808a4da97a6ed30bcea2c1feaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNlZGZhMjdlMDE0YTYzZTA1OTY4MWE5ZjQxYmMxODUxMGExMjNkYzQxYTVlNDhhZDBlMmU2ZDE3YWJiM2ViMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdmNTU0MTQwOTYwMzhlMzk0YWE4Yjk0N2JlNWEwYTg5MjY4NzkzMDdiZWJjYzFiYjFjMjdhMzRlOWEyMmIyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzgxYmUzMjViNTNmMTlkN2Q2MmU3NmFkZTk2OWY4YjE3ODM0NGI2MjAyNzUwYjA1N2Y1OTBiYTE5ZWFmOTM3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E4NTQyOThiZmQxZWE5YWJmYTkxMTNiZjdmMTNmNTEyMjgxZTk3M2E1ZTUxNDU0ODZmNWExMDdjOWE5YmEzOSJ9"
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L89-L91",
+          "version": "repo-lines-v1:sha256:7b925dce366931b46926ee35e78dd148403a4b37bbd96e1209c7b7eddd965f13:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgwMzE4YmU2YjNiNmEwOGU1NWVjZWE3MmQwMGZjNGIxZGJiZWU2MmMwZjZmNTY0ZTVkYTZmZDZlMzVkZWY4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E4NTQyOThiZmQxZWE5YWJmYTkxMTNiZjdmMTNmNTEyMjgxZTk3M2E1ZTUxNDU0ODZmNWExMDdjOWE5YmEzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkyODE3ZWZjYzMyNDllZjk4NTc0MDgxMWI3ZmZiNzAwZGVhMzk0M2FlNzI0NWExZTNjYjNmM2E3NTJiZDJlOSJ9"
         },
         {
           "resource": "repo://apps/server/langchain_chess_server/settings.py#L28-L38",
@@ -437,8 +437,8 @@
       "statement": "The web UI offers Sign in with LangSmith only when built with VITE_OAUTH_CLIENT_ID; without it, it offers API keys only, and a client id without VITE_LANGSMITH_ORGANIZATION_ID is reported as a configuration problem.",
       "evidence": [
         {
-          "resource": "repo://apps/web/README.md#L56-L72",
-          "version": "repo-lines-v1:sha256:91e0fcbb5629e05853e6dec3dfca1322e0e1174a6dfed7bb27d103c05e3dfd49:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjM1OTVhNGY2MGZmZjNmYWFiM2RlNmQ0ZGIxM2M0ZTNhYWVlYjE2MjdlZjEyZTlmYzE1OThlZmNjZjViNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNTU4MDhlM2MzZDAzYmZmZjA5YmMzYzNlYjA2ZjNiNTY5M2UyYTU1MzVkNzZkNGNhYzFiYjgzZTk1Y2ExMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMjg2NDU5NjFlNDNkZjUzYzJkM2FmNDc2OWMwMzRlMDA2ZWM5ZWJkNmIxNDYxMTRiYTVkM2IxMzVhOTQ2MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YmY1OGRhNWI5MDliOTM1ODI2MDUxZTg4ZTI2YmY2OTQ2ZjBiMGY1MzFiN2U4YTgwYzUxZDZkYzY4NmQ0NjQifQ"
+          "resource": "repo://apps/web/README.md#L56-L74",
+          "version": "repo-lines-v1:sha256:817a86d6e0eca2a8384ee43771bcf1a39fa9a3009bd2e6f060dbaf97753e5991:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjM1OTVhNGY2MGZmZjNmYWFiM2RlNmQ0ZGIxM2M0ZTNhYWVlYjE2MjdlZjEyZTlmYzE1OThlZmNjZjViNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMjg2NDU5NjFlNDNkZjUzYzJkM2FmNDc2OWMwMzRlMDA2ZWM5ZWJkNmIxNDYxMTRiYTVkM2IxMzVhOTQ2MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmZTZhYTg3ZmM0MWE4NzA4N2E3NDI0Njk1N2Q3NzZkMWU1NzMwZjMwMjUxMjZiZDhlZWQ2ZGU5Njg4Y2YwYzQifQ"
         },
         {
           "resource": "repo://apps/web/src/auth/config.ts#L1-L34",
@@ -452,13 +452,27 @@
       "evidence": [
         {
           "resource": "repo://apps/server/pyproject.toml#L1-L25",
-          "version": "repo-lines-v1:sha256:41782048b81e796a82d88430b2a9d1bbc23ff221c92542c6a67c047016193391:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhM2U1NTAwODQ1ODg3NTg0NTU1ZWU0MzkwYjI5MGM3ZmE1MjRlNjE5ZmIzZTgyMzA1M2MxZGIyZjU3ZjNkZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:45f906ca1e7bdb4fa098e189875f761523bcee5dd133013a0943f3dc4b824dd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhM2U1NTAwODQ1ODg3NTg0NTU1ZWU0MzkwYjI5MGM3ZmE1MjRlNjE5ZmIzZTgyMzA1M2MxZGIyZjU3ZjNkZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_deeb3ed5e7084b2cbea78c8e6cc3def8",
+      "statement": "The server app installs the MarkStudioRequests middleware, which wraps the Agent Server's own routes too, so auth.py can distinguish Studio requests (x-auth-scheme: langsmith) from players' clients.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L1-L38",
+          "version": "repo-lines-v1:sha256:5d324b9692ef9f16df4cfdcfb7f8f8659ac228780559b1d71b21a752e81fa714:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YjAyMTMwOWNhMTIwNzczMDliYjc5YzE0MzE0ZWQ2MGJlNWQ1ZThiM2QzMDk5MzBkOWUzZGUyZTNmYTZlNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNjQwYTBiMzFjYWIxNjNkMmY1ZWQyY2EwMjRlNmIxYTQzMDA4NGEzNTM1MzcyNTU1Y2Y5MWNlYjMxOWRkMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhYzA5MWYwNDE1MGExNGI0MGFhNTg4OTAxNDE4ZDRiNjY3YmQwMjI5M2M4MzNjODZjMjY2MTVmMGY2YjY3MTIifQ"
+        },
+        {
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L12",
+          "version": "repo-lines-v1:sha256:31fe66221d226ef85ce269ef51830adea84b3b41816d8ba176e3589960eced35:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjExYmQ5NzBlZDg4NmNmN2Y5YzQ4MmZmZjUxNzk0OGM4NmQ3MjkyNTQ3MjkyY2YyNDc1OGNhNjgzMWMyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NmZkOWVkZjM0ZTIyMGI0MmUxZDk1OTgzNjM3MTRjNjc1ZjlhZDQ0NDRkM2RjZjY4MjMwYmQ2MWY5NDZiYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNjdmYjkyZjdmZjVhYzc5ZmU1MTc5YTYwMzk1ZDk4YjhkNjI4OGVkOGZiNmJlMGU3MzA4ZmIzNTk3YjYzYTAifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T19:10:14.398Z"
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }

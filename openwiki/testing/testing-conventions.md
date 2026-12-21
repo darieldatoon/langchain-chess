@@ -5,7 +5,7 @@ description: How langchain-chess is tested — 100% line and branch coverage gat
 tags: [testing, coverage, pytest, vitest, fakes, snapshots, e2e, live-tests, ci, auth]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T19:10:14.398Z
+    at: 2026-12-21T17:40:07.646Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -97,7 +97,7 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-5e1b077422a94ae165e88e4e
     resource: repo://vite.config.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-13T19:10:14.398Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T17:40:07.646Z" }
 ---
 
 # Testing conventions
@@ -176,7 +176,7 @@ Each package ships its own fakes in a non-runtime module, so tests in other pack
 **`langchain_chess_systemone.testing`** (`libs/systemone`)
 
 - `FakeRanker` returns scripted `MoveDistribution`s or raises scripted errors (from a sequence or a callable over the request), recording every `RankRequest`. `distribution()` and `failed()` build the values it returns.
-- `FakeTypeSafeClient` stands in for `TypeSafeClassifier`. By default (`capped=True`, model `other/ranker`, a classifier the ranker does not know) it enforces a capped classifier's limits — 2 to 16 options per `Choice` and at most 32 questions per request — by raising a 422 `TypeSafeAPIError`. Answers default to `by_option_order` (earlier options score higher); it also records requests and run names and can raise queued errors.
+- `FakeTypeSafeClient` stands in for `TypeSafeClassifier`. By default (`capped=True`, model `other/ranker`, a classifier the ranker does not know) it enforces a capped classifier's limits — 2 to 16 options per `Choice` and at most 32 questions per request — by raising a 422 `TypeSafeAPIError`. Answers default to `by_option_order` (earlier options score higher). It also records requests and run names, can raise queued errors, and reports token usage only when `input_tokens` is set, so tests can model a classifier that reports no usage.
 
 **`langchain_chess_evals.testing`** (`evals`)
 
@@ -186,7 +186,7 @@ Each package ships its own fakes in a non-runtime module, so tests in other pack
 
 - Exported as the package's `./testing` entry: overridable factories `call`, `turn`, `ply`, `systemOne` and `live` (a System 1 live result handing a shortlist to the LLM), plus the `E4_E5` fixture game (1. e4 by the human, e5 by System 1, with its turn) and the `AFTER_E4` FEN.
 - The review app's `tests/support/fixtures.ts` builds on these: a Scholar's-mate game state, a Stockfish review, gradings, game list entries, version-2 (header plus parts) reviews, and review, part and status feedback, all from overridable factories.
-- The web app's `tests/support/fakeStream.ts` replaces `@langchain/react`'s `useStream` via `vi.mock` with a mutable fake (including `hydrationPromise` and `getThread`) supporting per-thread overrides, a late-bound `submit`, option logging, and `resetFake` for cleanup.
+- The web app's `tests/support/fakeStream.ts` replaces `@langchain/react`'s `useStream` via `vi.mock` with a mutable fake. Its state includes `values`, `messages`, `isLoading`, `isThreadLoading`, `error` and a `hydrationPromise` (which, like the 2.x hook's, never rejects; a failed load sets `error`). It supports per-thread overrides (so a test can keep two games apart), late-bound `submit` and `hydrate` mocks (a test can swap them without re-rendering), a log of every option set passed to the hook (`lastOptions`, `optionsLog`), and `resetFake` for cleanup. Each test file installs it with `vi.mock`, so the mock is hoisted.
 
 ## Testing auth without LangSmith
 
@@ -239,7 +239,7 @@ sequenceDiagram
 
 Playwright drives Chromium in desktop and phone (portrait, small, landscape) contexts, with the site as `base_url`; assertions read back thread state through the LangGraph SDK. The core test fills the setup form and asserts the stored setup, the prompt the agent saw, and the System 1 shortlist size match the chosen settings. Others check phone layouts (no sideways scrolling, controls in the viewport, 44 px tap targets), tap and drag moves, the reply card, promotion on a flipped board and on a small phone, resignation, games from a FEN where the agent moves first, and that a first move whose response was dropped is played only once.
 
-Sign-in is exercised without LangSmith: one test routes `**/assistants/search` to a 401 in Playwright and expects the New game dialog to show "Sign-in needed", and the Settings dialog test expects "This server needs no sign-in." against the e2e server.
+Sign-in is exercised without LangSmith: one test routes `**/assistants/search` to a 401 in Playwright and expects the New game dialog to show "Sign-in needed", and the Settings dialog test, which opens Settings from the More menu, expects "This server needs no sign-in." against the e2e server. Pressing Done in that test brings back the New game dialog.
 
 ## Live tests: opt-in, and they cost money
 

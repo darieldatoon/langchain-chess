@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:207fadc3eb0698734d4b4139892df7852347c1ea4bfdeea99f21d328b0367467",
+  "pageVersion": "sha256:9aa5ec5daa04a55df78ecfa38bb8792af26a8dacefff4c123b2da181434a796f",
   "claims": [
     {
       "id": "claim_1ecbc2d3d50a4a449821ccdc61c6422b",
@@ -11,11 +11,11 @@
           "version": "repo-lines-v1:sha256:623b8f141e8a9c24eaa73f19fe5c8177f576c8f9ff3d177984b7b52fe043f4d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1MTM5MjIyMjE3ODNhMjU5OTUxMzdiZDg0YTBiOTJlNDgzMzA2YzJhYjUwMDUxN2U3NTQxZGZlYjUwZmRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFhNWRiMWRjZTE4ZDc5NWZmY2E5YmRiMDQwZDU0ZTYzMGQwYjcxZDdmMDUyOWM0YjY0YzNhOWU0ZDM2ZjA3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTliOWY0ZTI1Y2U3Mjg3ZGM3ZTJmMjVlMTMzZGFjOTgxNWVhNzdlZDdlMzI2MGVlZGRjNDA4ODk2YWVkZGY1ZSJ9"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L231-L250",
+          "resource": "repo://apps/web/src/useGame.ts#L243-L262",
           "version": "repo-lines-v1:sha256:3e54dc5edc798e255dde17b335a512d47bc5954c72bc86b42ce0fbaf7867aa93:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZmI5ZDQ5Zjc1ZWUxOGUxZjJhZmVkMjk5NmE5ZmIxNjExNjY4Yzk1ZWViZDljYzU1MmNkNzZjZDRiNmVlNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YWZiYTE5MWQyOGI1YTU3YzU3N2Q1YTdmMmU1OTc5ZjI0MzVhZTY1NWVhMzNkZDMwM2YyZDRmYTYwNjU3Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2Nzk5ZDY0MjZjODk3NDgwMTI3MGM0M2QxNzZlZjVjMjA5MDBmNGE5MWE4YmMyODAxZDY2MGU5NGQ2ZTY4ZTgifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L34-L35",
+          "resource": "repo://apps/web/src/useGame.ts#L35-L36",
           "version": "repo-lines-v1:sha256:4a4ecbd5aad2d61012f2c41dfe5f8f367c07afe3a3a01c09528e0a6faf848a47:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ1MmJmMjM2MzNkMzJjOTY5MjM4NTVhYjU3YTRiN2UyYTg5OWQ1ZDI3MWQ4ZDZhM2RmMmNlNzZiZWMyNGJkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBmNTYyZDQ2NTNmN2Q1NTQxZTI5MmIzZWNlNTZiZTQ2ZGMxMGEzMmVhMjM3ZTRiYWNmMTkwYzIyZDA0ODQxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzg0MGJlNTA5ZTI2NTk4MGI1ZTY3OGEzNGVhOGUwYjgyODhmYTE4ZmFmNjZhNWE5ZTc5OTcxNzZlNDY2OGY3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU5ODI2NmMzNWI0YmRkYjViZmY0MzY1ZWVjNjNlYjI1MWZjYWVhZjY3MGI5N2ZkNTMwZDExMTYyMDg2YWIwZiJ9"
         }
       ]
@@ -25,7 +25,7 @@
       "statement": "The web client's retry sends an empty input to resume a pending turn, because a fresh go would be rejected while a turn is pending; an unanswered first position packet is instead resent unchanged.",
       "evidence": [
         {
-          "resource": "repo://apps/web/src/useGame.ts#L319-L321",
+          "resource": "repo://apps/web/src/useGame.ts#L331-L333",
           "version": "repo-lines-v1:sha256:f2050347370c2a937a7a42136e1b772a8548746c25341ffe9505d3affb0ca33c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdiMjI1N2Y4MDUzOTEwMzlhYTE3MmUyN2M1OGEyZjVmOTliOTI0MjkyYWYxZjMwMjk1ZmUwNDg0NWRlOGYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmYjJjZjJlZTYzYTQ3YTBmZDViY2FmY2QzMTRhOTVjMWYwYWQwNDcwYTQxOGI0YzRlMDQ0MDZjYWUzNzUyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4NGFmYmVhMmJkOWQzYzE2NTg3YzhhYjJiZjdhMzhhMmFjMGQ0MTI5ODY5ODVlMDVlNmVjMDUxMGY5MDk5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNhYzJiMWFkNzM0ZjgwNTM2MDI3MGZlNjRhODUzMGEwNDk5YTQ3OWEzZTJiYTYxNTQ3N2FiZDQzNGYzNmJiZCJ9"
         },
         {
@@ -75,7 +75,7 @@
           "version": "repo-lines-v1:sha256:776a0af867f9812ece1a251e05e5812930bd4cb9259f149f58cfe5d6d2a0f386:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYyMmUwNGZjZGI3ZTY5NTk4ZGM5MzdmZGEyYzFmMDFjZWQzMjBiOWVjYjZmNDVjZDZhZDkzZDE2NDgxM2FhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UyYmFjNmU2NTRlZDYxMjNkMmIzMTVhOGFkMTEwNWU1ZGIzOWI1MmM1ZjA4YzQxZDIwZTJmN2RjMTE3MzhkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU5NzUyYzdlODEyYmY3NmUxNDAwYjU4YzljZTAxYzI1MWFlOTZiZWQ1MTRlYmYxOTQ4ZjlmZGVhMzdhZGNiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzliMjg3NjIyMDUxMjQzNzFiYWZmY2RiNDVkODVmMjhiMmNhMWUyMGZjZWZhNWRhMWY0MWFmZTM0ZDY0ZjZlMCJ9"
         },
         {
-          "resource": "repo://libs/systemone/langchain_chess_systemone/ranker.py#L347-L384",
+          "resource": "repo://libs/systemone/langchain_chess_systemone/ranker.py#L352-L389",
           "version": "repo-lines-v1:sha256:56b7bd6bcbf0cc69660987533136e52bb4f10b2a2c5fcf5e956fa893d7ce0e29:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkY2I5NjU5M2QzZDc0NDBiOTBhMDY4NTRkNTU4ZWExZDJiYTZhODY0YTY5NmQzMjk4OGQ5YmE1M2FhZGExNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzJhMzk1YWFiM2NlNDdhMGQ3NTNlODM1ZjY4Yjg2NTI5OGE5MmVhYjk0MWVlMjRiYmY4Y2I5ZmFlY2UzYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNjMzY2UxZGEyZTViMDY2ZDI0ZDRjYTAwYTliNjRiNTc3ODdlYWU1Mjk3NTZhODcxMmRhODJkYmZjYjNkMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NDg1YzY1OTg3MDk5NmIwZGZlYTY4ZmNjZTEwMjQ3YmFlMjljMGUzNzdhNDQ4NDA0YjFiMDQ4YTM5ZDM1ZjEifQ"
         },
         {
@@ -97,7 +97,7 @@
           "version": "repo-lines-v1:sha256:c39a169e625250b0802c623bcafefa0ae5fc5bb1f2aa30a24ce2c6910d88995d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRkOGEzNjM5ZDE5MTI1ZjZhODk0OGUyNTI5ZmMzZDIxNmJlOTRlMGIwNDgyZmMzOTRmYTI5ZDViZWUzYzczNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUyMzVjYzQ1NDExNGY4NzcyMmE3OTE4MWJmMGM0YWM2MWU0NTQ4MzBlMjg5ZTY0ZDEzZWQwYWFmODE4MWJhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFlZGVlNDFlODBiMzk2ZTcwOGYwZjdhMTcwNDU4ZWU3YWE0MWE1OGU0NTllZTc0ZTI0NWM1MzY1N2MxMzFhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI4MTdiN2M0M2NjNDRmMWFkYzg1Zjg2OTJmOWRkMGZmODYyNTViZmJiOWMyZWFhY2EyMWY4ODQxYmVmMzMyYyJ9"
         },
         {
-          "resource": "repo://libs/systemone/langchain_chess_systemone/ranker.py#L421-L437",
+          "resource": "repo://libs/systemone/langchain_chess_systemone/ranker.py#L426-L442",
           "version": "repo-lines-v1:sha256:7899cbc40f23dde36ed9a03f8fd7b882dc4e55f0681d61197270be0825619af5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyZjJjYWFkZjQwZGNjOGUwYWJmZTk0ZjQ3OTRkMzQ1ZjU4ODQ2M2Y1YmIzZmFjYzhlMjE4MDFlY2FhOGRmZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYmUwNDY0ZGFkZDZjY2Y0MDM2MGE4NTI3Yzg3MGM4ZWUwNjNhNDhhYjIwOTVjZDIwNmFjMWYyOWViMTJlZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNjM1N2FkMzQ5NWE0MWJjMjFiYWZiM2M3NGJhOThkYTUyMjQ0MDM4NGVmYmQ4OTExOGRjNmZhODQzMTQxZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmMzNhODY4YzQ4MDkwMTU4MGMzYTc5NTQwYWU1ZDViODg4NWZlNTM1ZTZmYjA5MjFlNTEwMDFlZTk2OWRkYmUifQ"
         },
         {
@@ -162,7 +162,7 @@
       "evidence": [
         {
           "resource": "repo://libs/chess/langchain_chess/agent.py#L67-L86",
-          "version": "repo-lines-v1:sha256:1eff84121526fce631d1f4dffd79bc81944942ec3c595d686406f3ef9a315388:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZTg3OGRhZDBjYjI3NWQxOWUzMzRmYjM2NjE4NzAzNzcwMGY2NTcyODNjNWJhZTgzMzNmN2MzZDk3NDZlM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYjlhODRhZDBiOTYyNjY0ZjA1M2VhZGMxNGE4YTAwMjZmMzYwNTNhYjE3MTRiNTgyZTkyM2I4MTBkOTA4NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2Y2RjZmUwMTUyOWJlZDg2MGNmNWRhYTlmM2YzMzA4MmFlMjE1YjllNjU2MTY3MDE2MGIyOWU5NjllN2M4MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMGU1Y2FhNzJmN2EwY2RmZjY3NjY0MGZiODQwNzlmNGZiMDg0NjcyZmQ3NmYyYzhkNjY0NzYwNTc0MmRhNjQifQ"
+          "version": "repo-lines-v1:sha256:5e0565e00e698cbada1da4e345b87fe9182d966f390adecea0a768240a33835e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZTg3OGRhZDBjYjI3NWQxOWUzMzRmYjM2NjE4NzAzNzcwMGY2NTcyODNjNWJhZTgzMzNmN2MzZDk3NDZlM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYjlhODRhZDBiOTYyNjY0ZjA1M2VhZGMxNGE4YTAwMjZmMzYwNTNhYjE3MTRiNTgyZTkyM2I4MTBkOTA4NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2Y2RjZmUwMTUyOWJlZDg2MGNmNWRhYTlmM2YzMzA4MmFlMjE1YjllNjU2MTY3MDE2MGIyOWU5NjllN2M4MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMGU1Y2FhNzJmN2EwY2RmZjY3NjY0MGZiODQwNzlmNGZiMDg0NjcyZmQ3NmYyYzhkNjY0NzYwNTc0MmRhNjQifQ"
         },
         {
           "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L556-L605",
@@ -176,7 +176,7 @@
       "evidence": [
         {
           "resource": "repo://libs/chess/langchain_chess/errors.py#L19-L60",
-          "version": "repo-lines-v1:sha256:1600500638a948bc4fa49a2dfe4290b44d20778618abe815749d5217096b1493:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMmE4MDM5NTFiZTI0OGY4NzI0MGZlY2E3NmU3YjZlOTAyMTg1MjRmMWUxNDFlMjZiNjhkZGI4MzUzZGU5Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZDJmZGRmMjE4NjkxZWI3MjBiNDI1Zjk5NzM3ODRjMTk4M2UzNjI0Y2M1OTViNmE3YjE3OTczYmFmZDJlYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:b94bdd152a5e3383d1e37957d5f88cbca9c395bd5c32a20a0842673467b0e66c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMmE4MDM5NTFiZTI0OGY4NzI0MGZlY2E3NmU3YjZlOTAyMTg1MjRmMWUxNDFlMjZiNjhkZGI4MzUzZGU5Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZDJmZGRmMjE4NjkxZWI3MjBiNDI1Zjk5NzM3ODRjMTk4M2UzNjI0Y2M1OTViNmE3YjE3OTczYmFmZDJlYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://libs/chess/langchain_chess/middleware/core.py#L518-L544",
@@ -243,7 +243,7 @@
           "version": "repo-lines-v1:sha256:94016a91a508359a74aaf2d2bd51b6355df1046e17ed6a37164f28d3798ddf8b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJkNzkyMTk5MDJjYTQ4ZmEwNTYzZjMyY2IwYzdhMWMyOWVlZjEzNjkwNjg1ZWI3OWMzMWEwMjM0NjUxMGEwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2OWQ5OTgwOGIzOGUzYjYxYWEwZTE3YWRiOWU2N2MzNjhkMzM0NzllM2U2NzIyOTM0YjI3ODY3ZDQ2OTJjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhlMzVmMDg3NGMwZGQ5NWYzOTBiMGE0MjI2YzE1M2MzMGMzOThjZWNiNWUxZDM2YWM4ZTc1MzYwOGJlZDY1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYwYjRiZjIxY2MyODE4ZWE2Y2M2N2QzZjZjMDYxNzU0MmM2MzkxNGMzOTk0ZDZlNTYzYjY4NzZiMGYyZTkzMSJ9"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/summarization.py#L30-L31",
+          "resource": "repo://libs/chess/langchain_chess/middleware/summarization.py#L29-L30",
           "version": "repo-lines-v1:sha256:c6ce7bb3aa7c73d06c18c0fed6959830931256f95828ec6446dbd50db69245b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBkNDNjZjNhMjk2NDZhMDIwYWEzNzgxZmY1Nzc1YWMwNGJjZDY5OTExZjY1MDFhOTYzMzVmODc2ZDFiOTZjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRmOWEyNmIxZmEwMzFmNWEyYTMzNmJlNTM1ZmQwNDBjZTRlMGI5MTAxYTMzY2NkODI1YmMzZGMzM2Q2OWRhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2VmNDNhZDVkNWRkZTNkYzM3ZDFkZmI3MWUxNzY4NDA5NTJlY2U5OGIyZTljNzllZTgyOWU4MDllMDBjNzQwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFlYmQzYzIyZGJjNzAxMzcxMTU1OTE2OWJiZjgzYWVhYWI1MDI4MGZlOGZiZTFhMWYzMjRlZGMzYmIxNWZkOSJ9"
         },
         {
@@ -325,8 +325,8 @@
       "statement": "System 1 HTTP clients come from two per-process ClientPools with a 15 s timeout (POOL with httpx2 clients for TypeSafe, DECISIONS_POOL with httpx clients for OpenAI Decisions), each created lazily under a lock so concurrent first uses make one pair, kept in clients.py because langgraph loads graph.py under a generated module name; the FastAPI lifespan, merged with the Agent Server's, closes both on shutdown and the next get creates a fresh pair.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L18-L25",
-          "version": "repo-lines-v1:sha256:3ffa90d0561de7a3dd5ee9ecf2ec533818015b4156a014dac8a00204b22e5036:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODdjZmYzZjE3ODQyZGVjNmU3ZTkxYzNlM2I4ZmNlMGE4MjJmYzMxMTI3MzgxYjAwZjQ0YTlmMTMzMzMwM2EyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U0Y2M2MWI0OGM2ODNiMDY4N2M0ZmUwZjlkZWY0ZGRlZjk3YzlmMDQ1ZjMyZmRhNzY3ZmQ4MzQ5Y2E2NWRiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZiZDAwOTMxNGJjMjcwODQxNjczNGEwMmFlNWZmMzlhMWU0OGEwNTBiZTkxZjQzYjJmYWE5MjAwMmM2MmJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY3YTg2MDE0ZjAzNmZmZGFkOGE0OTIyNmI5ZjRkNzE1YWU4MjI1ZWNjMWJjMmNiYTU0MWQ4MDFjOWUyZGJhZCJ9"
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L20-L27",
+          "version": "repo-lines-v1:sha256:d042a54e9570cebe190670baf256ef309d28ebd2f9c7ebeade0c12f1adcaf84c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODdjZmYzZjE3ODQyZGVjNmU3ZTkxYzNlM2I4ZmNlMGE4MjJmYzMxMTI3MzgxYjAwZjQ0YTlmMTMzMzMwM2EyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U0Y2M2MWI0OGM2ODNiMDY4N2M0ZmUwZjlkZWY0ZGRlZjk3YzlmMDQ1ZjMyZmRhNzY3ZmQ4MzQ5Y2E2NWRiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdkMjVjNTljOGFmOWQ3YzZlODc5Mjg0M2ZhMTFkOTBhZTE4MDk3ZWZhZmNkNTQ5NzRjOTVkOWEwM2M4M2FjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTcwNjNkNzlhYTNlNWE3YzMzN2Y1OGNkNzhjMTY1NzUzYmM3NGIwMTI0MzgzYzZhYTJhODY2ZjQ4YWYwYTM4YSJ9"
         },
         {
           "resource": "repo://apps/server/langchain_chess_server/clients.py#L1-L54",
@@ -340,7 +340,7 @@
     },
     {
       "id": "claim_e84b7119de344391b0dc2ea82d79ce68",
-      "statement": "The web table shows a ChessCore rejection (state error) as a dismissible \"Move rejected\" banner, a failed run or submit as an inline error message, a 401/403 from the Agent Server (detected by an anchored check so a provider's 401 inside a run does not match) as a \"Sign-in needed\" banner offering Open settings, silently drops a busy-run rejection, and for a pending turn locks the board and offers a Retry button instead of asking the opponent to move.",
+      "statement": "The web table shows a ChessCore rejection (state error) as a dismissible \"Move rejected\" banner, a failed run or submit as an inline error message, a 401/403 from the Agent Server (detected by status or an anchored match on the SDK's refused-request message, so a provider's 401 inside a run does not match) as a \"Sign-in needed\" banner offering Open settings, silently drops a busy-run rejection, and for a pending turn locks the board and offers a Retry button instead of asking the opponent to move.",
       "evidence": [
         {
           "resource": "repo://apps/web/src/Table.tsx#L124-L187",
@@ -351,12 +351,12 @@
           "version": "repo-lines-v1:sha256:b7dc631e192338a29db2ea7cb54d1e55c9744d643517575320e6a8e3deeb51c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NjhiNjg3MWQ5YjJmZDcxMzkwZmZiOTNhNWExYmNiMzU2MjlkMTRkOGRmMzk4MzdiNzgxNTBmZjhjNmE4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ODI5YjFhNDYyNjI2NWI3ZTA5OWFhOWM4NzU2MjM3N2I4ZTVlZWM5OTIyOTY5NzY4MGNmMGVhZTJhMzAzYWUifQ"
         },
         {
-          "resource": "repo://apps/web/src/Table.tsx#L521-L567",
-          "version": "repo-lines-v1:sha256:71017db735086d4cdc7fccfe0418e3e7e39b7e2117d0c5e07783bbd63160aa56:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MzY2NWU0MWY5ZWIzMmEwMDA4MjM3NDZiZTE5Yjk5NWJmNjc4MTY5NzM3ZTQyYmIyMWMyNGRkY2Y4YTY0MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMjE1ZmQwM2NmYzJiZWViZjgwNGExN2FjNWU5NDc5NTFmN2NkMmRjMDU2MDUyMjQ5OWM2MDZmZGJjZDcxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NDVlMmZiYTMzYTVmMzdiNDQ1MjZjMTgzMGQwZmQ2YTFjYzMxMWRlODE2ODRlMGExZTJiYmVlNTUxZTJmMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMDFmNzk1OTZiYTRkYTcyYjJjNWNhMGUzYWZjMGQ0MzMxNjg0YjY5MGQ4OTQ1OWRkYjFlNTdkNmNmNTEyMGUifQ"
+          "resource": "repo://apps/web/src/Table.tsx#L542-L580",
+          "version": "repo-lines-v1:sha256:803dd58da508132fcbee059978a35357e11f98e4a451b7b0690c20635b683986:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MzY2NWU0MWY5ZWIzMmEwMDA4MjM3NDZiZTE5Yjk5NWJmNjc4MTY5NzM3ZTQyYmIyMWMyNGRkY2Y4YTY0MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMWEwNmUyODRlNDQ4Mzc5YTU2ZDM4MzBjNTYzY2RhY2ViY2M0ZWI1NzQ1ZWNhODVkN2FmN2FkZTNlZTI3MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NDVlMmZiYTMzYTVmMzdiNDQ1MjZjMTgzMGQwZmQ2YTFjYzMxMWRlODE2ODRlMGExZTJiYmVlNTUxZTJmMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkYWVmYzRlNjYyYzU4MTIxOTk3MjJmYzdiODRmYzdkNGQ4ODBmN2Y2MDk0NTQ2Y2FlOTc4YWI3ZWUzMDllYmEifQ"
         },
         {
-          "resource": "repo://apps/web/src/format.ts#L9-L28",
-          "version": "repo-lines-v1:sha256:2cff008ca736420f6589018a7d370187e9c4659b8816148a391308a11d0862d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOTIzMGMxZTRmNzc2NWQ3NTU0ZWZmMWQ1OWRlMmQzZDQxODllNDZlMzE4MTc0ZWEwYWUwZDMwYWVhYjdlMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkNDc4ZTk1ZTZlNDA5ODIyNjE2MDlkMDQ0NjEyM2IwMjgwMGRmYjdhOWQ1ZjhkMTE4N2E3M2UyMmViOGYwODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MjllMDU1NjJjM2I2NzJlOTUxMmQ1ZmY3YjY4ZDFmNzY1ZWE2M2I3ZmI2Mzg3OTRiM2IyZjEyYzg1ZWZlY2MifQ"
+          "resource": "repo://apps/web/src/format.ts#L9-L36",
+          "version": "repo-lines-v1:sha256:b424d1ba47ada55ba843a4867abfbf534a5aea1b31593a85068c8eae9b4e5a8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOTIzMGMxZTRmNzc2NWQ3NTU0ZWZmMWQ1OWRlMmQzZDQxODllNDZlMzE4MTc0ZWEwYWUwZDMwYWVhYjdlMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkNDc4ZTk1ZTZlNDA5ODIyNjE2MDlkMDQ0NjEyM2IwMjgwMGRmYjdhOWQ1ZjhkMTE4N2E3M2UyMmViOGYwODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MjllMDU1NjJjM2I2NzJlOTUxMmQ1ZmY3YjY4ZDFmNzY1ZWE2M2I3ZmI2Mzg3OTRiM2IyZjEyYzg1ZWZlY2MifQ"
         }
       ]
     },
@@ -365,7 +365,7 @@
       "statement": "The web new-game dialog asks GET /model-facts?model=… (with the tab's session headers), which returns max_input_tokens from the lru-cached model_limit (null when the model has no known limit or cannot be built) and takes_effort; the dialog offers memory only for a known input limit and sends no reasoning effort to a model known to take none, and a non-OK response, malformed body or network error is treated as knowing nothing (kind \"failed\").",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/app.py#L37-L41",
+          "resource": "repo://apps/server/langchain_chess_server/app.py#L40-L44",
           "version": "repo-lines-v1:sha256:873a668da2fe47eb09bf45e825e2dbbcd8e0b8d70ee107083cf73f48a72b95a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA1NTIyZDdkODQ3OTJlMDg0NmQ1ZjExYTY0NWNmZTBmYzJhMmU5NDJlZWE2NWQwODRhODFmODAxOGE4OThiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1M2NiYWYwYjQ5NGYxM2U2OGQ1MzU4MThjNzFlNzFmMTY1MGVjOGMzZTBkYTc1OWRkOGM2NmYwODQzNjJkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM0NjdjNjdkMGE1ZGYyMmFkN2I1MmFhMmUwMDhkM2NjZjc3NmFiZTRmZjRiNjA2YjYxMjRmN2QwODI2OWRkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRmYjI5YzQwMjU2Mzc5NzA0NjhiZmJlMTA4MmNmNjZkZWYzMzhkNGU0NWYzNTNmYWJiYjlmZWI3ZDhjZjBjYyJ9"
         },
         {
@@ -470,10 +470,10 @@
       "evidence": [
         {
           "resource": "repo://libs/chess/langchain_chess/errors.py#L15-L60",
-          "version": "repo-lines-v1:sha256:66217b80361011505e87a3898c755aa0f0f62cbef58eb39739d57c945608b219:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTg2MTkyMTQ5YjVjOGNjMTdkN2I5ODViZWQ5ZDQ2NzQ2MTAzMjY5YzFkNmY4MWZhY2I4NDUxN2FiOGZjNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2NzlkMWIyMTZjMDRmMjdkZGNlYThmODZjNWJlMzNjMDExNDkxZDQ0YWJkMmM4MDQ4YmIzZDY2N2FiOWVjOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:3c8ada2ee6555dd7392a1f5591f35e3948ea5f243757ba41478bb52f40d703d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTg2MTkyMTQ5YjVjOGNjMTdkN2I5ODViZWQ5ZDQ2NzQ2MTAzMjY5YzFkNmY4MWZhY2I4NDUxN2FiOGZjNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjIyMzQzZTljNzU1OTIzM2RjNDZkY2VhNTg5OTY1OGY2Yzg2YTczMTRmYTQ2MjA5OGYyOTI4YWY2YWQzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2NzlkMWIyMTZjMDRmMjdkZGNlYThmODZjNWJlMzNjMDExNDkxZDQ0YWJkMmM4MDQ4YmIzZDY2N2FiOWVjOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://libs/chess/langchain_chess/middleware/summarization.py#L153-L162",
+          "resource": "repo://libs/chess/langchain_chess/middleware/summarization.py#L154-L163",
           "version": "repo-lines-v1:sha256:c9c6de94960abb043d06b3cb44784d598fc0dc6904c7caf9ce64f7bbd55022a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwM2JhZDhjOTE0Zjc0MGE3MTI5MjhhZWM0YTZlMDdhMjFmYTQ2NDExYzM2NzAwYzNlNWFlNjBhNTNhZTE5N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwM2JhZDhjOTE0Zjc0MGE3MTI5MjhhZWM0YTZlMDdhMjFmYTQ2NDExYzM2NzAwYzNlNWFlNjBhNTNhZTE5N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NWJhOTE0ZThkZGRiNDY3M2ZjNDUwYmEwNjIzNGFhNzkzNGY0NmFlMTgxOTljYTJjMTVlYzRkNDExZDllM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NjJmODU4ZTU1MjMxNTEzOWZjNzliMzNmYjQ4NmU1YmQyODg5MTRkNTBlNzY3ODViOGQ5MTZjM2VhMzcyZGIifQ"
         },
         {
@@ -527,11 +527,11 @@
           "version": "repo-lines-v1:sha256:acdfba4338aae0c57d486bec0c97f695323fb48aa69dc511092fdcaa16bc0bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L252-L278",
+          "resource": "repo://apps/web/src/useGame.ts#L264-L290",
           "version": "repo-lines-v1:sha256:214c8bbf0a6eb4a3e22a869c9013f7a4d09c9a602f6287d2f6e31f5778f469b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMDgwZWEwN2M2ODVkNmZjMTg2MTYxZDdkNTNkOGFiMGI4MDczMWQwNjNlYmEzMjYwMTNmZDk1YWJiMDc3Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliN2JjY2QwNTc1M2M0ODI5N2NjMGE1ZWI0MTgxODVlZWZiYmNkNDllMTk4MDMzOGE0ODFmMTFjMDlhN2VkMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNWM0YTBlNWE1ZWNhOWU0MGE3MzAxOWYzODM5YzcyM2ZmMWFiZjZlZTc3Zjk1ZDU4YmVmNzQ3ZThiNzgwNDIifQ"
         },
         {
-          "resource": "repo://apps/web/src/useGame.ts#L319-L321",
+          "resource": "repo://apps/web/src/useGame.ts#L331-L333",
           "version": "repo-lines-v1:sha256:f2050347370c2a937a7a42136e1b772a8548746c25341ffe9505d3affb0ca33c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdiMjI1N2Y4MDUzOTEwMzlhYTE3MmUyN2M1OGEyZjVmOTliOTI0MjkyYWYxZjMwMjk1ZmUwNDg0NWRlOGYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmYjJjZjJlZTYzYTQ3YTBmZDViY2FmY2QzMTRhOTVjMWYwYWQwNDcwYTQxOGI0YzRlMDQ0MDZjYWUzNzUyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4NGFmYmVhMmJkOWQzYzE2NTg3YzhhYjJiZjdhMzhhMmFjMGQ0MTI5ODY5ODVlMDVlNmVjMDUxMGY5MDk5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNhYzJiMWFkNzM0ZjgwNTM2MDI3MGZlNjRhODUzMGEwNDk5YTQ3OWEzZTJiYTYxNTQ3N2FiZDQzNGYzNmJiZCJ9"
         }
       ]
@@ -542,11 +542,11 @@
       "evidence": [
         {
           "resource": "repo://libs/systemone/langchain_chess_systemone/decisions.py#L1-L23",
-          "version": "repo-lines-v1:sha256:6c242c96a4126ad48e778dec70ce68ce1cbee110b2efaa9aedb885f33b4f1c74:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OTEyZTEyMTc3MmY3MjVhNzI4Y2MzMmNmYWI3ODg1YzY2ZTRhOGMzZTA0OTllNzQ5NDBiMDllZTYwNzIwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OTk0ZmQ2Mjk4N2MyYjE1OWMzOTMzMmQwMjIzYjgxMGM3ZDMxZmEzMmM1OWUxZmE4NjYxNWNkNThjN2RhOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMWZkMjFhZjU3MDVhMTkxNjRlZmVkNjkxY2IzOGQ0MmJiNThlOGFkNWUyZDQ3NThkNjY4NGU3OTA3NzQwYWEifQ"
+          "version": "repo-lines-v1:sha256:561001203ace9f32c6f187dbe0c9cc564a3864f2bcd53fa94e3e0a355bb7ca9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OTEyZTEyMTc3MmY3MjVhNzI4Y2MzMmNmYWI3ODg1YzY2ZTRhOGMzZTA0OTllNzQ5NDBiMDllZTYwNzIwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OTk0ZmQ2Mjk4N2MyYjE1OWMzOTMzMmQwMjIzYjgxMGM3ZDMxZmEzMmM1OWUxZmE4NjYxNWNkNThjN2RhOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMWZkMjFhZjU3MDVhMTkxNjRlZmVkNjkxY2IzOGQ0MmJiNThlOGFkNWUyZDQ3NThkNjY4NGU3OTA3NzQwYWEifQ"
         },
         {
-          "resource": "repo://libs/systemone/langchain_chess_systemone/decisions.py#L59-L98",
-          "version": "repo-lines-v1:sha256:8306a383fe48744dff4f4bceef9a8c46c7a64f4538808c4882340effb63a9718:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxZmY4N2NkZGE3NGEzNjg1YzdiOWI2YzQyYzFiOGRiZWU4MGRjMjIzYTllZGQxNTBhODhmMTVmMTM2YjFlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNjM0Y2UwMjgxMWFmZmY2M2M0YmZjYjQ2NTI1NWQxMmIxYTkyNDQ3MTNiZGI3MmRmMTAyNjJiZTNiZGU5N2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNzE4MmI2MzhjMGY1Y2E2YzhkMzZlY2U4NzQzMzI3Y2Q4MTZkMTliYjdhM2FjNzgxZmEyZDM4MTVlMzQ1NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://libs/systemone/langchain_chess_systemone/decisions.py#L61-L85",
+          "version": "repo-lines-v1:sha256:f0769321ec901cfb056c0e8a9bfa2a6e6c843a4bc0d8e137110b2fab46afaf40:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkODcyOWFmZjgzODMyNTVkOGFhZGUyMjg3YjBiN2E1YjA4Njc1YTNlNGE4NGMyYTE5NDc3MjE5MTk2NDYwNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZTUxODYxNzU2N2RmNGU0ZGU3NTc3ZWYxZTA5ZGQ4YTE4YzYyZjg4OWExZTQ5NzI5ZGEyZjNhOWEyMzA5ZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNzJiYTRlNDAxZjQ1NDYxMGFjZDZhM2IzZTFhODE3YjQ0YTc0YTllZGU4MTQ2OWJmNmNhYTQ0ODQ4M2QyM2UifQ"
         },
         {
           "resource": "repo://libs/systemone/langchain_chess_systemone/ranker.py#L149-L158",
@@ -581,8 +581,8 @@
           "version": "repo-lines-v1:sha256:d89e7fa9dee4582056886352c3c19673affae803b6823610e5e3ff20c105c002:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxOTJlNmM1ZDFiOGYzYzc3NWNhNDQ4ZWI4ZjY1ZTIzM2M3Mzg0NWM4MjlmNzE3ZjkzZTQ2ZmRkYjVmNmNhM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMzFhNjBlMmYzYWU1MzQ4MmJhZTU1MmIyZDc3ZDc5Y2UwNTJlMmU3NjljMzg0Mjc3MWJlNjllODIwOTVlNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZDlmZWU2ZThjM2FlMWYyNmI4ZGFlMTZjYjYxMGY0N2QyMmU3ZWQxODJlMmViZDc1OTAzMzU2ZWY4MGM2ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ODBiMGYyOTI4YWMwZGJmM2RkNGEzMWQ1YzE2ZTkxOThhMjlhNjA4NmQzOWNmYjU3YzIwZjYwYmUzM2E2NWQifQ"
         },
         {
-          "resource": "repo://libs/systemone/langchain_chess_systemone/ranker.py#L333-L335",
-          "version": "repo-lines-v1:sha256:f819e17a18b87379f29b84f0246e9e6c4daf150952e5afed4aac767be026183c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlkZWZhOGU3MjA1ODkzODZmMmYxNGI0OTg5ODgzZDNlMDhjOTQ1NTAyNGYxODFhNjQ4M2NmMDk2OTgwZTgwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTUzNTc5ODQ3ZTliMDhjNjg5ZWQ3MGMzNGEwZmM0OGNmMmU0YjZhODJiZWEwZmI2ZDA5ZmQ2OTU0MGUyZTliYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFhZDU0YzJlMzY2NzI2NGMzZTAyMDVhOGVkYmE4NTA0YmFkYzRjMmUxZjE3ZjZlYjFmNWQ2NTA4OThhNzc4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNiMDMyYmMwYWEwZjNhMTU2OWQ0NjU0Yzk0YjJkNWVlNTBiMWFiNjRhZTZkOGM5NDdhYTE5YmY0NTRiMWRhYSJ9"
+          "resource": "repo://libs/systemone/langchain_chess_systemone/ranker.py#L333-L339",
+          "version": "repo-lines-v1:sha256:3aaa2c502fe36c0c05bd77c385558e9fb4c5a706495a89fd74694eb63c15dc54:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlkZWZhOGU3MjA1ODkzODZmMmYxNGI0OTg5ODgzZDNlMDhjOTQ1NTAyNGYxODFhNjQ4M2NmMDk2OTgwZTgwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFhZDU0YzJlMzY2NzI2NGMzZTAyMDVhOGVkYmE4NTA0YmFkYzRjMmUxZjE3ZjZlYjFmNWQ2NTA4OThhNzc4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUzNTE5ZjljZDFmOTE0NzBiZGEwYjIzOWIzODc5ZWE4YjFkZDEyNmFlZmRjMjE0NTgxNDI3M2RmMzdjMGViNCJ9"
         }
       ]
     },
@@ -591,7 +591,7 @@
       "statement": "Blank OAUTH_CLIENT_ID or ALLOWED_ORGANIZATION_ID values are treated as unset, and with either unset the server refuses every LangSmith sign-in token, so the deployment accepts API keys only.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L27-L45",
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L36-L54",
           "version": "repo-lines-v1:sha256:4b9f05dfd1f9a1978dbc7e8911f6d5dfc2905b93ee2a2caf36b2b171a828cefc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTYwMGE3M2QyZTAyZjM1MmI5MGZlZjFkOGQ2MzgxMWJhNGE4ZWUwYzFiZWFhN2FlNDY1OGYzNmFhMmUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0N2NkY2M0MDYzNWE5NjZlYmNhOTRkZTcxMzYyZGI0ZTM0YzhmMGNkMjEwOGZlMWExN2Y4NjU1Y2IyOGM3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlYTk1YWQxZDRlODQwN2ExYTgzOTY3ZDUyNDEwNGI1ZDhlMTRmMWRiMTNhNzI2NTg1MTFjM2I2ZWNmNjQxMTcifQ"
         },
         {
@@ -605,8 +605,8 @@
       "statement": "The server's sign-in handler returns 401 for a missing bearer token or one that fails signature, issuer, audience or expiry verification, and 403 for a valid token issued to another OAuth app or to an account outside the allowed organization; requests without an Authorization header (API keys) go to LangSmith's own key check instead.",
       "evidence": [
         {
-          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L99",
-          "version": "repo-lines-v1:sha256:fad36f42e6ba353ee203fc5cf1adf8fdfb4e927fc8f3164373b1ada02c8a9b8a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMGY0N2I5YzRmMGZmYzAzMzk0NDA4YmJiYTQzY2U0NWE0MGI2NGEyOTM1M2RiMzNkMGRmOTQzOTk5OWQ3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjQ5NzUzMzdjM2NjZjkwZGI3ZmU1NTJmN2RmYzU0MjkxMGE0MGIwMGE4NGIxNjVjMTJkYTM3NjdjM2EzNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L87",
+          "version": "repo-lines-v1:sha256:af89dd1793faa736b0f97433616e7247f6e1bfcd00c0517937dbb00e15225c17:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjExYmQ5NzBlZDg4NmNmN2Y5YzQ4MmZmZjUxNzk0OGM4NmQ3MjkyNTQ3MjkyY2YyNDc1OGNhNjgzMWMyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNTQ4NWU2ZGQ4ZjRmOTU4MmNhMTk4MDFkN2E1ZjEwZjlhMDQ2ODA4YTRkYTk3YTZlZDMwYmNlYTJjMWZlYWYifQ"
         }
       ]
     },
@@ -673,10 +673,60 @@
           "version": "repo-lines-v1:sha256:3c23b2871edb24917cb02b510a2912e680ff2b7c50ac0c2e9a6bfecdb0afb5ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMWJhMjNhN2RkNGZkYTFjNjg2MDIzZmU2NjhhMzVhY2EwNDI4OWU3ZmI4MjA4NTdkYjE1Y2IxYTYyZmJhMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNTA1NzA2Yjg0M2U5MjAwMjY1YzQ2NmNiNWU4OTYxMjgyMTBhZThmZGRkOTk5ODZiMjIwY2RiNGU4MmJjMjkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5433b79cd6e7453a95894798fd5628ff",
+      "statement": "Each game thread is owned by the player who started it (metadata.owner); a player's reads of another player's thread are filtered to a 404 like a missing thread, players get 403 for writing assistants, crons or the store, an API key with no user gets 403, and Studio or unauthenticated langgraph dev see every game.",
+      "evidence": [
+        {
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L1-L13",
+          "version": "repo-lines-v1:sha256:3acb47a8210a12c6b72651d826c9b58388a15cb9881d99fca9fa73e3fbd687f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjExYmQ5NzBlZDg4NmNmN2Y5YzQ4MmZmZjUxNzk0OGM4NmQ3MjkyNTQ3MjkyY2YyNDc1OGNhNjgzMWMyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViZWNmZDQyNWNmYTQ3ZGNiMmMzNzU2Mjg0MTc1OTE4NWVkODZkNDA5ZDc1NGQwOGI3MjM5YWI1NDNiMDFlYzMifQ"
+        },
+        {
+          "resource": "repo://apps/server/langchain_chess_server/auth.py#L115-L181",
+          "version": "repo-lines-v1:sha256:d4ff474f2d634496ec903547cecd7d7c03a0288494670596ea7586a744b479d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTAwZjBlZjdjNjUxYjliNDg1YmU5MDE3MmQ0Yjk4YmQxZWQ1NzQ5M2QyODk0N2UxM2U0ODRhMjZiNTBlMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMmM3ZGY1YmMyMjNhMDllNDRlZGMyNDJmNWI2NjkxOTg2OWFhN2NjMjIxMmZkZTJkYjNhMjgyYjNlMmY4MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MTg3OTM5NTBjMmNlNzExYjc4ODUyMmNhZDhmZjI5MGVhMWJkZTA4Mzk1NjQ0ZmZhMDRhNWNjOTFlNmNkMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24a17a7736704668b13da4cf114d1826",
+      "statement": "The web app reads a thread 404 as an empty load: without a session it shows \"This game isn't on the server\", while signed in it shows \"This game belongs to another player\" because the server answers another player's game like a missing one; a failed read shows \"Couldn't load this game\" with Reload and keeps the board locked.",
+      "evidence": [
+        {
+          "resource": "repo://apps/web/src/Table.tsx#L490-L535",
+          "version": "repo-lines-v1:sha256:fd95501d0e175ec26cc456a833f913a7afb32e83936c7b99c0f9094cd6dea40a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OGMzYWU2MTYxODc3M2NlOGE3MjBjNjAyN2IyZWNlODQ3N2RkYjYwMjkxNTFlNTY3ODRmNmIyZWVkM2ZlOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzAwNDg0N2UwNGQ4ODQxMmY5NGVhYjZiMDU2NDlkNjJiMDQyM2QwNDliYjRiMzI3YTgxNjMxNmQ2NDQzY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0NWE2ZmRjZmM0MjVjOTZjNzA5N2MxYzdhMDlkMmVlMTA0MGEwY2UzNWM3YzVjYjM4ZmU5ODE5ZmUyYjIxN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NmJhZGRiNjkwNzdkMGNmMmExZDJmYmIxZWQ2NWJjOTIzNTAwZjA0OThlM2MzY2ZkNWQwODE1YWI4YjA1NmQifQ"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L192-L205",
+          "version": "repo-lines-v1:sha256:21e77db23ab519c4a86ad3a2642a00d3533200e7b201dd30e54d441506138a48:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5Y2UwZGRiOWI5MDM0NTc1NTRmMTI4ZTYwMjExNzg1Y2FiYmQ3MTM3YmI2Njc2YmVhYTBkNzZlYWI5YTk0ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZjQ5ODE2ZWM4MDliMzI0YTcyMGIyMzJhM2Q0MTE1ZjFhM2RlNTg2MGM3MmNhY2UxMDRkMWY2MGFkOTdkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZmM2ZGJjZDUwMGMyYzE0ZjFmODgzYzQ1M2UzOTMyYzdjOTljODVhMzcxOTA5MmNjYzFiNzY3Y2ZkNDIzNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZDVlOWY2MDQzMThjNjQxOGY2NGEzYjdlZTM3MDIxNTc2ZWQ3MTAxMzRiYmI2NjUwYjZmZDVjMTM4ZTQzNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31c33704805646f795a1ae8002409fe3",
+      "statement": "When a web request gets no reply (SDK ConnectionError), the run is not resent; useGame re-reads the thread once per such error to show what the server kept and join a still-running run, and clears the error if the turn committed, leaving it (and Retry) when the turn is still pending.",
+      "evidence": [
+        {
+          "resource": "repo://apps/web/src/format.ts#L14-L20",
+          "version": "repo-lines-v1:sha256:25c91ae757f82294dc663363810cb7573b209691e2d77af9ee60050e52b70af3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRmOTNiZTcyZjVhYWYzYzYyZjg3NDczZDY3ZDZmZGNkY2FiOGQ3YWZlYWZkN2ExYTg0MTFhZWJjMjlhNjNkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA1YmJjZWUzMTFkY2FjNDkxN2ZjODA3NjhkYWUyNDFkYjQ4ZGFhYTE0ZGI5OWY5OGI2MWE4NzU3YmM5MjRkOCJ9"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L207-L215",
+          "version": "repo-lines-v1:sha256:f4d8272f981b4158ad12646315b3925fc2b62e3f2253da71b2a661df5cc70971:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNkMzY3NDBkYjhiODk3Y2UwMGNiN2Q5NGIwY2ZiZWRkYzY5NTkzOTk0NzlhNTc1M2U0OWJiZmEyMmE4NGFhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc4MjA4ZTYzYjhmZTYzNDEzYzUwMDMwOGQyMzY0ZWY5MGRiMGE4ZjIwMDRhMmRhMGU5NWM5YWFhODZkZmUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI2NDQ5MzM3MTFlNzdhMTMyMDlkZjA3YmRlNWJhZmUwMWI5OTczNTdmZmIyYmFmYTYyZDM1NDYzNzlkNDgxOSJ9"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L336-L341",
+          "version": "repo-lines-v1:sha256:6a98f429cd3cbadf6e11473647b74491aaa78e9952162afec8b71b154b752c97:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgzNGUwNzQxMjFlOTIxZGMxNDBlN2Y4ODM3NTQ3OWU2ODMyNDgwZTY3MjllZTg3N2MyODdiMDg0ZTEzMjQxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg2NjUxZWU3MDBjZGQ4ZTAzMjQ0ODMzZWQyMTlhMGIyMzNhODAwZmJiNjQxYzMwNmZiNzZlZjE1YzVkYTc5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE1OTYzMDc5MmI3NzM0YTEwMDdjOGYzZTk1MjdlMGYzNjhhM2IzNDAwM2YzOWViMTM0ZDgyOGRmZjVkZjQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY4YTI2MTNkMTJlMDhmMGJmZjBjMTM2MmEyOThkNDAxNDU3OWE5Y2ZjNDJlOTExYTg2MGJlMzhiMGZmMTg5YSJ9"
+        },
+        {
+          "resource": "repo://apps/web/src/useGame.ts#L395-L395",
+          "version": "repo-lines-v1:sha256:2a5e00970d52e18f0ef6090f104d8e5edf8be1637a01d1b32877237dc5919427:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE1ZTAwOTcwZDUyZTE4ZjBlZjYwOTBmMTA0ZDhlNWVkZjhiZTE2MzdhMDFkMWIzMjg3NzIzN2RjNTkxOTQyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE1ZTAwOTcwZDUyZTE4ZjBlZjYwOTBmMTA0ZDhlNWVkZjhiZTE2MzdhMDFkMWIzMjg3NzIzN2RjNTkxOTQyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ1ZmM1ZDI5MjVmNjEyMjk2NmFlNzc0NTRhMGJiYmY2ZDhhYmFiYjI3NGIyODkyZWIxOTBmODA3Y2E0Y2FlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgxZjM0YjJhYzFkZWM5Yjk3Mjk0OWMwNDI5OTdlNTNiMWY0YTA3N2IyN2Q4MzJhYmQ3YzUwYjAwNTc0NDE0MSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T19:10:14.398Z"
+    "at": "2026-12-21T17:40:07.646Z"
   }
 }
